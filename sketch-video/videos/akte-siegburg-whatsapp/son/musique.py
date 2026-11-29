@@ -16,11 +16,11 @@ SEC = [
  ("b4", "The group, Thursday", ["walking double bass", "finger snaps", "small muted guitar touches", "everyday, good-natured, then tender: bass and brushes only"], ["piano", "loud"]),
  ("b6", "Saturday", ["irritation building up, comic", "bass moves to eighth notes", "snaps on every beat, ghost notes on the snare", "guitar strums on the offbeat", "builds by adding instruments, no crescendo"], ["synth", "riser"]),
  ("b9", "The last line", ["everything drops out except the double bass", "a few single plucked notes, deadpan", "two notes going down, the last one unresolved", "stops abruptly at the end"], ["drums", "guitar", "snaps"]),
- ("b11", "After", ["sober and a little sad, no more irony", "arco double bass, long low notes", "felt upright piano, two or three sparse notes", "no snaps", "the bass alone at the end"], ["swing", "snaps", "drums"]),
+ ("b11@أنها", "After", ["sober and a little sad, no more irony", "arco double bass, long low notes", "felt upright piano, two or three sparse notes", "no snaps", "the bass alone at the end"], ["swing", "snaps", "drums"]),
  ("b14", "Court", ["a dry exchange, question and answer", "two pizzicato notes, then one arco note", "very light brushes"], ["melody", "loud"]),
  ("b16", "The judgment", ["serious but not dramatic", "the opening riff at half tempo played arco", "ends on a sustained unresolved chord, in suspense"], ["drums", "snaps"]),
  ("b18", "The rule", ["clear and calm, something to remember", "the walking bass comes back, relaxed", "finger snaps on 2 and 4", "muted guitar"], ["dark", "piano"]),
- ("b20", "Ending and poster", ["the opening riff returns", "the cadence resolves", "one last finger snap alone", "a light reprise of the riff, clean ending"], ["fade-out", "drums"]),
+ ("b19@end", "Ending and poster", ["the opening riff returns", "the cadence resolves", "one last finger snap alone", "a light reprise of the riff, clean ending"], ["fade-out", "drums"]),
 ]
 cues = [s[0] for s in SEC if s[0] != "0"]
 r = subprocess.run(["node", "tools/cuetimes.mjs", os.path.join(EP, "index.html")] + cues, capture_output=True, text=True, check=True)

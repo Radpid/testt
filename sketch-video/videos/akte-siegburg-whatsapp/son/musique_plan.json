@@ -75,7 +75,7 @@
      "piano",
      "loud"
     ],
-    "duration_ms": 12681,
+    "duration_ms": 17049,
     "lines": []
    },
    {
@@ -107,7 +107,7 @@
      "guitar",
      "snaps"
     ],
-    "duration_ms": 3081,
+    "duration_ms": 3889,
     "lines": []
    },
    {
@@ -124,7 +124,7 @@
      "snaps",
      "drums"
     ],
-    "duration_ms": 12951,
+    "duration_ms": 11726,
     "lines": []
    },
    {
@@ -138,7 +138,7 @@
      "melody",
      "loud"
     ],
-    "duration_ms": 7736,
+    "duration_ms": 7737,
     "lines": []
    },
    {
@@ -167,7 +167,7 @@
      "dark",
      "piano"
     ],
-    "duration_ms": 7336,
+    "duration_ms": 7001,
     "lines": []
    },
    {
@@ -182,7 +182,7 @@
      "fade-out",
      "drums"
     ],
-    "duration_ms": 8492,
+    "duration_ms": 5405,
     "lines": []
    }
   ]
