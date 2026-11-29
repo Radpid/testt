@@ -11,7 +11,7 @@
  */
 (window.EP_PARTS = window.EP_PARTS || []).push(function (X) {
   "use strict";
-  const { st, T, E, prog, lerp, clamp, el, U, D, M, CAST, blinkAt, rnd, pp, breathe, GROS_MOT } = X;
+  const { st, T, E, prog, lerp, clamp, el, U, D, M, CAST, PP, blinkAt, rnd, pp, breathe, GROS_MOT } = X;
   const H = X.hud, A = X.aides, L = X.lieux, TAU = Math.PI * 2, mes = (s, size, kind) => D.outils.mesure(s, size, kind);
   const URTEIL = ["laut Urteil", "حسب الحكم"], EXTRAIT = ["laut Urteil (Auszug der Nachricht)", "حسب الحكم"], REKO = ["Rekonstruktion", "مشهد تمثيلي"];
   const FIL = { titre: "Ärzte-AC", sous: "WhatsApp-Chatgruppe · 9 Mitglieder", date: "Sa · 31.05.2025" };
@@ -98,9 +98,27 @@
     X.use(c);
     SketchUI.dots(c, -1500, -150, 4080, 2700);   // pas de k.bg() : pendant le glissement, le salon reste visible au-dessus
     const m = M.of(c), t0 = T("b5b"), aG = T("b5b@gardes"), aW = T("b5b@weekend"), aD = T("b5b@ضروري"), aR = T("b5b@يremplacer");
-    c.camera([{ at: "b5b", s: 1.0, cx: 540, cy: 916 }, { at: aG - 0.1, s: 1.12, cx: 564, cy: 860, d: 0.5 }, { at: aR + 0.25, s: 1.0, cx: 540, cy: 916, d: 0.45 }]);
+    const aE = T("b5b@وكان") - 0.3;   // (relecture : salle vide 4,2 s) ELLE entre par la porte
+    // (relecture) ×1,12 / cx 564 envoyait la porte et « Arztzimmer » dans le bord rogné → ×1,08 / cx 552, et retour au large quand elle entre
+    c.camera([{ at: "b5b", s: 1.0, cx: 540, cy: 916 }, { at: aG - 0.1, s: 1.08, cx: 552, cy: 860, d: 0.5 }, { at: aE, s: 1.0, cx: 540, cy: 916, d: 0.5 }]);
     const R = L.salle(c, { at: "b5b", tableauDrop: true, widget: { petit: true, haut: "DO", jour: "29", bas: "MAI" }, widgetAt: t0 + 0.2,
-      aimants: [{ qui: "lui", case: "fr" }, { qui: "lui", case: "so" }] });
+      aimants: [{ qui: "lui", case: "fr" }, { qui: "lui", case: "so" }],
+      porte: (t) => (t < aE - 0.25 ? 0 : t < aE + 0.9 ? E.out(prog(t, aE - 0.25, 0.3)) : 1 - E.inOut(prog(t, aE + 0.9, 0.4))) });
+    // ELLE : de profil vers la droite, vraie marche menée par les pieds (technique de la scène 14), de la porte (x 250) à SA place de la
+    // scène 7 (530, 1320) ; puis de face, elle lève les yeux vers le planning, fronce les sourcils sur les « ? »
+    const S = 1.04, Y0 = 1320, XA = 250, fq = 1.1, Q = 32, XB = 530;
+    const WK = Object.assign({}, CAST.ELLE, { view: "side", facing: 1 });
+    const pied = []; for (let i = 0; i <= Q; i++) { const a = X.PE.util.rig(Object.assign({}, WK, PP.walk(i / Q))); pied.push([a.footL[0], a.footR[0]]); }
+    const cum = [0]; for (let i = 1; i <= Q; i++) { const ph = (i - 0.5) / Q, j = ph >= 0.25 && ph < 0.75 ? 1 : 0; cum.push(cum[i - 1] + pied[i][j] - pied[i - 1][j]); }
+    const uQ = (t) => Math.max(0, Math.round((t - aE) * fq * Q)), recul = (t) => { const n = uQ(t); return Math.floor(n / Q) * cum[Q] + cum[n % Q]; };
+    const xAt = (t) => XA - S * recul(t), arrive = (() => { let t = aE; while (t < aE + 3 && xAt(t) < XB) t += 1 / 60; return t; })();
+    const marche = (t) => t >= aE && t < arrive, ph = (t) => (uQ(t) % Q) / Q;
+    const corps = c.group().on(breathe(2)).on((t, s) => { s.x += t < arrive ? xAt(t) : xAt(arrive); s.o *= t < aE ? 0 : clamp((t - aE) / 0.15, 0, 1); });
+    pp(0, Y0, S, (t) => {
+      if (marche(t)) return Object.assign({}, CAST.ELLE, PP.walk(ph(t)), { view: "side", facing: 1, expr: "focused", look2: [0.6, 0], talk: 0, blink: blinkAt(t, 1) > 0.5 ? 1 : 0 });
+      const surQ = t >= aD + 0.2;
+      return Object.assign({}, CAST.ELLE, PP.stand, { view: "front", expr: surQ ? "angry" : "worried", look2: [0.05, -0.9], headTilt: surQ ? -4 : 0, talk: 0, blink: blinkAt(t, 1) > 0.5 ? 1 : 0 });
+    }, corps.g);
     // SES deux gardes : un anneau jaune qui se trace autour de chaque aimant (vendredi, puis dimanche), il respire
     [[478, 690, 0], [650, 690, 0.18]].forEach(([x, y, d], i) => {
       const g = el("g", { transform: `translate(${x} ${y})` }); D.anneau(g, { w: 92, h: 92, sw: 6, seed: 30 + i });
@@ -120,7 +138,7 @@
     H.banniere(c, { at: "b5b", until: "b5b+1.0", y: 284, titre: "Donnerstag, 29. Mai 2025", ar: "الخميس" });
     H.pastille(c, "Dienstplan · Fr + So", "des gardes فالـweekend", { at: aG + 0.1, until: aD - 0.02, x: 520, y: 404, size: 26 });
     H.pastille(c, "« … um Vertretung zu bitten »", "خصو يremplacer", { at: aD + 0.05, x: 520, y: 404, size: 24 });
-    H.mention(c, ["laut Urteil", "حسب الحكم"], { forme: "etiquette" });
+    H.mention(c, [{ at: "b5b", de: "laut Urteil", ar: "حسب الحكم" }, { at: aE, de: "Rekonstruktion", ar: "مشهد تمثيلي" }], { forme: "etiquette" });
   } });
 
   /* ═══════ 7 · Samedi : la salle des médecins (b6 → b7) — PIÈCE (glissement vers le haut) ═══════
@@ -212,7 +230,7 @@
     acc.wipe(t0, 0.3, "down"); acc.hide(aY, 0.2);
     P.fil.on((t, s) => { const p = prog(t, t0 + 0.05, 0.4); if (p > 0 && p < 1) { s.px = 506; s.py = 1068; s.s *= 1 + 0.03 * Math.sin(Math.PI * p); }
       s.o *= t < aA ? 1 : t < aU + 0.2 ? lerp(1, 0.45, E.out(prog(t, aA, 0.15))) : lerp(0.45, 1, prog(t, aU + 0.2, 0.2)); });
-    H.pastille(c, "Diagnosen · Laborwerte", "التشخيصات · التحاليل", { at: aD, until: aZ - 0.04, size: 28, parent: P.bande });
+    H.pastille(c, "Diagnosen · Laborwerte", "الـdiagnostic · التحاليل", { at: aD, until: aZ - 0.04, size: 28, parent: P.bande });
 
     // « ديالو » : SES diagnostics — son avatar, et une flèche qui part de L7 (par la marge droite, sans couvrir le texte)
     const lui = A.avatarVif(c, P.contenu, "LUI", 300, 716, 50, () => ({ expr: "worried", look2: [0.5, 0.6] }));
@@ -286,13 +304,13 @@
     deux.on((t, s) => { const p = E.inOut(prog(t, t10, 0.3)); if (p > 0) { s.px = 525; s.py = 660; s.s *= lerp(1, 0.63, p); s.y += (650 - 700) * p; s.o *= 1 - p; } });
     c.text(A.MOTS9.join(" "), 525, 650, 34, "de", "middle", loupe.g).fade(t10 + 0.12, 0.25);
     const tr = TRAD_B10.length > 26 ? 40 : 46, ftr = Math.min(tr, Math.floor((tr * 600) / mes(TRAD_B10, tr, "ttl")));
-    c.text(TRAD_B10, 525, 740, ftr, "ttl", "middle", loupe.g).wipe(t10 + 0.15, 1.2, "rtl");
+    c.text(TRAD_B10, 525, 740, ftr, "ttl", "middle", loupe.g).wipe(t10 + 0.1, 0.35, "rtl");   // (relecture) 1,2 s : la loupe partait avant la fin
     A.jaillit(loupe, aV - 0.12, 224, 1172, 0.3);
     coup(loupe, mots, 525, 691, 0.045, 0.28, 1.6);   // § 4 : +3 % en 0,14 s ; +4,5 % en 0,28 s : la loupe bat au rythme des mots (sinon la scène est « figée » entre deux mots)
     loupe.on((t, s) => { s.y += 3 * Math.sin(t * 3.9); const p = E.in(prog(t, aFin - 0.35, 0.25)); if (p > 0) { s.px = 224; s.py = 1172; s.s *= lerp(1, 0.03, p); s.o *= 1 - p; } });
     A.punch(P.tel, aV, 0.025, 0.9);   // (ajout) le téléphone « se penche » doucement quand la citation commence
     A.punch(P.tel, aP, 0.04);
-    H.pastille(c, "« … um den Kläger in der Abteilung bloßzustellen »", "باش تحشمو قدام السرفيس", { at: t10 + 0.9, size: 22, parent: P.bande });
+    // (relecture) la pastille « bloßzustellen » (posée à la fin de la scène, jamais visible) est passée au début de la scène 12 (LUI)
 
     // son pouce : il entre par la droite (découpé à x 906 : colonne des boutons Instagram), puis appuie sur le bouton d'envoi
     const zone = c.clipped(0, 0, 906, 1920, P.dessus);

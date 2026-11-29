@@ -82,7 +82,8 @@ BEATS = [   # phrases de SA voix (indices Scribe v2 de raw), mêmes identifiants
   ("b17", [("raw", R(206, 214))]),
   ("b18", [("raw", R(215, 222))]),               # faux départ « في الـ group… » (223–225) retiré
   ("b19", [("raw", R(226, 242))]),
-  ("b20", [("raw", R(251, 254))]),               # retiré : « المهم، في اللخر هاد الطبيبة خلصات 1000 أورو » (243–250) — on ne sait pas si elle a payé (b17)
+  # b20 retiré (choix de l'auteur, 29.11.2026) : « المهم، في اللخر هاد الطبيبة خلصات 1000 أورو » (243–250, on ne sait pas si elle a payé)
+  # et « والحكم بقى مكتوب هكا » (251–254, on l'entendait « le jugement est resté comme ça » = définitif) : la vidéo finit sur la règle
 ]
 FIX_INTRO = {0: "أنا", 1: "ياسين،", 2: "طبيب", 3: "فألمانيا.", 4: "", 5: "فهاد", 6: "", 7: "السلسلة", 8: "كنحكي", 9: "ليكم",
              10: "قصص", 11: "حقيقية", 12: "من", 13: "المحاكم", 14: "الألمانية،", 15: "باش|نتعلمو", 16: "منها.", 17: "إلا",
@@ -111,11 +112,11 @@ FIX.update({("t3", k): v for k, v in {6: "فـ"}.items()})
 FIX.update({("intro", k): v for k, v in FIX_INTRO.items()})
 # Rythme : enchaîné ; pause seulement quand le contexte change complètement (valeurs AVANT ×1,3).
 SCENE_START = {"i1", "b4", "b14", "b18"}
-EXTRA = {"b10": 1.5}   # le message est parti : silence ≈ 1,2 s à l'écoute (scène 11, « tout s'arrête »)
+EXTRA = {"b10": 1.0}   # le message est parti : silence ≈ 0,9 s à l'écoute (scène 11) ; 1,5 → 1,0 (relecture : ce n'est pas un décès, durée)
 RANGE = {"inner": (0.0, 0.22), "beat": (0.09, 0.2), "scene": (0.48, 0.6)}
 TARGET = {"inner": 0.07, "beat": 0.14, "scene": 0.55}
 XF = 0.02
-PAUSE_BEFORE = {("raw", 28): 0.65, ("raw", 67): 0.36, ("raw", 251): 0.42}   # fin de l'intro → histoire ; nouveau jour (samedi) ; dernière phrase
+PAUSE_BEFORE = {("raw", 28): 0.65, ("raw", 67): 0.36}   # fin de l'intro → histoire ; nouveau jour (samedi) ; dernière phrase
 
 def quietest(A, t0, t1, win=0.03):
     if t1 - t0 < 0.012: return (t0 + t1) / 2
@@ -247,7 +248,7 @@ with open(os.path.join(EP, "beats.js"), "w") as f:
             "// Un beat = une phrase = un sous-titre. Généré par montage_voix.py (ne pas modifier à la main : corriger FIX dans montage_voix.py).\n"
             "window.BEATS = [\n" + "".join(f"  [{J(b['id'])}, {J(b['text'])}],\n" for b in out_beats) + "];\n")
 tim = {"audio": "voice.wav", "duration": round(dur, 3),
-       "source": "voix auteur · ElevenLabs Voice Isolator + Scribe · montage par phrase · reprises égalisées · intro commune · tempo x1.3",
+       "source": "voix auteur · ElevenLabs Voice Isolator + Scribe · montage par phrase · reprises égalisées · intro commune · tempo x" + str(TEMPO_HEAD) + " (accroche) / x" + str(TEMPO),
        "beats": [{"id": b["id"], "start": b["start"], "end": b["end"], "words": b["words"], "conf": 1} for b in out_beats]}
 with open(os.path.join(EP, "timings.js"), "w") as f:
     f.write("// généré par montage_voix.py — minutage mot par mot\nwindow.TIMINGS = " + J(tim) + ";\n")

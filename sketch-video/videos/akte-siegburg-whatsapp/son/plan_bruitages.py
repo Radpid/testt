@@ -75,11 +75,13 @@ P = [
  E("thumb_press", "b10@end", -12, off=-0.05),
  # 11 · le silence : seulement le fond de la pièce et sept vibreurs lointains
  E("room_calm", "b10@end", -38, until="b11", fade=0.1, src=4.0),
- # 12 · l'été, la lettre
- E("phone_down", "b11", -14),
- E("summer_window", "b11", -30, until="b12@فمشى", fade=0.3),
- E("envelope", "b11", -18, off=0.12),
- E("pen_write", "b11@طلب", -24, dur=0.7, fade=0.1),
+ # 11b · LUI lit le message (gros plan, salon)
+ E("living_room", "b11", -32, until="b11@أنها", fade=0.15),
+ E("sofa_creak", "b11", -24, off=0.35, dur=0.6, fade=0.2),
+ # 12 · l'été, la lettre (à partir de « أنها »)
+ E("summer_window", "b11@أنها", -30, until="b12@فمشى", fade=0.3),
+ E("envelope", "b11@أنها", -18, off=0.1),
+ E("pen_write", "b11@الـmessage", -24, dur=0.7, fade=0.1),
  E("pen_roll", "b11@تعاود", -26, dur=0.4, fade=0.1),
  E("stamp", "b12@كتباتهاش", -10),
  E("pen_roll", "b12@كتباتهاش", -18, off=0.15, src=0.3),
@@ -125,16 +127,11 @@ P = [
  E("keys", "b19@بلا", -14),
  E("keys", "b19@الإذن", -16, src=0.1),
  E("highlighter", "b19@ديالو", -22),
- # 21 · le message dans le jugement
- E("phone_down", "b20", -18),
- E("paper_stack", "b20", -14, off=0.1),
- E("page_turn", "b20@بقى", -16),
- E("marker_circle", "b20@مكتوب", -22),
- E("paperclip", "b20@هكا", -24),
+ # (21 · le message dans le jugement : retirée avec b20)
  # 22 · l'affiche
- E("papers_spread", "b20@end", -24, off=1.05, dur=2.0, fade=0.4),
- E("card_drop", "b20@end", -22, off=2.6),
- E("pen_write", "b20@end", -24, off=2.7, dur=1.0, fade=0.2),
+ E("papers_spread", "b19@end", -24, off=1.05, dur=2.0, fade=0.4),
+ E("card_drop", "b19@end", -22, off=2.1),
+ E("pen_write", "b19@end", -24, off=2.2, dur=1.0, fade=0.2),
 ]
 
 SILENCE = ("b10@end", "b11")   # aucune musique : le message est parti (coupe nette, 60 ms), la musique revient avec l'été

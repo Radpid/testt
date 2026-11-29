@@ -17,15 +17,31 @@
   const chute = (n, at, x0, y0, x1, y1, rot) => { const a = T(at); n.on((t, s) => { const p = prog(t, a, 0.38); if (p <= 0) return;
     s.px = x0; s.py = y0; s.r += rot * E.out(Math.min(1, p * 1.8)); s.x += (x1 - x0) * E.out(p); s.y += (y1 - y0) * M.bounce(p); }); };
 
+  /* ═══════ 11b · LUI lit le message (b11 → b11@أنها) — PIÈCE (salon, gros plan), summary: false ═══════
+   * (relecture, 29.11.2026 : 24 s sans personnage en grand, la victime ne réagissait jamais ; recherche : il a été rabaissé devant ses
+   * collègues — « bloßzustellen », Rn. 56). Le salon de la scène 6, sans construction ; LUI sur son canapé, le téléphone allumé dans les
+   * mains : choc, puis la honte (rougeur, tête basse). Aucun collègue qui rit. « الطبيب » de la voix = lui. */
+  st.scene({ from: "b11", in: "cut", inDur: 0, summary: false, build(c) {
+    const k = X.use(c); k.bg();
+    const t0 = T("b11"), t1 = T("b11@أنها");
+    c.camera([{ at: "b11", s: 1.22, cx: 525, cy: 930 }, { at: t0 + 0.05, s: 1.3, cx: 522, cy: 920, d: Math.max(0.5, t1 - t0), ease: "lin" }]);
+    const R = L.salon(c, { cascade: false, lui: (t) => (t < t0 + 0.4
+      ? { expr: "shock", look2: [0, 0.9], headTilt: 2 }
+      : { expr: "sad", look2: [0.15, 0.95], headTilt: 12, blush: 1 }) });
+    c.sk((g, p) => D.telMini(g, p), () => ({ lueur: 1 }), 510, 1027, 1.05, 0, R.lui).on(breathe(1));
+    H.pastille(c, "« … um den Kläger in der Abteilung bloßzustellen »", "باش تحشمو قدام السرفيس", { at: t0 + 0.1, x: 520, y: 420, size: 22, micro: "laut Urteil" });
+    H.mention(c, REKO, { forme: "etiquette" });
+  } });
+
   /* ═══════ 12 · L'été : la lettre (b11 → b12@فمشى) — PAPIER ═══════
    * La suite ne passe plus par le téléphone : il lui demande PAR ÉCRIT de s'engager à ne pas recommencer. Elle n'écrit rien :
    * le trait de signature reste vide, le tampon « erfolglos » tombe. Monde = pixels (view: false). */
-  st.scene({ from: "b11", in: "cut", inDur: 0, view: false, build(c) {
-    const k = X.use(c), m = M.of(c), t0 = T("b11");
-    const aM = T("b11@الطبيب"), aT = T("b11@طلب"), aK = T("b11@تمسح"), aR = T("b11@تعاود"), aC = T("b12@كتباتهاش");   // voix (2e version, choix de l'auteur) : « …تمسح هاداك الـmessage وما تبقاش تعاود »
+  st.scene({ from: "b11@أنها", in: "cut", inDur: 0, view: false, build(c) {   // (29.11.2026) après le gros plan sur LUI (11b)
+    const k = X.use(c), m = M.of(c), t0 = T("b11@أنها");
+    const aM = t0 + 0.15, aT = t0 + 0.35, aK = T("b11@تمسح"), aR = T("b11@تعاود"), aC = T("b12@كتباتهاش");   // voix (2e version, choix de l'auteur) : « …تمسح هاداك الـmessage وما تبقاش تعاود »
     // § 4 : (590, 1010) à la fin ; cx 570, sinon le widget date et le soleil passent dans le bord rogné (x < 90) ; cy 990, sinon le haut
     // de la lettre touche l'arabe de la pastille « erfolglos » (y 504 contre 500) ; une poussée lente avant
-    c.camera([{ at: "b11", s: 1, cx: 540, cy: 960 }, { at: t0 + 0.5, s: 1.015, cx: 545, cy: 966, d: 2.0, ease: "lin" }, { at: "b12-0.05", s: 1.06, cx: 570, cy: 990, d: 0.4 }]);
+    c.camera([{ at: t0, s: 1, cx: 540, cy: 960 }, { at: t0 + 0.5, s: 1.015, cx: 545, cy: 966, d: 2.0, ease: "lin" }, { at: "b12-0.05", s: 1.06, cx: 570, cy: 990, d: 0.4 }]);
     L.papier(c, { mention: URTEIL, formes: { seed: 12, pts: [[130, 880], [950, 520], [140, 1330], [930, 760]], at: t0 + 0.2 } });
 
     // l'été : widget « JULI 25 » (il respire) et petit soleil (rayons qui tournent derrière) — 10 px plus à droite et plus bas que le § 4
@@ -71,11 +87,10 @@
       const p = prog(t, aC + 0.05, 0.5); if (p > 0) { s.x += 560 * E.in(p); s.y += 40 * p + 420 * p * p * p; s.r += 160 * p; } });
 
     // le téléphone posé : écran qui s'éteint, il glisse vers le bas à gauche et sort du cadre
-    H.fantome(c, { at: "b11", dur: 0, vert: true, eteint: (t) => clamp((t - t0) / 0.3, 0, 1) })
-      .on((t, s) => { const p = E.in(prog(t, t0, 0.5)); s.px = 525; s.py = 860; s.x += -300 * p; s.y += 900 * p; s.r += -18 * p; s.o *= p < 1 ? 1 : 0; });
+    // (29.11.2026) plus de téléphone qui glisse hors du cadre : la scène vient après le salon (11b), pas après l'écran
 
     H.pastille(c, "Unterlassungserklärung · 25.07.2025", "التزام مكتوب: ما نعاودش", { at: aK, until: aC - 0.02, x: 520, y: 420, size: 26 });
-    H.pastille(c, "« erfolglos »", "بلا نتيجة", { at: aC + 0.03, x: 520, y: 420, size: 34 });
+    H.pastille(c, "« erfolglos »", "ما كتباتهاش", { at: aC + 0.03, x: 520, y: 420, size: 34 });
   } });
 
   /* ═══════ 13 · « Plans » : le tribunal de Siegburg (b12@فمشى → b13) — ÉCRAN (montée) ═══════
@@ -91,8 +106,8 @@
 
     // Siegburg geo(7.21, 50.80) = (348, 896) : ondes (sous l'épingle), épingle qui tombe et oscille ; la carte grossit ×1,2 autour d'elle
     const PX = 348, PY = 896;
-    A.dans(P.carte.g, m.ripple(PX, PY, aS + 0.35, { n: 3, R: 120, sw: 5, dur: 0.8, gap: 0.18 }));
-    A.dans(P.carte.g, pinAt(c, PX, PY, aS));
+    A.dans(P.carte.g, m.ripple(PX, PY, aF + 0.35, { n: 3, R: 120, sw: 5, dur: 0.8, gap: 0.18 }));
+    A.dans(P.carte.g, pinAt(c, PX, PY, aF));   // (relecture) à « فمدينة » : à « Siegburg » la légende n'était lisible que 0,5 s
     // (ajout) à « فمدينة » la carte se rapproche déjà un peu de l'ouest (×1,08), comme l'application qui cherche le lieu ; puis ×1,2
     P.carte.on((t, s) => { const p1 = E.inOut(prog(t, aF - 0.1, 0.5)), p2 = E.inOut(prog(t, aS + 0.25, 0.5));
       if (p1 > 0) { s.px = PX; s.py = PY; s.s *= lerp(1, 1.08, p1) * lerp(1, 1.2 / 1.08, p2); } });
@@ -104,7 +119,7 @@
     c.text("Arbeitsgericht", 550, 850, 20, "de light", "middle", lg.g);
     c.text("Siegburg", 550, 896, 44, "de", "middle", lg.g);
     c.text("المحكمة", 550, 948, 40, "ttl", "middle", lg.g);
-    A.jaillit(lg, aS + 0.25, 550, 893, 0.3);
+    A.jaillit(lg, aF + 0.25, 550, 893, 0.3);
 
     // la fiche du lieu : son haut (poignée + titre) dépasse du bas dès la fin de la frappe (le résultat de la recherche : sinon le bas
     // de l'écran reste blanc 2 s) ; à « فمدينة » elle monte en entier (la plainte, ce qu'il réclamait), ses deux lignes à +0,15 et +0,3

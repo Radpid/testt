@@ -32,7 +32,9 @@
   st.scene({ from: 0, in: "cut", inDur: 0, build(c) {
     X.use(c);
     const m = M.of(c);
-    const aJ = T("b1@خلصات"), aS = T("b1@5");   // « 1000 » = mot n° 5 (un repère tout en chiffres est un rang) ; voix de l'auteur : « بسبب message واحد فـWhatsApp خلصات 1000 أورو »
+    // (relecture, Metricool : 56 % partaient avant 3 s sur Köln) la somme TOMBE dès « فـWhatsApp » (≈ 1,3 s) au lieu de « 1000 » (2,4 s) ;
+    // à « 1000 » (mot n° 5) : un coup de zoom + le tampon (son). ELLE plus grande ; LUI (anneau jaune) à côté de SON message dès « message ».
+    const aJ = T("b1@message") + 0.1, aS = T("b1@فـWhatsApp"), aV = T("b1@5");   // « 1000 » = mot n° 5 (un repère tout en chiffres est un rang) ; voix de l'auteur : « بسبب message واحد فـWhatsApp خلصات 1000 أورو »
     const tressaut = (t) => { const p = prog(t, aS, 0.3); return p > 0 && p < 1 ? 16 * Math.sin(Math.PI * p) : 0; };   // le fil monte de 16 px et revient
     const P = L.fil(c, { titre: "Ärzte-AC", sous: "WhatsApp-Chatgruppe · 9 Mitglieder", date: "22.05.2026", batt: 0.7, defile: tressaut, mention: STATUT });
     const F = P.fil.g;
@@ -46,7 +48,7 @@
     [[710, 430], [748, 410]].forEach(([y, w], i) => pose(c, b0.g, "gribouillis", { w, seed: 31 + i }, 324, y));
     [[780, 150, 220], [822, 90, 270]].forEach(([y, w1, w2], i) => { pose(c, b0.g, "caviar", { w: w1, seed: 50 + i }, 324, y); pose(c, b0.g, "caviar", { w: w2, seed: 60 + i }, 324 + w1 + 14, y); });
     b0.pulse("b1@message", 0.4, 0.04);
-    const elle = A.avatarVif(c, F, "ELLE", 832, 940, 32, (t) => (t < aS ? { expr: "angry", look2: [-0.6, -0.3] }
+    const elle = A.avatarVif(c, F, "ELLE", 826, 962, 48, (t) => (t < aS ? { expr: "angry", look2: [-0.6, -0.3] }
       : t < aS + 0.65 ? { expr: "shock", look2: [-0.7, 0.5], headTilt: -4 } : { expr: "worried", look2: [-0.8, 0.6] }), { k: 1 });
     elle.on((t, s) => { const p = prog(t, aS, 0.25); if (p > 0 && p < 1) s.y -= 10 * Math.sin(Math.PI * p); });   // elle sursaute
 
@@ -66,7 +68,9 @@
     c.text("verurteilt, … zu zahlen", 470, 1204, 22, "de light", "middle", b1.g);
     D.outils.tx(b1.g, "laut Urteil", 724, 1210, 17, "light", "end", { fill: "#55524B" });
     frappe(b1, aS, 502, 1142, 0.28, 1.45);   // 1,45 : à 1,9 la bulle débordait de l'écran pendant la frappe
-    A.buzz(P.tel, aS + 0.25, 12, 0.4); A.punch(P.tel, aS + 0.25, 0.05);
+    A.buzz(P.tel, aS + 0.25, 12, 0.4); A.punch(P.tel, aS + 0.25, 0.05); A.punch(P.tel, aV, 0.04);
+    const lui = A.avatarVif(c, F, "LUI", 236, 716, 36, () => ({ expr: "worried", look2: [0.7, 0.2] }), { anneau: "jaune", k: 2 });
+    A.jaillit(lui, T("b1@message") + 0.15, 236, 716, 0.3);
 
     H.pastille(c, "Schadensersatz", "تعويض", { at: "b1@أورو", yellow: true, size: 30, parent: P.bande });
 
@@ -118,7 +122,7 @@
     m.obj(D.colere, 662, 880, 1.1).pop(aJ + 0.05, 0.3).wobble(aJ + 0.35, 0.6, 10);
 
     // c.hud : fantôme du téléphone, bannière du tribunal, pastilles, étiquette de mention
-    H.fantome(c, { at: "b2", vers: [541, 1083], rot: 8 });   // sa main au début de la scène (caméra cy 930)
+    H.fantome(c, { at: "b2", vers: [541, 1083], rot: 8, dur: 0.22 });   // (relecture) 0,42 → 0,22 s : il cachait son visage jusqu'à 3,3 s   // sa main au début de la scène (caméra cy 930)
     H.banniere(c, { at: "b2@والمحكمة", until: "b2@جيبها", y: 284, sceau: true, titre: "Arbeitsgericht Siegburg" });
     H.pastille(c, "Stationsärztin", "طبيبة القسم", { at: "b2@طبيبة", until: "b2@والمحكمة-0.05", x: 520, y: 402, size: 30 });
     H.pastille(c, "« verurteilt, … zu zahlen »", "المحكمة حكمات: تخلص", { at: "b2@حكمات+0.15", x: 520, y: 402, size: 28, yellow: true, micro: "laut Urteil" });
@@ -236,14 +240,14 @@
     H.pastille(c, "echte Fälle · deutsche Gerichte", "قصص حقيقية من المحاكم", { at: "i2@حقيقية+0.15", until: "i3", x: 525, y: 1068, size: 26, yellow: true, parent: Cn });
     // j'aime + s'abonner
     const bat = (t) => (t < la ? 0 : t < la + 0.35 ? Math.sin((Math.PI * (t - la)) / 0.35) : 0.4 * (0.5 + 0.5 * Math.sin(((t - la - 0.35) / 0.9) * TAU)));
-    c.sk((g, p) => PE.props.heart(g, { size: 1.25, fill: p.on, beat: p.b }), (t) => ({ on: t >= la, b: rnd(bat(t), 10) }), 340, 1196, 1, 0, Cn).pop("i3", 0.3);
-    c.text("j'aime", 340, 1264, 30, "de", "middle", Cn).pop("i3", 0.3);
+    c.sk((g, p) => PE.props.heart(g, { size: 1.25, fill: p.on, beat: p.b }), (t) => ({ on: t >= la, b: rnd(bat(t), 10) }), 340, 1196, 1, 0, Cn).pop("i1@ياسين+0.4", 0.3);   // (relecture) dès « ياسين » : le bas du téléphone restait vide 5 s
+    c.text("j'aime", 340, 1264, 30, "de", "middle", Cn).pop("i1@ياسين+0.4", 0.3);
     c.sk((g, p) => {
       const B = U.ctx(g, 91, false, 1);
       el("path", { d: U.rrect(-150, -42, 300, 84, 22), fill: "#D2D2CB", transform: "translate(6 7)" }, g);
       U.shape(B, "btn", U.rrect(-150, -42, 300, 84, 22), p.on ? MAT.yellow : MAT.white, { sw: 3.4 });
       U.text(g, p.on ? "✓ abonné" : "+ s'abonner", 0, 14, 40, {});
-    }, (t) => ({ on: t >= fa }), 650, 1200, 1, 0, Cn).pop("i3+0.1", 0.3);
+    }, (t) => ({ on: t >= fa }), 650, 1200, 1, 0, Cn).pop("i1@ياسين+0.5", 0.3);
     A.punch(P.tel, "i3@j'aime", 0.04); A.punch(P.tel, "i3@abonne", 0.04);
   } });
 

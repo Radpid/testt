@@ -4,7 +4,7 @@
  *  18 · Première instance : définitif ? (b17)               ÉCRAN (coupe) : le ticket, « erste Instanz », la recherche « rechtskräftig » → 0 / 0
  *  19 · La règle (1) : « krank », et jusqu'à quand (b18)    ÉCRAN (T-NOTIF jaune) : le mauvais message barré, « krank bis Montag »
  *  20 · La règle (2) : le coffre (b19)                      ÉCRAN (coupe) : le coffre « Gesundheitsdaten », la clé va à son propriétaire
- *  21 · Le message dans le jugement (b20)                   PAPIER (view: false) : le chronomètre, la bulle se pose au § 8 de la page
+ *  (21 · le message dans le jugement : retirée avec b20, 29.11.2026 — la vidéo finit sur la règle)
  * Mises en place : X.lieux (fil, regle, papier) ; HUD : X.hud ; aides : X.aides.
  * Scènes ÉCRAN : tout dans c.hud (couches renvoyées par X.lieux) — pas de k.bg(), pas de c.camera / c.kick : punch et buzz.
  */
@@ -171,7 +171,7 @@
     A.punch(P.tel, aH + 0.1, 0.03);   // (ajout) « يعني » : sinon la fin de b18 était « figée » (1,6 %)
   } });
 
-  /* ═══════ 20 · La règle (2) : le coffre (b19 → b20) — ÉCRAN (coupe) ═══════
+  /* ═══════ 20 · La règle (2) : le coffre (b19 → affiche) — ÉCRAN (coupe) ═══════
    * Un diagnostic — d'un patient ou d'un collègue — est dans un coffre ; la clé, c'est l'accord de la personne : elle est à LUI. */
   st.scene({ from: "b19", in: "cut", inDur: 0, build(c) {
     X.use(c);
@@ -223,58 +223,14 @@
     revele(c.text("ما عمرك تكتب diagnostic", 525, 1128, 44, "ttl", "middle", Cn), a5, aD + 0.3);   // SES mots (b19)
     revele(c.text("لا ديال المريض، لا ديال الزميل", 525, 1194, 44, "ttl", "middle", Cn), aM - 0.2, aZ + 0.3);
     const l3 = "گروپ فيه الخدمة = ماشي privé", w3 = mes(l3, 40, "ar");
-    const hl = el("g"); el("path", { d: U.rrect(Math.round(525 - w3 / 2 - 8), 1244, Math.round(w3 + 16), 26, 8), fill: "#F8CE4E", opacity: 0.85 }, hl); c.node(hl, Cn).wipe(aY + 0.15, 0.3, "rtl");
-    c.text(l3, 525, 1262, 40, "ar strong", "middle", Cn).wipe(aY, 0.4, "rtl");
-    c.text("Keine Rechtsberatung", 525, 1340, 20, "de light", "middle", Cn).fade(aY + 0.1, 0.3);
+    const hl = el("g"); el("path", { d: U.rrect(Math.round(525 - w3 / 2 - 8), 1244, Math.round(w3 + 16), 26, 8), fill: "#F8CE4E", opacity: 0.85 }, hl); c.node(hl, Cn).wipe(aZ + 0.45, 0.3, "rtl");   // (relecture : à « ديالو » elle n'était lisible que 0,2 s)
+    c.text(l3, 525, 1262, 40, "ar strong", "middle", Cn).wipe(aZ + 0.3, 0.4, "rtl");
+    c.text("Keine Rechtsberatung", 525, 1340, 20, "de light", "middle", Cn).fade(aZ + 0.4, 0.3);
 
     H.pastille(c, "Gesundheitsdaten", "الـdiagnostic والتحاليل", { at: aF, until: aB - 0.02, size: 30, parent: P.bande });
     H.pastille(c, "« ohne seine Einwilligung »", "بلا الإذن ديالو", { at: aB, yellow: true, size: 28, parent: P.bande });
   } });
 
-  /* ═══════ 21 · Le message dans le jugement (b20 → affiche) — PAPIER (view: false) ═══════
-   * Un message s'écrit en une minute ; celui-ci est resté écrit — dans un jugement, au paragraphe 8. Caméra fixe. */
-  st.scene({ from: "b20", in: "cut", inDur: 0, view: false, build(c) {
-    X.use(c);
-    // voix (29.11.2026) : « والحكم بقى مكتوب هكا » (1 s) : la bulle part du téléphone dès qu'il est rangé, se pose sur « مكتوب » ; la scène
-    // dure 0,9 s de plus avant l'affiche (story.js). « فدقيقة » n'est plus dit : le chronomètre et « دقيقة » sont retirés.
-    const m = M.of(c), t0 = T("b20"), aK = t0 + 0.1, aH = Math.max(t0 + 0.5, T("b20@بقى")), aB = T("b20@مكتوب"), aM = T("b20@مكتوب"), aF = T("b20@هكا");
-    // § 4 : caméra fixe ; une poussée lente (×1,04, comme les autres scènes) : sans elle, le début de b20 était « figé » (2 %)
-    c.camera([{ at: "b20", s: 1, cx: 540, cy: 960 }, { at: t0 + 0.3, s: 1.04, cx: 530, cy: 960, d: 2.3, ease: "lin" }]);
-    // § 4 : formes en (950, 1240) (colonne des boutons Instagram) et (420, 1380) (sur l'étiquette) → (950, 930) et (560, 1372)
-    L.papier(c, { mention: URTEIL, formes: { seed: 21, pts: [[110, 1300], [960, 420], [950, 930], [560, 1372]], at: t0 + 0.1 } });
-
-    // le téléphone se range à gauche (centre (300, 900), ×0,5, −6°) ; il penche (±1°). Sa bulle d'origine est masquée (un pan d'écran
-    // vide) : c'est NOTRE bulle (D.bulleJugement) qui est sur l'écran, se remplit de lignes, puis s'en va
-    // § 4 : centre (300, 900) ; (320, 905) : penché de −6°, son coin gauche passait à x 86 (bord rogné)
-    // (revue) TY 905 → 965, page (690, 880, ×1) → (680, 945, ×1,08) : la composition descend et grandit (il restait 170 px de papier vide
-    // au-dessus de l'étiquette, et la citation était trop petite) ; à droite, la page reste avant la colonne des boutons (x ≤ 911 à l'écran)
-    const TX = 320, TY = 965, PX = 680, PY = 945, PS = 1.08;
-    const fan = H.fantome(c, { at: "b20", vers: [TX, TY], k: 0.5, rot: -6, dur: 0.45, reste: true, parent: c.cam, vert: true });
-    fan.on((t, s) => { if (t > t0 + 0.45) s.r += Math.sin(((t - t0) / 2.6) * TAU); });
-    el("rect", { x: 436, y: 1066, width: 392, height: 212, fill: "#FCFCF9" }, fan.g);
-    const surTel = c.sk((g, p) => D.bulleJugement(g, p), (t) => ({ n: Math.round(1 + 4 * clamp((t - aK) / 0.6, 0, 1)) }), 620, 1150, 360 / 290, 0, fan.g);
-    surTel.on((t, s) => { s.o *= t < aH ? 1 : 0; });
-
-
-    // la page du jugement (inclinée de 2°) tombe ; elle flotte ; elle « pulse » quand la bulle se pose ; cercle autour du « 8 », trombone
-    // § 4 : vol de 0,5 s à « وهادا », posée à « بقى » — avec le minutage provisoire, « بقى » arrive 0,33 s après « وهادا » : le vol dure
-    // 0,42 s (soulèvement 0,1 s + arc 0,36 s) et la bulle s'efface / la page pulse quand elle est posée (au plus tôt à « بقى »)
-    const aP = Math.max(aB, aH + 0.42);
-    const pg = c.group();
-    c.sk((g, p) => D.pageJugement(g, p), (t) => ({ cercle: rnd(E.out(prog(t, aM, 0.25)), 20), brille: rnd(prog(t, aF, 0.4), 10) }), PX, PY, PS, 2, pg.g);
-    m.build(pg, t0 + 0.1, "drop", { dist: 260, dur: 0.45 });
-    pg.on((t, s) => { s.y += 3 * Math.sin(((t - t0) / 3.2) * TAU); const p = prog(t, aP, 0.35); if (p > 0 && p < 1) { s.px = PX; s.py = PY; s.s *= 1 + 0.04 * Math.sin(Math.PI * p); } });
-    // la bulle quitte le téléphone : départ = la place de sa bulle sur l'écran rangé ; elle se soulève (×1,2), vole en arc par (480, 700)
-    // jusqu'au § 8 (centre (704, 926), incliné de 2°) ; elle se pose : sa hachure verte et son contour s'effacent, il reste le paragraphe
-    const r6 = (-6 * Math.PI) / 180, dep = [TX + Math.cos(r6) * 47.5 - Math.sin(r6) * 145, TY + Math.sin(r6) * 47.5 + Math.cos(r6) * 145], k0 = 0.5 * 360 / 290;
-    const arr = [PX + 13.4 * PS, PY + 46.5 * PS], via = [480, 760];
-    c.sk((g, p) => D.bulleJugement(g, p), (t) => ({ fond: rnd(1 - prog(t, aP, 0.3), 10) }), 0, 0, 1, 0, pg.g).on((t, s) => {
-      if (t < aH) { s.o *= 0; return; }
-      const v = E.inOut(prog(t, aH + 0.06, 0.36)), le = E.out(prog(t, aH, 0.1)), u = 1 - v;
-      const x = u * u * dep[0] + 2 * u * v * via[0] + v * v * arr[0], y = u * u * dep[1] + 2 * u * v * via[1] + v * v * arr[1];
-      s.px = 0; s.py = 0; s.x += x; s.y += y - 3 * Math.sin(((t - t0) / 3.2) * TAU) * (1 - v);   // en vol, elle ne suit pas le flottement de la page
-      s.s *= lerp(k0, PS, v) * (1 + 0.2 * le * (1 - v)); s.r += lerp(-6, 2, v); });
-
-    H.pastille(c, "im Urteil zitiert · Rn. 8", "مكتوب فالحكم", { at: aM, x: 520, y: 420, size: 28, yellow: true });
-  } });
+  /* (29.11.2026) scène 21 « le message dans le jugement » (b20) retirée avec la phrase b20, choix de l'auteur : la vidéo finit sur
+   * la règle (scène 20). Le code est dans l'historique git (commit 69daa62). */
 });

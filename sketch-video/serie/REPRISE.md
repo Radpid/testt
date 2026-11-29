@@ -23,7 +23,7 @@ Les comptes rendus détaillés de chaque étape sont dans `videos/<épisode>/eta
 | 04 | `akte-koeln-transfusion` | **fini** : voix montée, son, rendu final, description (28.11.2026) | à publier (la vidéo est dans `out/`, hors git : la refaire avec `engine/render.mjs` + `son/mixage.py` si le conteneur est neuf) |
 | 05 | `akte-krefeld-nacht` | décors 1, décors 2 | étape 3 : décors 3 + HUD (decor-3.js fait, story.js en cours) |
 | 06 | `akte-lehrte-mtx` | décors 1, décors 2 | étape 3 : décors 3 + HUD (decor-3.js et dessins délicats faits, story.js en cours) |
-| 07 → **AKTE 05** | `akte-siegburg-whatsapp` | **fini (29.11.2026)** : voix de l'auteur montée (×1,2, accroche ×1,1, phrase ajoutée b3b), scènes recalées, son (51 bruits + jazz), `out/AKTE05_Gruppe_v1.mp4`, `out/AKTE05_couverture.png`, `instagram.md` | publier (mer./jeu. 18 h conseillé) ; les épisodes suivants prennent les numéros 06, 07… dans l'ordre de publication |
+| 07 → **AKTE 05** | `akte-siegburg-whatsapp` | **v2 (29.11.2026)** : 2 phrases ajoutées par l'auteur (b3b carte, b5b planning), b20 coupé (choix de l'auteur), plus de vibreur, relecture « erreurs passées » appliquée (accroche, LUI en gros plan, ELLE qui entre, textes lisibles) ; `out/AKTE05_Gruppe_v2.mp4` | publier (mer./jeu. 18 h conseillé) ; les épisodes suivants prennent les numéros 06, 07… dans l'ordre de publication |
 | 08 | `akte-duesseldorf-titel` | décors 1, décors 2 | étape 3 : décors 3 + HUD (decor-3.js fait, story.js en cours) |
 | 09 | `akte-friedrichshafen-nacht` | décors 1, décors 2 | étape 3 : décors 3 + HUD (decor-3.js en cours) |
 

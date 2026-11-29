@@ -340,6 +340,21 @@ videos/<episode>/
 - Une vague dure ≈ 48 h : un épisode tous les 3–4 jours ne se chevauche pas.
 - Metricool ne donne ni la courbe de rétention ni les non-abonnés : les lire dans l'application Instagram.
 
+## Erreurs à ne plus refaire (relecture d'AKTE 05, 29.11.2026 — d'après les retours des épisodes 01 à 04)
+
+- **Image 0 → 1,5 s** : le « prix » (la somme, la peine) visible avant 1,5 s, même si la voix le dit après ; les deux
+  personnes en GRAND (pas des avatars de 32 px) ; aucun objet de transition (fantôme du téléphone) sur un visage.
+- **La victime réagit, en gros plan** (choc → honte, rougeur), au moins une fois ; jamais plus de ≈ 15 s sans
+  personnage en grand.
+- **Une scène = quelqu'un qui agit** : une pièce vide pendant 4 s est « figée » même si des objets bougent → le
+  personnage entre en VRAIE marche (pieds qui mènent le corps, technique de la scène 14 d'AKTE 05).
+- **Tout texte lisible ≥ 0,7 s** : une pastille posée à la fin d'une scène, une ligne révélée sur le dernier mot ou
+  une révélation de 1,2 s quand la loupe part après 0,4 s = jamais lus → les recaler (planche image par image).
+- **Une phrase ajoutée par l'auteur = sa scène** (AKTE 05 : la carte « لأي واحد هنا فألمانيا », le planning du
+  week-end) ; la dernière phrase ne doit pas pouvoir s'entendre comme « définitif » (b20 retiré).
+- **Pas de vibreur** dans les bruitages (retour de l'auteur, AKTE 05) : un tampon, du papier, des doigts sur du verre.
+- **Mots à l'écran** : quand l'auteur a dit le mot (« الـdiagnostic », « ما كتباتهاش »), le reprendre tel quel.
+
 ## Couverture Instagram (demande de l'auteur, AKTE 04)
 
 - Une image À PART (pas dans la vidéo : l'accroche doit rester la 1re seconde), 1080 × 1920, importée dans Instagram

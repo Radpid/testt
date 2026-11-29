@@ -641,11 +641,11 @@
       },
       above(c, cells) {
         const k = kit(c);
-        k.card(110, 1160, 760, 290, { seed: 990 }).pop(LAST + "@end+2.6", 0.4);
-        c.text(QUESTION_LIGNES[0], 490, 1236, 46, "ttl", "middle").wipe(LAST + "@end+2.7", 0.5, "rtl");
-        c.text(QUESTION_LIGNES[1], 490, 1302, 52, "ttl", "middle").wipe(LAST + "@end+2.85", 0.5, "rtl");
-        c.text("كتب ليا فالكومنتير", 490, 1392, 40, "ar strong", "middle").wipe(LAST + "@end+3.1", 0.5, "rtl");
-        c.put(`<path d="M800 1392 C 870 1392, 905 1360, 916 1300 M897 1314 L916 1300 L925 1322" stroke="#1C1A1C" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).wipe(LAST + "@end+3.3", 0.4);
+        k.card(110, 1160, 760, 290, { seed: 990 }).pop(LAST + "@end+2.1", 0.4);
+        c.text(QUESTION_LIGNES[0], 490, 1236, 46, "ttl", "middle").wipe(LAST + "@end+2.2", 0.5, "rtl");
+        c.text(QUESTION_LIGNES[1], 490, 1302, 52, "ttl", "middle").wipe(LAST + "@end+2.35", 0.5, "rtl");
+        c.text("كتب ليا فالكومنتير", 490, 1392, 40, "ar strong", "middle").wipe(LAST + "@end+2.6", 0.5, "rtl");
+        c.put(`<path d="M800 1392 C 870 1392, 905 1360, 916 1300 M897 1314 L916 1300 L925 1322" stroke="#1C1A1C" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).wipe(LAST + "@end+2.8", 0.4);
         cells.forEach((cell) => {
           const g = el("g"); const C = SC.util.ctx(g, 950 + cell.i, false, 1);
           SC.util.shape(C, "o", SC.util.rrect(cell.x, cell.y, cell.w, cell.h, 14), {}, { sw: 3 });
