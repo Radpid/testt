@@ -30,7 +30,7 @@
    * est déjà à sa place (état de fin de la scène 17). Composition : storyboard § 4, scène 17 (pixels, défilement 0). */
   const filJugement = (c, P) => {
     const F = P.fil.g, m = M.of(c);
-    const t0 = T("b16"), aV = T("b16@ممنوع"), a1 = T("b16@و1000"), aT = T("b16@تعويض"), aL = T("b16@ليه"), t17 = T("b17");
+    const t0 = T("b16"), aV = T("b16@ممنوع"), a1 = T("b16@بـ1000"), aT = T("b16@تعويض"), aL = T("b16@لداك"), t17 = T("b17");   // voix : la somme, puis « وممنوع تعاودها »
     // SON message, envoyé (vert), qui dépasse en haut du fil : seule L9 se lit sous le bord (le brouillon, décalé de −576 : son bas à y 640)
     const sg = c.group(F).on((t, s) => { s.y -= 576; });
     // L1–L8 restent au-dessus du bord du fil (jamais visibles) : opacité 0 (sinon overlapscan les compte sous la bande)
@@ -52,7 +52,7 @@
     const q1 = "« … es ab sofort zu unterlassen, … »", q2 = "« … insbesondere … wie WhatsApp … »";   // citations (annexe C) ; tailles ajustées à la bulle
     c.text(q1, 372, 818, Math.min(24, Math.floor((24 * 340) / mes(q1, 24, "light"))), "de light", "start", bI.g);
     c.text(q2, 372, 858, Math.min(21, Math.floor((21 * 340) / mes(q2, 21, "light"))), "de light", "start", bI.g);
-    A.jaillit(bI, aV, 502, 894, 0.3);
+    A.jaillit(bI, t0 + 0.55, 502, 894, 0.3);   // la bulle du haut arrive avec l'expéditeur ; son panneau claque à « ممنوع »
 
     // le ticket de caisse : posé AVANT la bulle « à payer » (elle cache son haut : il sort de sous la bulle) ; il sort à « ليه », il pend
     const tk = c.sk((g, p) => D.ticketCaisse(g, p), (t) => ({ sorti: rnd(clamp((t - aL - 0.1) / (t17 + 0.4 - aL - 0.1), 0, 1), 20), lignes: rnd(1 + clamp((t - t17 - 0.35) / 0.15, 0, 1), 10) }), 430, 1112, 1, 0, F);
@@ -88,13 +88,13 @@
    * 2026 : interdiction de recommencer, et 1 000 euros À PAYER au collègue. L'image de la première seconde, comprise. */
   st.scene({ from: "b16", in: "cut", inDur: 0.36, build(c) {
     X.use(c);
-    const t0 = T("b16"), aV = T("b16@ممنوع"), a1 = T("b16@و1000"), aT = T("b16@تعويض");
+    const t0 = T("b16"), aV = T("b16@ممنوع"), a1 = T("b16@بـ1000"), aT = T("b16@تعويض");
     const P = L.fil(c, Object.assign({ entree: "notif", banniere: { sceau: true, titre: "Arbeitsgericht Siegburg", ligne: "Urteil vom 22.05.2026", ar: "الحكم" },
       dateAvant: "", mention: URTEIL, saisie: { curseur: false } }, FIL));
     filJugement(c, P);
     A.buzz(P.tel, a1 + 0.25, 10); A.punch(P.tel, a1 + 0.25, 0.05);
-    H.pastille(c, "« ab sofort zu unterlassen »", "ممنوع تعاودها", { at: aV + 0.1, until: aT - 0.02, size: 26, parent: P.bande });
-    H.pastille(c, "Schadensersatz · 1.000,00 EUR", "تعويض", { at: aT, yellow: true, size: 26, parent: P.bande });
+    H.pastille(c, "Schadensersatz · 1.000,00 EUR", "تعويض", { at: aT, until: aV - 0.02, yellow: true, size: 26, parent: P.bande });
+    H.pastille(c, "« ab sofort zu unterlassen »", "ممنوع تعاودها", { at: aV + 0.1, size: 26, parent: P.bande });
   } });
 
   /* ═══════ 18 · Première instance : définitif ? (b17 → b18) — ÉCRAN (coupe) ═══════
@@ -125,7 +125,7 @@
     A.punch(P.tel, aW + 0.2, 0.025);   // (ajout) « 0 / 0 »
     A.punch(P.tel, t17 + 0.7, 0.025, 0.7);   // (ajout) « ابتدائي » : le téléphone se rapproche doucement (sinon b17 « figé » à 1,7 %)
 
-    H.pastille(c, "Schadensersatz · 1.000,00 EUR", "تعويض", { until: t17 + 0.23, yellow: true, size: 26, parent: P.bande });
+    H.pastille(c, "« ab sofort zu unterlassen »", "ممنوع تعاودها", { until: t17 + 0.23, size: 26, parent: P.bande });
     H.pastille(c, "erste Instanz", "حكم ابتدائي", { at: t17 + 0.25, until: aS - 0.02, size: 30, parent: P.bande });
     H.pastille(c, "Stand Juli 2026: nicht rechtskräftig", "يوليوز 2026: مازال ماشي نهائي", { at: aS, until: aN - 0.02, size: 24, parent: P.bande });
     H.pastille(c, "Berufung möglich · LAG Köln", "الاستئناف ممكن", { at: aN, size: 26, parent: P.bande });
@@ -135,7 +135,7 @@
    * Dans le groupe du travail : seulement « malade » et jusqu'à quand. Le mauvais message (le sien, en miniature) est barré. */
   st.scene({ from: "b18", in: "cut", inDur: 0.36, build(c) {
     X.use(c);
-    const t0 = T("b18"), aG = T("b18@فالگروپ"), aK = T("b18@كتب"), aR = T("b18@غير"), aN = T("b18@krank"), aH = T("b18@وحتى"), aL = T("b18@لإمتى");
+    const t0 = T("b18"), aG = T("b18@فالـgroup"), aK = T("b18@كتب"), aR = T("b18@غير"), aN = T("b18@krank"), aH = T("b18@يعني"), aL = T("b18@المريض");
     // le ruban se déroule APRÈS la remontée de la bannière jaune (même zone : à t0 + 0,92, on lisait deux « القاعدة » l'un sur l'autre)
     const P = L.regle(c, { entree: "notif", banniere: { jaune: true, ar: "القاعدة" }, dateAvant: FIL.date, batt: 0.7, rubanAt: t0 + 1.1,
       mention: ["§ 5 EFZG · Keine Rechtsberatung", ""] });
@@ -163,21 +163,21 @@
     // la règle, mot pour mot (b18) : ligne 1 ← ; ligne 2 ← au rythme de la voix
     // (revue) y 1090 / 1160 → 1140 / 1222 : le bas de la page (y 1200 → 1384) restait vide ; la règle se lit mieux, détachée de « toi »
     c.text("فالگروپ ديال الخدمة", 525, 1140, 46, "ttl", "middle", Cn).wipe(aG + 0.3, 0.4, "rtl");
-    revele(c.text("كتب غير krank، وحتى لإمتى", 525, 1222, 46, "ttl", "middle", Cn), aK, aL + 0.3);
+    revele(c.text("كتب غير krank", 525, 1222, 46, "ttl", "middle", Cn), aK, aN + 0.3);
 
     H.pastille(c, "krank", "مريض", { at: aN, until: aH + 0.08, yellow: true, size: 34, parent: P.bande });
     H.pastille(c, "krank bis Montag", "مريض حتى للإثنين", { at: aH + 0.1, size: 30, parent: P.bande });
     A.punch(P.tel, aN, 0.04);
-    A.punch(P.tel, aH + 0.1, 0.03);   // (ajout) « وحتى » : sinon la fin de b18 était « figée » (1,6 %)
+    A.punch(P.tel, aH + 0.1, 0.03);   // (ajout) « يعني » : sinon la fin de b18 était « figée » (1,6 %)
   } });
 
   /* ═══════ 20 · La règle (2) : le coffre (b19 → b20) — ÉCRAN (coupe) ═══════
    * Un diagnostic — d'un patient ou d'un collègue — est dans un coffre ; la clé, c'est l'accord de la personne : elle est à LUI. */
   st.scene({ from: "b19", in: "cut", inDur: 0, build(c) {
     X.use(c);
-    const m = M.of(c), t0 = T("b19"), aD = T("b19@diagnostic"), aM = T("b19@مريض"), aZ = T("b19@زميل"), a5 = T("b19@5"), aK = T("b19@كيتكتبش"),
+    const m = M.of(c), t0 = T("b19"), aD = T("b19@diagnostic"), aM = T("b19@مريض"), aZ = T("b19@زميل"), a5 = T("b19@ما"), aK = T("b19@ديالك"),
       aB = T("b19@بلا"), aI = T("b19@الإذن"), aY = T("b19@ديالو"), aF = aD + 0.55;
-    const P = L.regle(c, { batt: 0.7, reflet: false, mention: ["DSGVO Art. 9", "قانون حماية المعطيات"] });
+    const P = L.regle(c, { batt: 0.7, reflet: false, mention: ["DSGVO Art. 9", "بلا الإذن ديالو"] });
     const Cn = P.contenu;
     // les crochets (vis + crochet) attendent les clés. § 4 : 2e crochet en (812, 760) ; (818, 800) : la clé jaune et l'anneau de la
     // grise se chevauchaient (et plus encore en se balançant)
@@ -220,14 +220,14 @@
 
     // la règle (b19, mot pour mot) : lignes 1 et 2 ← au rythme de la voix ; ligne 3 + surligneur ; « Keine Rechtsberatung »
     // (lignes 4 à 6 px plus espacées que le § 4 : les boîtes de la police Lalezar se touchaient)
-    revele(c.text("الـdiagnostic ديال مريض ولا زميل", 525, 1128, 44, "ttl", "middle", Cn), t0, aZ + 0.3);
-    revele(c.text("ما كيتكتبش بلا الإذن ديالو", 525, 1194, 44, "ttl", "middle", Cn), a5, aY + 0.3);
+    revele(c.text("ما عمرك تكتب diagnostic", 525, 1128, 44, "ttl", "middle", Cn), a5, aD + 0.3);   // SES mots (b19)
+    revele(c.text("لا ديال المريض، لا ديال الزميل", 525, 1194, 44, "ttl", "middle", Cn), aM - 0.2, aZ + 0.3);
     const l3 = "گروپ فيه الخدمة = ماشي privé", w3 = mes(l3, 40, "ar");
     const hl = el("g"); el("path", { d: U.rrect(Math.round(525 - w3 / 2 - 8), 1244, Math.round(w3 + 16), 26, 8), fill: "#F8CE4E", opacity: 0.85 }, hl); c.node(hl, Cn).wipe(aY + 0.15, 0.3, "rtl");
     c.text(l3, 525, 1262, 40, "ar strong", "middle", Cn).wipe(aY, 0.4, "rtl");
     c.text("Keine Rechtsberatung", 525, 1340, 20, "de light", "middle", Cn).fade(aY + 0.1, 0.3);
 
-    H.pastille(c, "Gesundheitsdaten", "المعطيات الصحية", { at: aF, until: aB - 0.02, size: 30, parent: P.bande });
+    H.pastille(c, "Gesundheitsdaten", "الـdiagnostic والتحاليل", { at: aF, until: aB - 0.02, size: 30, parent: P.bande });
     H.pastille(c, "« ohne seine Einwilligung »", "بلا الإذن ديالو", { at: aB, yellow: true, size: 28, parent: P.bande });
   } });
 
@@ -235,7 +235,9 @@
    * Un message s'écrit en une minute ; celui-ci est resté écrit — dans un jugement, au paragraphe 8. Caméra fixe. */
   st.scene({ from: "b20", in: "cut", inDur: 0, view: false, build(c) {
     X.use(c);
-    const m = M.of(c), t0 = T("b20"), aK = T("b20@كيتكتب"), aQ = T("b20@فدقيقة"), aH = T("b20@وهادا"), aB = T("b20@بقى"), aM = T("b20@مكتوب"), aF = T("b20@فالحكم");
+    // voix (29.11.2026) : « والحكم بقى مكتوب هكا » (1 s) : la bulle part du téléphone dès qu'il est rangé, se pose sur « مكتوب » ; la scène
+    // dure 0,9 s de plus avant l'affiche (story.js). « فدقيقة » n'est plus dit : le chronomètre et « دقيقة » sont retirés.
+    const m = M.of(c), t0 = T("b20"), aK = t0 + 0.1, aH = Math.max(t0 + 0.5, T("b20@بقى")), aB = T("b20@مكتوب"), aM = T("b20@مكتوب"), aF = T("b20@هكا");
     // § 4 : caméra fixe ; une poussée lente (×1,04, comme les autres scènes) : sans elle, le début de b20 était « figé » (2 %)
     c.camera([{ at: "b20", s: 1, cx: 540, cy: 960 }, { at: t0 + 0.3, s: 1.04, cx: 530, cy: 960, d: 2.3, ease: "lin" }]);
     // § 4 : formes en (950, 1240) (colonne des boutons Instagram) et (420, 1380) (sur l'étiquette) → (950, 930) et (560, 1372)
@@ -253,11 +255,6 @@
     const surTel = c.sk((g, p) => D.bulleJugement(g, p), (t) => ({ n: Math.round(1 + 4 * clamp((t - aK) / 0.6, 0, 1)) }), 620, 1150, 360 / 290, 0, fan.g);
     surTel.on((t, s) => { s.o *= t < aH ? 1 : 0; });
 
-    // le chronomètre : pop, la couronne s'enfonce, l'aiguille fait UN tour (0,74 s), puis tremble ; « دقيقة » ←
-    const ch = c.sk((g, p) => D.chrono(g, p), (t) => { const u = t - aK; return { a: u < 0 ? 0 : u < 0.74 ? Math.round((u / 0.74) * 360) : 360 + Math.round(3 * Math.exp(-3 * (u - 0.74)) * Math.sin((u - 0.74) * 30)),
-      couronne: u > 0 && u < 0.25 ? 1 : 0 }; }, 190, 520);
-    A.jaillit(ch, aK, 190, 520, 0.3);
-    c.text("دقيقة", 330, 536, 40, "ttl", "middle").wipe(aQ, 0.25, "rtl");
 
     // la page du jugement (inclinée de 2°) tombe ; elle flotte ; elle « pulse » quand la bulle se pose ; cercle autour du « 8 », trombone
     // § 4 : vol de 0,5 s à « وهادا », posée à « بقى » — avec le minutage provisoire, « بقى » arrive 0,33 s après « وهادا » : le vol dure

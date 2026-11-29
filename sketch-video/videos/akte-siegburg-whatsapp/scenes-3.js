@@ -22,7 +22,7 @@
    * le trait de signature reste vide, le tampon « erfolglos » tombe. Monde = pixels (view: false). */
   st.scene({ from: "b11", in: "cut", inDur: 0, view: false, build(c) {
     const k = X.use(c), m = M.of(c), t0 = T("b11");
-    const aM = T("b11@الطبيب"), aT = T("b11@طلب"), aK = T("b11@تكتب"), aR = T("b11@تعاودهاش"), aC = T("b12@كتباتش");
+    const aM = T("b11@الطبيب"), aT = T("b11@طلب"), aK = T("b11@تمسح"), aR = T("b11@تعاود"), aC = T("b12@كتباتهاش");   // voix (2e version, choix de l'auteur) : « …تمسح هاداك الـmessage وما تبقاش تعاود »
     // § 4 : (590, 1010) à la fin ; cx 570, sinon le widget date et le soleil passent dans le bord rogné (x < 90) ; cy 990, sinon le haut
     // de la lettre touche l'arabe de la pastille « erfolglos » (y 504 contre 500) ; une poussée lente avant
     c.camera([{ at: "b11", s: 1, cx: 540, cy: 960 }, { at: t0 + 0.5, s: 1.015, cx: 545, cy: 966, d: 2.0, ease: "lin" }, { at: "b12-0.05", s: 1.06, cx: 570, cy: 990, d: 0.4 }]);
@@ -43,10 +43,11 @@
     const lt = c.group(c.clipped(0, -600, 1080, 1945, env.g));   // rien de la lettre sous le bas de l'enveloppe (y 1345)
     c.sk((g, p) => D.enveloppe(g, p), () => ({ partie: "devant" }), EX, EY, 1, 0, env.g);
     m.build(env, t0 + 0.12, "right", { dist: 320, dur: 0.4 });
+    env.on((t, s) => { if (t > t0 + 0.6) s.x += 5 * Math.sin(((t - t0 - 0.6) / 3.4) * TAU); });   // l'enveloppe glisse doucement sur la table
 
     // la lettre : elle monte hors de l'enveloppe (540 px : au départ, son haut est caché derrière le devant), se déplie, flotte
     const LX = 620, LY = 865, aL = aM + 0.1;
-    lt.on((t, s) => { s.y += 540 * (1 - E.out(prog(t, aL, 0.45))); if (t > aL + 0.45) s.y += 2 * Math.sin(((t - aL - 0.45) / 3) * TAU); });
+    lt.on((t, s) => { s.y += 540 * (1 - E.out(prog(t, aL, 0.45))); if (t > aL + 0.45) s.y += 6 * Math.sin(((t - aL - 0.45) / 2.6) * TAU); });   // (29.11.2026, voix ×1,2) flotte plus : la scène était « figée »
     c.sk((g, p) => D.lettre(g, p), (t) => ({ plie: rnd(1 - E.out(prog(t, aL + 0.3, 0.35)), 10), signature: rnd(prog(t, aK, 0.35), 20) }), LX, LY, 1, 0, lt.g);
     A.avatarVif(c, lt.g, "LUI", LX - 174, LY - 233, 34, () => ({ expr: "focused", look2: [0.4, 0.3] }), { k: 4 });
     // titre tapé (ancré à gauche pour que la frappe avance), date tapée
@@ -120,7 +121,7 @@
   st.scene({ from: "b13", in: "slideUp", inDur: 0.34, build(c) {
     X.use(c);
     SketchUI.dots(c, -1500, -150, 4080, 2700);   // pas de k.bg() : pendant le glissement, la scène d'avant reste visible au-dessus
-    const m = M.of(c), t0 = T("b13"), aF = T("b13@وفآخر"), aK = T("b13@خلا"), aS = T("b13@السبيطار");
+    const m = M.of(c), t0 = T("b13"), aF = T("b13@وفاللخر"), aK = T("b13@حتى"), aS = T("b13@السبيطار");
     c.camera([{ at: "b13", s: 1.0, cx: 540, cy: 920 }, { at: "b13+0.1", s: 1.03, cx: 540, cy: 920, d: 2.8, ease: "lin" }]);
     // la roue du widget date : elle tourne (illisible) jusqu'à « وفآخر », ralentit et se cale en 0,4 s, petit rebond
     const posW = (t) => { if (t < aF) return Math.round((t - t0) * 600);
@@ -172,7 +173,7 @@
    * en civil (tuile A), elle (tuile B) ; elle parle (seule fois avec la juge) ; sa bulle contient le camembert. */
   st.scene({ from: "b14", in: "cut", inDur: 0.36, build(c) {
     X.use(c);
-    const t0 = T("b14"), aH = T("b14@هي"), aG = T("b14@الگروپ"), a7 = T("b14@70%"), aP = T("b14@privé"), aE = T("b14@end");
+    const t0 = T("b14"), aH = T("b14@هي"), aG = T("b14@group"), a7 = T("b14@70%"), aP = T("b14@privé"), aE = T("b14@end");
     const parle = (t) => t >= aG && t < aE;
     const P = L.appel(c, { entree: "montee", mention: REKO, batt: 0.8, tuilesAt: t0 + 0.4, actif: [{ at: aH, tuile: "B" }],
       micro: (t) => (parle(t) ? 0.65 + 0.35 * Math.sin(t * 15) : t >= aH ? 0.3 : 0) });
@@ -214,7 +215,7 @@
    * bulle et se pose à cheval sur les deux tuiles ; la part de 30 % devient jaune ; « privat » est rayé ; « uneinsichtig ». */
   st.scene({ from: "b15", in: "cut", inDur: 0, build(c) {
     X.use(c);
-    const t0 = T("b15"), aG = T("b14@الگروپ"), aJ = T("b15@جاوباتها"), a3 = T("b15@و30%"), aK = T("b15@خدمة"), aY = T("b15@يعني"), aM = T("b15@ماشي"), aP = T("b15@privé"), aE = T("b15@end");
+    const t0 = T("b15"), aG = T("b14@group"), aJ = T("b15@جاوباتها"), a3 = T("b15@30%"), aK = T("b15@خدمة"), aY = T("b15@يعني"), aM = T("b15@ماشي"), aP = T("b15@privé"), aE = T("b15@end");
     const P = L.appel(c, { mention: REKO, batt: 0.8, reflet: false, plaque: false, actif: [{ at: t0 - 5, tuile: "B" }, { at: t0, tuile: "A" }],
       micro: (t) => (t >= a3 && t < aE ? 0.65 + 0.35 * Math.sin(t * 15) : 0.3), dossier: (t) => E.inOut(prog(t, aJ + 0.5, 0.5)),
       // la présidente lève la main (bras droit, main à côté de son visage (600, 691) : à [150, −100] elle touchait l'épaule d'AS2),

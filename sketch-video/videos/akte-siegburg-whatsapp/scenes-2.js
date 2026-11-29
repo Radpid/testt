@@ -16,7 +16,7 @@
   const URTEIL = ["laut Urteil", "حسب الحكم"], EXTRAIT = ["laut Urteil (Auszug der Nachricht)", "حسب الحكم"], REKO = ["Rekonstruktion", "مشهد تمثيلي"];
   const FIL = { titre: "Ärzte-AC", sous: "WhatsApp-Chatgruppe · 9 Mitglieder", date: "Sa · 31.05.2025" };
   // b10 est une phrase [FR] : traduction PROVISOIRE (scenario.md, « Phrases [FR] »), à remplacer par les mots de l'auteur (storyboard R5)
-  const TRAD_B10 = "يعني: غير شي ريح حاصل ليه.";
+  const TRAD_B10 = "هادا راه غير كيتبوحط علينا";   // SES mots (b10, 29.11.2026), à la place de la traduction [FR]
 
   // dessin fixe posé en (x, y) dans un parent
   const pose = (c, parent, fn, o, x, y, s) => { const g = el("g", { transform: `translate(${x} ${y})${s ? ` scale(${s})` : ""}` }); D[fn](g, o || {}); return c.node(g, parent); };
@@ -96,7 +96,7 @@
     // papier du fond limité au cadre (k.bg() monte jusqu'à y −1500 : pendant le glissement, il cachait le salon qui doit rester visible au-dessus)
     SketchUI.dots(c, -1500, -150, 4080, 2700);
     const m = M.of(c), t0 = T("b6");
-    const aZ = T("b6@زميلتو"), aK = T("b6@كتبات"), aH = T("b6@حتى"), aF = T("b6@خديت"), aG = T("b6@gardes");
+    const aZ = T("b6@الزميلة"), aK = T("b6@كتبات"), aH = T("b6@بلي"), aF = T("b6@تاخد"), aG = T("b6@gardes");   // voix : « …كتبات بلي غادي تاخد les gardes ديالو »
     // § 4 : poussée ×1,03 puis ×1,08 à « خديت » ; sans ce zoom (et cy 916) : à ×1,08, le haut du tableau montait sous la traduction
     // de la pastille et ses pieds descendaient sur l'étiquette de mention (les deux à la fois : la pièce est trop haute pour ×1,08)
     c.camera([{ at: "b6", s: 1.0, cx: 540, cy: 916 }, { at: "b6+0.1", s: 1.03, cx: 540, cy: 916, d: 1.2, ease: "lin" }]);
@@ -136,7 +136,7 @@
    * Dans son message, elle écrit sa colère : un week-end payé 549 euros, fichu. UNE bulle, contour en pointillé (brouillon). */
   st.scene({ from: "b7", in: "cut", inDur: 0.4, build(c) {
     X.use(c);
-    const t0 = T("b7"), a1 = T("b7@1"), aE = T("b7@أورو"), aW = T("b7@ومشى"), l3 = Math.max(a1, t0 + 0.42);
+    const t0 = T("b7"), a1 = T("b7@4"), aE = T("b7@أورو"), aW = T("b7@حيت"), l3 = Math.max(a1, t0 + 0.42);   // voix : « وبسبب هادشي، مشات ليها 549 (mot n° 4) أورو على weekend، حيت… »
     // départ : son téléphone à la fin de la scène 7 (monde (530, 1073), caméra cy 916, ×1,135 à l'écran)
     const P = L.fil(c, Object.assign({ entree: "plongee", depuis: [529, 1119, 0.07], batt: 0.8, mention: EXTRAIT, saisie: { curseur: false } }, FIL));
     const F = P.fil.g;
@@ -167,7 +167,7 @@
    * Le même message contient les diagnostics du collègue (barres noires) ; elle les tenait d'une collègue des urgences (sans visage). */
   st.scene({ from: "b8", in: "cut", inDur: 0, build(c) {
     const k = X.use(c);
-    const t0 = T("b8"), aK = T("b8@كتبات"), aD = T("b8@diagnostics"), aY = T("b8@ديالو"), aA = T("b8@عاوداتهم"), aL = T("b8@ليها"), aZ = T("b8@زميلة"), aU = T("b8@المستعجلات");
+    const t0 = T("b8"), aK = T("b8@كتبات"), aD = T("b8@diagnostic"), aY = T("b8@ديالو"), aA = T("b8@عاوداتهم"), aL = T("b8@ليها"), aZ = T("b8@زميلة"), aU = T("b8@المستعجلات");
     const P = L.fil(c, Object.assign({ at: "b7", batt: 0.7, mention: URTEIL, saisie: { curseur: false } }, FIL));
     const F = P.fil.g;
     pose(c, F, "sepDate", { texte: "Samstag, 31. Mai 2025" }, 525, 606);
@@ -220,8 +220,10 @@
    * la loupe rentre dans la ligne ; son pouce va sur le bouton d'envoi. */
   st.scene({ from: "b9", in: "cut", inDur: 0, build(c) {
     X.use(c);
-    const t0 = T("b9"), aV = T("b9@Vielleicht"), aP = T("b9@Pups"), aQ = T("b9@quer"), t10 = T("b10"), aFin = T("b10@end");
-    const mots = ["b9@Vielleicht", "b9@sitzt", "b9@aber", "b9@ein", "b9@Pups", "b9@quer"].map(T);
+    const t0 = T("b9"), t10 = T("b10@كيتبوحط") - 0.15, aFin = T("b10@end");
+    // la phrase allemande n'est pas dite : ses six mots s'écrivent de « وزادت » à « كيتبوحط » (≈ 0,17 s par mot), puis SES mots en dessous
+    const mots = [0, 1, 2, 3, 4, 5].map((j) => t0 + 0.08 + j * Math.min(0.2, (t10 - t0 - 0.2) / 6));
+    const aV = mots[0], aP = mots[4], aQ = mots[5];
     const appui = (t) => clamp((t - (aFin - 0.05)) / 0.08, 0, 1);
     const P = L.fil(c, Object.assign({ at: "b7", batt: 0.6, mention: EXTRAIT, saisie: { curseur: false, appui } }, FIL));
     const F = P.fil.g;
@@ -271,7 +273,7 @@
     X.use(c);
     const t0 = T("b10@end"), t11 = T("b11"), dt = t11 - t0 < 1.1 ? 0.06 : 0.09, gel = t0 + 0.95;   // § 6.3 : silence plus court → 0,06 s
     const defile = A.defileur(0, [{ at: t0, dy: 150, d: 0.4 }]);
-    const P = L.fil(c, Object.assign({ at: "b7", batt: 0.5, mention: REKO, defile, semisStop: t0, pale: (t) => clamp((t - t0 - 0.4) / 0.3, 0, 1),
+    const P = L.fil(c, Object.assign({ at: "b7", batt: 0.5, mention: REKO, defile, semisStop: t0, tenu: false, pale: (t) => clamp((t - t0 - 0.4) / 0.3, 0, 1),
       saisie: { curseur: false, parti: (t) => t >= t0, appui: (t) => 1 - clamp((t - t0) / 0.08, 0, 1) } }, FIL));
     const F = P.fil.g;
     pose(c, F, "sepDate", { texte: "Samstag, 31. Mai 2025" }, 525, 606);

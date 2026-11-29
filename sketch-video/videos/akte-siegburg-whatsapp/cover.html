@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>AKTE 05 – couverture Instagram</title>
+<!-- Couverture du Reel (image à importer dans Instagram : « Modifier la couverture » → « Ajouter depuis la pellicule »).
+     1080 × 1920 ; tout l'important dans le carré 3:4 du profil (y 240–1680, x 90–990). Rendu : node videos/akte-siegburg-whatsapp/cover.mjs -->
+<link rel="stylesheet" href="../../engine/sketch.css">
+<style>
+  html, body { margin: 0; background: #F7F7F1; }
+  svg { display: block; }
+  .ttl { font-family: Lalezar; }
+  .ar { font-family: "Plex Arabic"; font-weight: 700; }
+  .de { font-family: Kalam; font-weight: 700; }
+</style>
+</head>
+<body>
+<svg id="c" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../../engine/vendor/rough.js"></script>
+<script src="../../serie/lib/cast.js"></script>
+<script src="../../serie/lib/sketch-cast.js"></script>
+<script src="../../serie/lib/persona.js"></script>
+<script src="decor.js"></script>
+<script src="decor-2.js"></script>
+<script src="decor-3.js"></script>
+<script>
+(async function () {
+  await document.fonts.ready;
+  const NS = "http://www.w3.org/2000/svg", svg = document.getElementById("c"), D = window.EpDecor, SC = SketchCast, U = SC.util;
+  const INK = "#1C1A1C", YEL = "#F8CE4E", PAPER = "#F7F7F1";
+  const el = (tag, at, p) => { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); (p || svg).appendChild(n); return n; };
+  const grp = (x, y, s, r, p) => el("g", { transform: `translate(${x} ${y}) rotate(${r || 0}) scale(${s || 1})` }, p);
+  const text = (s, x, y, size, cls, o = {}) => { const t = el("text", Object.assign({ x, y, "font-size": size, class: cls, "text-anchor": "middle", fill: INK }, o.attr || {}), o.parent);
+    t.textContent = s; if (o.halo) { t.setAttribute("stroke", PAPER); t.setAttribute("stroke-width", o.halo); t.setAttribute("stroke-linejoin", "round"); t.setAttribute("paint-order", "stroke"); } return t; };
+
+  // fond : papier à points, grand halo jaune derrière le téléphone
+  el("rect", { x: 0, y: 0, width: 1080, height: 1920, fill: PAPER });
+  const defs = el("defs", {}); const rg = el("radialGradient", { id: "glow", cx: "50%", cy: "50%", r: "50%" }, defs);
+  el("stop", { offset: "0%", "stop-color": YEL, "stop-opacity": 0.55 }, rg); el("stop", { offset: "100%", "stop-color": YEL, "stop-opacity": 0 }, rg);
+  const dots = el("g", { opacity: 0.35 });
+  for (let x = 30; x < 1080; x += 40) for (let y = 30; y < 1920; y += 40) el("circle", { cx: x, cy: y, r: 2, fill: "#BEBEB6" }, dots);
+  el("ellipse", { cx: 540, cy: 960, rx: 520, ry: 560, fill: "url(#glow)" });
+
+  // le téléphone (dessins de l'épisode, coordonnées « écran » des scènes), ×0,66, légèrement penché
+  const T = D.TEL, K = 0.66, ph = grp(540 - (T.x + T.w / 2) * K, 560 - T.y * K, K, 0);
+  const tel = el("g", { transform: "rotate(-2 525 860)" }, ph);
+  D.tel(el("g", {}, tel), { ecran: "plein" });
+  el("rect", { x: T.ex, y: T.ey, width: T.ew, height: T.eh, rx: T.er, fill: "#FCFCF9" }, tel);
+  text("Ärzte-AC", 294, 400, 40, "de", { parent: tel, attr: { "text-anchor": "start" } });
+  text("WhatsApp-Chatgruppe · 9 Mitglieder", 294, 436, 22, "de", { parent: tel, attr: { "text-anchor": "start", fill: "#55524B" } });
+  el("path", { d: `M${T.ex} 466 H${T.ex + T.ew}`, stroke: INK, "stroke-width": 3 }, tel);
+  // SON message (vert) : le début, deux lignes caviardées, la dernière ligne (laut Urteil) avec « Pups » surligné
+  const b1 = el("g", { transform: "translate(250 540)" }, tel);
+  D.bulle(b1, { w: 560, h: 330, mat: "vert", tip: [576, 350], seed: 811 });
+  text("Nur zu Jedermanns Info …", 28, 60, 30, "de", { parent: b1, attr: { "text-anchor": "start" } });
+  [[100, 170, 250], [140, 120, 300]].forEach(([y, w1, w2], i) => { D.caviar(grp(28, y, 1, 0, b1), { w: w1, seed: 50 + i }); D.caviar(grp(28 + w1 + 14, y, 1, 0, b1), { w: w2, seed: 60 + i }); });
+  text("Vielleicht sitzt aber", 28, 236, 40, "de", { parent: b1, attr: { "text-anchor": "start" } });
+  // surligneur sous « Pups » : mesuré dans la page (pas d'estimation)
+  const hl = el("path", { fill: YEL, opacity: 0.95 }, b1);
+  const l2 = text("ein Pups quer.", 140, 290, 40, "de", { parent: b1, attr: { "text-anchor": "start" } });
+  const wEin = l2.getSubStringLength(0, 4), wPups = l2.getSubStringLength(4, 4), x0 = 140 + wEin - 6, x1 = 140 + wEin + wPups + 6;
+  hl.setAttribute("d", `M${x0} 258 L${x1} 255 L${x1 + 2} 300 L${x0 - 2} 302 Z`);
+  // la réponse du tribunal (blanche) : 1.000,00 EUR, surligneur
+  const b2 = el("g", { transform: "translate(230 960)" }, tel);
+  D.bulle(b2, { w: 520, h: 230, mat: "blanc", tip: [-20, 250], seed: 812 });
+  text("Arbeitsgericht Siegburg", 30, 56, 30, "de", { parent: b2, attr: { "text-anchor": "start", fill: "#55524B" } });
+  el("path", { d: "M34 92 L486 84 L490 168 L30 174 Z", fill: YEL, opacity: 0.95 }, b2);
+  text("1.000,00 EUR", 260, 156, 80, "de", { parent: b2 });
+  text("verurteilt, … zu zahlen", 260, 208, 26, "de", { parent: b2, attr: { fill: "#55524B" } });
+  D.sceau(grp(206, 1228, 1, 0, tel), { r: 34, a: 0 });
+  // ELLE (l'expéditrice), choquée, au bord de l'écran
+  D.avatar(grp(836, 930, 1, 0, tel), { r: 70, anneau: "encre", p: { look: "woman", hair: "longwave", hairTone: "blond", glasses: false, outfit: "coat", seed: 701,
+    expr: "shock", blink: 0, talk: 0, look2: [-0.6, 0.4], headTilt: -4 } });
+  D.telVerre(el("g", {}, tel), {});
+
+  // titre « الگروپ » (surligneur jaune) et la marque de la série
+  el("path", { d: "M330 300 L760 288 L768 420 L322 430 Z", fill: YEL, opacity: 0.95 });
+  text("الگروپ", 540, 412, 190, "ttl", { attr: { direction: "rtl" } });
+  const tagS = grp(540, 500, 1);
+  el("rect", { x: -120, y: -36, width: 240, height: 64, rx: 14, fill: INK }, tagS);
+  text("AKTE 05", 0, 13, 40, "de", { parent: tagS, attr: { fill: "#FFFFFF" } });
+
+  // l'accroche, dans SES mots (b1 + b16 : « بسبب message واحد فـWhatsApp » … « بـ1000 أورو ») — étiquette scotchée, deux lignes
+  const lab = grp(540, 1545, 1, -2);
+  el("rect", { x: -380, y: -112, width: 760, height: 224, rx: 20, fill: "#1C1A1C", opacity: 0.18, transform: "translate(9 11)" }, lab);
+  el("rect", { x: -380, y: -112, width: 760, height: 224, rx: 20, fill: "#FFFFFF", stroke: INK, "stroke-width": 5 }, lab);
+  el("rect", { x: -405, y: -134, width: 130, height: 44, fill: "#BEBEB6", opacity: 0.92, transform: "rotate(-8 -340 -112)" }, lab);
+  text("message واحد فـWhatsApp", 0, -18, 58, "ar", { parent: lab, attr: { direction: "rtl" } });
+  el("path", { d: "M-170 26 L170 18 L174 92 L-166 98 Z", fill: YEL, opacity: 0.95 }, lab);
+  text("1000 أورو", 0, 82, 86, "ar", { parent: lab, attr: { direction: "rtl" } });
+
+  window.COVER_READY = true;
+})().catch((e) => { document.title = "ERREUR " + e.message; window.COVER_ERROR = e.message; });
+</script>
+</body>
+</html>

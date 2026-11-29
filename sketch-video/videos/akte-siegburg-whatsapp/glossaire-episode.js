@@ -26,8 +26,8 @@ window.GLOSSARY = Object.assign(window.GLOSSARY || {}, {
   "Arzt in Weiterbildung": "طبيب فطور الاختصاص",
   "eine Kollegin aus der Notaufnahme": "زميلة من المستعجلات",
   // le groupe
-  "Ärzte-AC": "گروپ أطباء الجراحة",
-  "9 Mitglieder": "9 ديال الأعضاء",
+  "Ärzte-AC": "group ديال الجراحة",
+  "9 Mitglieder": "9 ديال الأطباء",
   "Dienst": "la garde",
   "Urlaub": "الكونجي",
   "Geburtstagsgeschenk": "كادو ديال عيد الميلاد",
@@ -61,10 +61,10 @@ window.GLOSSARY = Object.assign(window.GLOSSARY || {}, {
   "nicht ausschließlich persönlichen Zwecken": "ماشي privé 100%",
   // la règle
   "krank bis Montag": "مريض حتى للإثنين",
-  "Gesundheitsdaten": "المعطيات الصحية",
-  "Gesundheitsdaten eines Kollegen": "المعطيات الصحية ديال زميل",
+  "Gesundheitsdaten": "الـdiagnostic والتحاليل",
+  "Gesundheitsdaten eines Kollegen": "الـdiagnostic ديال الزميل",
   "ohne seine Einwilligung": "بلا الإذن ديالو",
-  "DSGVO Art. 9": "قانون حماية المعطيات",
+  "DSGVO Art. 9": "بلا الإذن ديالو",
   "im Urteil zitiert · Rn. 8": "مكتوب فالحكم",
   // mentions de source
   "laut Gericht": "حسب المحكمة",

@@ -2,6 +2,7 @@
  *   1 · ACCROCHE — le tribunal répond dans le fil (b1)              ÉCRAN (coupe, vibreur dès l'image 0)
  *   2 · ACCROCHE — elle, et le ticket qui sort de sa poche (b2)    PIÈCE, salle des médecins (sortie du téléphone)
  *   3 · ACCROCHE — pas un patient, un collègue (b3)               ÉCRAN (plongée depuis sa main)
+ *  3b · « لأي واحد هنا فألمانيا » : la carte (b3b, phrase ajoutée par l'auteur)    PAPIER, summary: false
  *   4 · INTRO — la fiche « contact » de Yassine (i1–i3)            ÉCRAN (T-NOTIF), summary: false
  *   5 · Le groupe (b4)                                             ÉCRAN (T-NOTIF)
  * Mises en place : X.lieux (fil, contact, salle) ; HUD : X.hud (pastille, mention, bannière, fantôme) ; aides : X.aides.
@@ -9,7 +10,7 @@
  */
 (window.EP_PARTS = window.EP_PARTS || []).push(function (X) {
   "use strict";
-  const { st, T, E, prog, lerp, clamp, el, U, MAT, INK, PE, D, M, CAST, SC, blinkAt, rnd, pp, breathe } = X;
+  const { st, T, E, prog, lerp, clamp, el, U, MAT, INK, PE, D, M, CAST, SC, blinkAt, rnd, pp, breathe, drawDE } = X;
   const H = X.hud, A = X.aides, L = X.lieux;
   const STATUT = ["Stand Juli 2026: nicht rechtskräftig", "مازال ماشي نهائي"];   // mention de toute l'accroche (scènes 1–3)
   const TAU = Math.PI * 2;
@@ -31,7 +32,7 @@
   st.scene({ from: 0, in: "cut", inDur: 0, build(c) {
     X.use(c);
     const m = M.of(c);
-    const aJ = T("b1@جاوبات"), aS = T("b1@بـ1000");
+    const aJ = T("b1@خلصات"), aS = T("b1@5");   // « 1000 » = mot n° 5 (un repère tout en chiffres est un rang) ; voix de l'auteur : « بسبب message واحد فـWhatsApp خلصات 1000 أورو »
     const tressaut = (t) => { const p = prog(t, aS, 0.3); return p > 0 && p < 1 ? 16 * Math.sin(Math.PI * p) : 0; };   // le fil monte de 16 px et revient
     const P = L.fil(c, { titre: "Ärzte-AC", sous: "WhatsApp-Chatgruppe · 9 Mitglieder", date: "22.05.2026", batt: 0.7, defile: tressaut, mention: STATUT });
     const F = P.fil.g;
@@ -44,7 +45,7 @@
     c.text("Nur zu Jedermanns Info …", 324, 692, 26, "de light", "start", b0.g);
     [[710, 430], [748, 410]].forEach(([y, w], i) => pose(c, b0.g, "gribouillis", { w, seed: 31 + i }, 324, y));
     [[780, 150, 220], [822, 90, 270]].forEach(([y, w1, w2], i) => { pose(c, b0.g, "caviar", { w: w1, seed: 50 + i }, 324, y); pose(c, b0.g, "caviar", { w: w2, seed: 60 + i }, 324 + w1 + 14, y); });
-    b0.pulse("b1@ميساج", 0.4, 0.04);
+    b0.pulse("b1@message", 0.4, 0.04);
     const elle = A.avatarVif(c, F, "ELLE", 832, 940, 32, (t) => (t < aS ? { expr: "angry", look2: [-0.6, -0.3] }
       : t < aS + 0.65 ? { expr: "shock", look2: [-0.7, 0.5], headTilt: -4 } : { expr: "worried", look2: [-0.8, 0.6] }), { k: 1 });
     elle.on((t, s) => { const p = prog(t, aS, 0.25); if (p > 0 && p < 1) s.y -= 10 * Math.sin(Math.PI * p); });   // elle sursaute
@@ -71,7 +72,7 @@
 
     // l'anneau jaune autour de SON message (b1@ميساج), qui respire
     const ag = el("g", { transform: "translate(541 772)" }); D.anneau(ag, { w: 600, h: 288, sw: 7, seed: 9 });
-    c.node(ag, F).wipe("b1@ميساج", 0.3).on((t, s) => { s.px = 541; s.py = 772; s.s *= 1 + 0.01 * Math.sin((t / 1.4) * TAU); });
+    c.node(ag, F).wipe("b1@message", 0.3).on((t, s) => { s.px = 541; s.py = 772; s.s *= 1 + 0.01 * Math.sin((t / 1.4) * TAU); });
 
     // un coup de surligneur sous « WhatsApp-Chatgruppe » (en-tête), DERRIÈRE le texte
     const hl = el("g"); el("path", { d: U.rrect(290, 411, Math.round(D.outils.mesure("WhatsApp-Chatgruppe", 21, "light")) + 9, 16, 6), fill: "#F8CE4E", opacity: 0.9 }, hl);
@@ -163,7 +164,39 @@
     c.node(rg, lb.g).wipe(aZ, 0.3).on((t, s) => { s.px = 700; s.py = 1000; s.s *= 1 + 0.015 * Math.sin((t / 1.4) * TAU); });
     c.text("زميل ديالها", 700, 1146, 52, "ttl", "middle", Cn).wipe(aZ, 0.3, "rtl");
     A.punch(P.tel, aZ, 0.04);
-    H.pastille(c, "Gesundheitsdaten eines Kollegen", "المعطيات الصحية ديال زميل", { at: "b3@زميل+0.15", size: 26, parent: P.bande });
+    H.pastille(c, "Gesundheitsdaten eines Kollegen", "الـdiagnostic ديال الزميل", { at: "b3@زميل+0.15", size: 26, parent: P.bande });
+  } });
+
+  /* ═══════ 3b · « ça peut arriver à n'importe qui, ici en Allemagne » (b3b → i1) — PAPIER (view: false), summary: false ═══════
+   * Phrase ajoutée par l'auteur (29.11.2026) : « وهاد الغلطة تقدر تقع لأي واحد هنا فألمانيا ». La carte de l'Allemagne (Berlin en
+   * repère) ; une bulle verte « … » s'allume dans quinze villes (des groupes de service partout) ; à « لأي واحد », des soignants
+   * autour de la carte ; à « هنا », TOI au milieu (anneau jaune) ; à « فألمانيا », des ondes sur tout le pays. Aucune ville nommée. */
+  st.scene({ from: "b3b", in: "swipe", inDur: 0.42, view: false, summary: false, build(c) {
+    X.use(c);
+    const m = M.of(c), t0 = T("b3b"), aG = T("b3b@الغلطة"), aA = T("b3b@لأي"), aW = T("b3b@واحد"), aH = T("b3b@هنا"), aD = T("b3b@فألمانيا");
+    c.camera([{ at: "b3b", s: 1, cx: 540, cy: 950 }, { at: t0 + 0.2, s: 1.04, cx: 540, cy: 940, d: 2.6, ease: "lin" }]);
+    L.papier(c, { formes: { seed: 33, pts: [[140, 470], [930, 460], [150, 1400], [880, 1420]], at: t0 + 0.1 } });
+    const geo = drawDE(c, 540, 930, 92, t0 + 0.05);
+    // quinze villes (sans nom) : une petite bulle verte avec « … », pointe sur la ville ; elles s'allument de « الغلطة » à « لأي »
+    const VILLES = [[10.0, 53.55], [11.58, 48.14], [6.96, 50.94], [8.68, 50.11], [9.18, 48.78], [12.37, 51.34], [9.73, 52.37], [13.74, 51.05],
+      [11.08, 49.45], [8.8, 53.08], [7.47, 51.51], [10.13, 54.32], [7.85, 47.99], [12.1, 54.09], [11.03, 50.98]];
+    const dt = Math.max(0.05, (aA - aG) / VILLES.length);
+    VILLES.forEach(([lo, la], i) => {
+      const [x, y] = geo(lo, la).map(Math.round), a = aG + dt * i;
+      const b = A.bulleFil(c, undefined, x - 34, y - 62, 68, 44, [x, y - 4], { mat: "vert", at: a, seed: 820 + i });
+      b.on((t, s) => { s.y += 2 * Math.sin(t * 2.6 + i); });
+      m.typing(x - 1, y - 40, a + 0.12);
+    });
+    // à « لأي واحد » : des soignants autour de la carte (têtes, deux avec stéthoscope) ; ils flottent et regardent le centre
+    [["K1", 172, 640, "stetho"], ["K2", 160, 905, null], ["K3", 178, 1170, "stetho"], ["K5", 880, 610, null], ["K6", 892, 840, "stetho"], ["K7", 862, 1130, null]]
+      .forEach(([q, x, y, badge], i) => {
+        const v = A.avatarVif(c, undefined, q, x, y, 44, (t) => ({ expr: t < aD ? "neutral" : "worried", look2: [x < 540 ? 0.7 : -0.7, y < 930 ? 0.4 : -0.3] }), { badge, k: i + 2 });
+        A.jaillit(v, aA + 0.05 * i, x, y, 0.28); v.on((t, s) => { s.y += 4 * Math.sin(t * 2.2 + i * 1.3); });
+      });
+    // à « هنا » : TOI, au milieu de la carte (anneau jaune) ; à « فألمانيا » : des ondes sur tout le pays
+    const toi = c.sk((g, p) => D.avatarToi(g, p), () => ({ r: 70 }), 540, 930, 1, 0);
+    toi.on((t, s) => { const p = prog(t, aH, 0.3); if (p <= 0) { s.o *= 0; return; } s.px = 540; s.py = 930; s.s *= p < 1 ? lerp(0.2, 1, E.back(p)) : 1 + 0.02 * Math.sin((t - aH) * 4); });
+    m.ripple(540, 930, aD, { n: 3, R: 300, sw: 5, dur: 0.8, gap: 0.18 });
   } });
 
   /* ═══════ 4 · INTRO — la fiche « contact » de Yassine (i1 → b4) — ÉCRAN (T-NOTIF), summary: false ═══════
@@ -219,7 +252,7 @@
    * le congé, le cadeau. Le nom et le nombre sont dans le jugement (« laut Urteil ») ; le texte des bulles est reconstitué. */
   st.scene({ from: "b4", in: "cut", inDur: 0.36, build(c) {
     X.use(c);
-    const t0 = T("b4"), a9 = T("b4@3"), aA = T("b4@les"), aB = T("b4@الكونجيات"), aC = T("b4@الكادوات");
+    const t0 = T("b4"), a9 = T("b4@5")   /* « 9 » = mot n° 5 */, aA = T("b4@les"), aB = T("b4@الكونجيات"), aC = T("b4@الكادوات");
     const defile = (t) => -336 + 168 * E.back(prog(t, aB, 0.3)) + 168 * E.back(prog(t, aC, 0.3));   // A arrive à y 1056, puis le fil monte deux fois
     const P = L.fil(c, { entree: "notif", banniere: { titre: "Ärzte-AC", ligne: "WhatsApp-Chatgruppe", until: t0 + 1.15 }, dateAvant: "", date: "Mai 2025", batt: 0.9,
       filY: 690, filH: 610, defile, mention: [{ at: "b4", de: "laut Urteil", ar: "حسب الحكم" }, { at: "b4@les", de: "Rekonstruktion", ar: "مشهد تمثيلي" }] });
@@ -230,8 +263,8 @@
     const sous = c.text("WhatsApp-Chatgruppe", 294, 422, 21, "de light", "start", P.tete).fade(t0 + 1.32, 0.25);
     sous.on((t) => { const n = t < a9 ? 0 : Math.round(lerp(1, 9, E.out(prog(t, a9, 0.55)))), s = n ? `WhatsApp-Chatgruppe · ${n} Mitglieder` : "WhatsApp-Chatgruppe";
       if (sous.textEl.textContent !== s) sous.textEl.textContent = s; });
-    H.pastille(c, "Ärzte-AC", "گروپ أطباء الجراحة", { at: "b4@الجراحة", until: "b4@3-0.04", size: 30, parent: P.bande });
-    H.pastille(c, "9 Mitglieder", "9 ديال الأعضاء", { at: "b4@3+0.1", size: 30, parent: P.bande });
+    H.pastille(c, "Ärzte-AC", "group ديال الجراحة", { at: "b4@الجراحة", until: "b4@5-0.04", size: 30, parent: P.bande });
+    H.pastille(c, "9 Mitglieder", "9 ديال الأطباء", { at: "b4@5+0.1", size: 30, parent: P.bande });
 
     // la rangée des neuf (ELLE, LUI, K1…K7), hors du fil : ils clignent en désordre et regardent la dernière bulle
     const bulleX = (t) => (t >= aC ? 497 : t >= aA ? 427 : 525);

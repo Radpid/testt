@@ -154,7 +154,9 @@ videos/<episode>/
    proposer la liste. Une info fausse dite à l'oral (AKTE 02 : mauvais pays) → couper le mot, corriger à l'écran,
    le lui dire.
 6. **Montage par phrase, jamais mot par mot** (saccadé, refusé). Coupes au point le plus silencieux, fondus 20 ms.
-7. **Vitesse : `atempo=1.3`** (hauteur conservée). AKTE 02 : ×1,5 jugé TROP rapide par l'auteur → retour à ×1,3.
+7. **Vitesse : `atempo=1.2`** (hauteur conservée) depuis AKTE 05 (29.11.2026) : le public commente « vraiment très
+   rapide » à ×1,3 ; mais la durée fait chuter la rétention (Metricool, § Ce qui marche) → ×1,2 = compromis.
+   (AKTE 02 : ×1,5 jugé TROP rapide → ×1,3.) Raccourcir par le TEXTE (proposer des coupes), pas par la vitesse.
    **L'accroche à ×1,1** (AKTE 04 : « au début je parle trop vite ») : deux vitesses, coupe dans la pause entre
    l'accroche et la suite (`TEMPO_HEAD`, `HEAD`, `SPLIT` dans `montage_voix.py` d'AKTE 04).
 8. **Rythme enchaîné, pauses ciblées** (retours AKTE 02 : « pas de longues pauses, pas de pauses à l'improviste »)
@@ -164,7 +166,11 @@ videos/<episode>/
      intro → histoire (0,65), nouvel événement (douleurs, naissance), expert → tribunal, verdict → peine, leçon ;
    - `PAUSE_BEFORE` là où deux idées se mélangent (AKTE 02 : après « بغينا ولادة طبيعية »  0,45) ;
    - `EXTRA` pour la scène muette (AKTE 02 : 4,2 → ≈ 3,2 s). Jamais de pause à chaque scène « par principe ».
-9. **Durée** : AKTE 01 1 min 32 (×1,3) ; AKTE 02 ≈ 1 min 41 avec l'intro (×1,3). Court, mais rien de supprimé sans accord.
+9. **Durée** : viser ≤ 90 s affiche comprise (Metricool : rétention 46 % à 92 s, 40 % à 101 s, 24 % à 112 s). AKTE 01
+   1 min 32 ; AKTE 02 1 min 41 ; Köln (AKTE 04) 1 min 52 ; AKTE 05 1 min 35 (×1,2). Rien de supprimé sans accord :
+   proposer à l'auteur les phrases à couper AVANT l'enregistrement (scénario ≤ 170 mots hors intro).
+   **Reprises** : quand il redit une phrase, la 2e version est la bonne (consigne AKTE 05) — sauf si elle ajoute un
+   fait non sourcé : le lui signaler (AKTE 05 : « تمسح هاداك الـmessage » ; il a gardé la 2e).
 10. **Mastering « voice-off » v2** (AKTE 04, « voix plus attirante ») : `highpass 70, +2,5 dB@140, −3 dB@320,
     +1,5 dB@2,8 kHz, +2 dB@5,2 kHz, high-shelf +2 dB@10 kHz, deesser 0,5, compresseur 3,5:1 (5/80 ms, makeup 3),
     aexciter léger (0,8 au-dessus de 7 kHz)` → −15 LUFS en deux passes, `alimiter=limit=0.8:level=0` (sans
@@ -320,6 +326,20 @@ videos/<episode>/
 - Mixage (`son/mixage.py` d'AKTE 04) → loudnorm deux passes −14 LUFS, crête −1,5 dB ; remuxer sur la vidéo rendue
   (`-c:v copy`), AAC 256 kb/s stéréo.
 
+## Ce qui marche sur Instagram (Metricool, 29.11.2026 : AKTE 01, 02 et Köln comparés)
+
+- **Décrochage avant 3 s** : 37 % (AKTE 01) → 45 % → 56 % (Köln). AKTE 01 ouvrait sur un objet concret (la seringue),
+  une victime, quelqu'un qui ressemble au public, la condamnation. Ne jamais dévoiler une issue « sans enjeu » dans
+  l'accroche (Köln : « مذنبة… والعقوبة صفر »).
+- **Partages** = la portée : 40 pour 1 000 comptes touchés (AKTE 01) contre 13–15 (02, Köln). Un cas qu'on envoie
+  à un collègue (PJ, Assistenzarzt, soignant) et une règle concrète à la fin ; une ligne « envoie-la à un collègue… ».
+- **Légende** : 1re ligne = « AKTE NN · » + l'accroche ; courte ; un appel à suivre (AKTE 02, la seule qui en avait un,
+  a le mieux converti : 31 abonnés pour 1 000 comptes touchés contre 17) ; 3 à 5 hashtags de niche avec « # » ;
+  sources tout en bas.
+- **Jour/heure** : effet non démontré (AKTE 01 a marché un samedi) ; Metricool note mieux mercredi/jeudi 18 h ou 10 h.
+- Une vague dure ≈ 48 h : un épisode tous les 3–4 jours ne se chevauche pas.
+- Metricool ne donne ni la courbe de rétention ni les non-abonnés : les lire dans l'application Instagram.
+
 ## Couverture Instagram (demande de l'auteur, AKTE 04)
 
 - Une image À PART (pas dans la vidéo : l'accroche doit rester la 1re seconde), 1080 × 1920, importée dans Instagram
@@ -344,7 +364,9 @@ videos/<episode>/
 - [ ] Personnages nouveaux et vivants, aucun chevauchement de corps, aucune animation amateur ; le décès montré.
 - [ ] Planche avec maquette Instagram + `overlapscan` : rien sous les zones rouges, aucun texte arabe recouvert.
 - [ ] Sous-titres = ses mots, une ligne, dans les zones (`tools/soustitres.mjs`) ; repères recalés (`reperes_voix.py`).
-- [ ] Accroche à ×1,1 ; décès avec moniteur (ralentit, ligne plate, bip continu) et silence.
+- [ ] Accroche à ×1,1, reste à ×1,2 ; durée ≤ 90 s visée ; décès avec moniteur (ralentit, ligne plate, bip continu)
+      et silence ; `tools/mouvement.mjs` sans « FIGÉ » hors intro (voix plus lente = temps morts : le téléphone TENU
+      dérive doucement, AKTE 05 `telephone()`).
 - [ ] Sons naturels seulement (contrôle Scribe), stéréo, rembobinage aux retours en arrière ; musique recomposée sur
       la durée finale ; voix ≥ 9 dB au-dessus du fond ; −14 LUFS.
 - [ ] `instagram.md` (darija, ses mots, pas d'arabe standard) + couverture livrés avec la vidéo ; `SERIE.md` à jour ;

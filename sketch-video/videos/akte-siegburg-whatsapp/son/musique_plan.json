@@ -1,0 +1,191 @@
+{
+ "composition_plan": {
+  "positive_global_styles": [
+   "light ironic acoustic jazz trio for a true-story explainer",
+   "upright double bass, pizzicato",
+   "finger snaps on beats 2 and 4",
+   "brushes on a snare drum",
+   "muted jazz guitar",
+   "dry close recording, small room",
+   "swing feel, around 104 bpm",
+   "F minor blues colour",
+   "playful, tongue-in-cheek",
+   "clean sparse mix with lots of space for a voice-over"
+  ],
+  "negative_global_styles": [
+   "vocals",
+   "choir",
+   "impacts",
+   "whooshes",
+   "risers",
+   "swells",
+   "booms",
+   "beeps",
+   "notification sounds",
+   "ringtones",
+   "synthesizers",
+   "sub drops",
+   "hand claps",
+   "cymbal crashes",
+   "EDM",
+   "trailer music",
+   "electric bass",
+   "loud brass",
+   "reverb tails"
+  ],
+  "sections": [
+   {
+    "section_name": "Hook",
+    "positive_local_styles": [
+     "mischievous two-bar pizzicato double bass riff",
+     "finger snaps on 2 and 4",
+     "a full beat of silence early on, then the riff restarts",
+     "muted guitar asks a question with two chords at the end"
+    ],
+    "negative_local_styles": [
+     "drums",
+     "piano"
+    ],
+    "duration_ms": 12242,
+    "lines": []
+   },
+   {
+    "section_name": "Author intro",
+    "positive_local_styles": [
+     "the same riff, lighter",
+     "double bass alone, then very soft brushes",
+     "relaxed, under the voice"
+    ],
+    "negative_local_styles": [
+     "guitar solo",
+     "busy"
+    ],
+    "duration_ms": 8199,
+    "lines": []
+   },
+   {
+    "section_name": "The group, Thursday",
+    "positive_local_styles": [
+     "walking double bass",
+     "finger snaps",
+     "small muted guitar touches",
+     "everyday, good-natured, then tender: bass and brushes only"
+    ],
+    "negative_local_styles": [
+     "piano",
+     "loud"
+    ],
+    "duration_ms": 12681,
+    "lines": []
+   },
+   {
+    "section_name": "Saturday",
+    "positive_local_styles": [
+     "irritation building up, comic",
+     "bass moves to eighth notes",
+     "snaps on every beat, ghost notes on the snare",
+     "guitar strums on the offbeat",
+     "builds by adding instruments, no crescendo"
+    ],
+    "negative_local_styles": [
+     "synth",
+     "riser"
+    ],
+    "duration_ms": 15363,
+    "lines": []
+   },
+   {
+    "section_name": "The last line",
+    "positive_local_styles": [
+     "everything drops out except the double bass",
+     "a few single plucked notes, deadpan",
+     "two notes going down, the last one unresolved",
+     "stops abruptly at the end"
+    ],
+    "negative_local_styles": [
+     "drums",
+     "guitar",
+     "snaps"
+    ],
+    "duration_ms": 3081,
+    "lines": []
+   },
+   {
+    "section_name": "After",
+    "positive_local_styles": [
+     "sober and a little sad, no more irony",
+     "arco double bass, long low notes",
+     "felt upright piano, two or three sparse notes",
+     "no snaps",
+     "the bass alone at the end"
+    ],
+    "negative_local_styles": [
+     "swing",
+     "snaps",
+     "drums"
+    ],
+    "duration_ms": 12951,
+    "lines": []
+   },
+   {
+    "section_name": "Court",
+    "positive_local_styles": [
+     "a dry exchange, question and answer",
+     "two pizzicato notes, then one arco note",
+     "very light brushes"
+    ],
+    "negative_local_styles": [
+     "melody",
+     "loud"
+    ],
+    "duration_ms": 7736,
+    "lines": []
+   },
+   {
+    "section_name": "The judgment",
+    "positive_local_styles": [
+     "serious but not dramatic",
+     "the opening riff at half tempo played arco",
+     "ends on a sustained unresolved chord, in suspense"
+    ],
+    "negative_local_styles": [
+     "drums",
+     "snaps"
+    ],
+    "duration_ms": 7919,
+    "lines": []
+   },
+   {
+    "section_name": "The rule",
+    "positive_local_styles": [
+     "clear and calm, something to remember",
+     "the walking bass comes back, relaxed",
+     "finger snaps on 2 and 4",
+     "muted guitar"
+    ],
+    "negative_local_styles": [
+     "dark",
+     "piano"
+    ],
+    "duration_ms": 7336,
+    "lines": []
+   },
+   {
+    "section_name": "Ending and poster",
+    "positive_local_styles": [
+     "the opening riff returns",
+     "the cadence resolves",
+     "one last finger snap alone",
+     "a light reprise of the riff, clean ending"
+    ],
+    "negative_local_styles": [
+     "fade-out",
+     "drums"
+    ],
+    "duration_ms": 8492,
+    "lines": []
+   }
+  ]
+ },
+ "model_id": "music_v1"
+}

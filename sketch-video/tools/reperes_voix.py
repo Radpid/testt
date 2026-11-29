@@ -17,7 +17,7 @@ def find(text, w):
 cues = {}
 for f in sorted(glob.glob(os.path.join(EP, "scenes-*.js"))) + [os.path.join(EP, "story.js")]:
     for n, line in enumerate(open(f), 1):
-        for m in re.finditer(r'["`]((?:b\d+|i\d)@[^"`+\s]+?)(?:[+-][\d.]+)?["`]', line):
+        for m in re.finditer(r'["`]((?:b\d+[a-z]?|i\d)@[^"`+\s]+?)(?:[+-][\d.]+)?["`]', line):
             cues.setdefault(m.group(1), []).append(f"{os.path.basename(f)}:{n}")
 bad = 0
 for c in sorted(cues, key=lambda c: (int(re.sub(r'\D', '', c.split('@')[0]) or 0) + (0 if c[0] == 'b' else -100), c)):
