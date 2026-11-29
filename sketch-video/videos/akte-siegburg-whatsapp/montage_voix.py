@@ -52,8 +52,10 @@ raw_a, raw_w = load(os.path.join(D, "raw.iso.mp3")), words_of(os.path.join(D, "s
 raw_sp = speech_of(raw_a, raw_w); REF_PSD = smooth_oct(psd(raw_sp)); REF_RMS = float(np.sqrt(np.mean(raw_sp ** 2)))
 intro_w = words_of(os.path.join(D_INTRO, "intro.scribe2.json"))
 t2_w = words_of(os.path.join(D, "take2.scribe.v1.json"))
+t3_w = words_of(os.path.join(D, "take3.scribe.v1.json"))   # phrase ajoutée « pour mieux comprendre » (29.11.2026, 2e envoi)
 SRC = {"raw": (raw_a, raw_w),
        "t2": (match(load(os.path.join(D, "take2.iso.mp3")), t2_w, REF_PSD, REF_RMS), t2_w),          # phrase ajoutée (autre prise) égalisée
+       "t3": (match(load(os.path.join(D, "take3.iso.mp3")), t3_w, REF_PSD, REF_RMS), t3_w),
        "intro": (match(load(os.path.join(D_INTRO, "intro.iso.mp3")), intro_w, REF_PSD, REF_RMS), intro_w)}
 
 R = lambda a, b: list(range(a, b + 1))
@@ -65,6 +67,7 @@ BEATS = [   # phrases de SA voix (indices Scribe v2 de raw), mêmes identifiants
   ("i1", [("intro", R(0, 4))]), ("i2", [("intro", R(5, 16))]), ("i3", [("intro", R(17, 25))]),
   ("b4", [("raw", R(28, 46))]),
   ("b5", [("raw", R(47, 66))]),
+  ("b5b", [("t3", R(0, 14))]),                   # ajoutée par l'auteur : « هاد الطبيب كانو عندو des gardes فالـweekend، وكان شي واحد ضروري خصو يremplacer »
   ("b6", [("raw", R(67, 78))]),
   ("b7", [("raw", R(79, 92))]),
   ("b8", [("raw", R(93, 110))]),
@@ -104,6 +107,7 @@ FIX = {("raw", k): v for k, v in {
   226: "فـ", 227: "أي",
   254: "هكا."}.items()}
 FIX.update({("t2", k): v for k, v in {6: "هنا", 7: "فـ", 8: "ألمانيا."}.items()})
+FIX.update({("t3", k): v for k, v in {6: "فـ"}.items()})
 FIX.update({("intro", k): v for k, v in FIX_INTRO.items()})
 # Rythme : enchaîné ; pause seulement quand le contexte change complètement (valeurs AVANT ×1,3).
 SCENE_START = {"i1", "b4", "b14", "b18"}

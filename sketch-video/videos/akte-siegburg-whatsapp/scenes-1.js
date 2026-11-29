@@ -188,7 +188,7 @@
       m.typing(x - 1, y - 40, a + 0.12);
     });
     // à « لأي واحد » : des soignants autour de la carte (têtes, deux avec stéthoscope) ; ils flottent et regardent le centre
-    [["K1", 172, 640, "stetho"], ["K2", 160, 905, null], ["K3", 178, 1170, "stetho"], ["K5", 880, 610, null], ["K6", 892, 840, "stetho"], ["K7", 862, 1130, null]]
+    [["K1", 172, 640, "stetho"], ["K2", 160, 905, null], ["K3", 178, 1170, "stetho"], ["K5", 880, 610, null], ["K6", 892, 840, "stetho"], ["K7", 836, 1120, null]]
       .forEach(([q, x, y, badge], i) => {
         const v = A.avatarVif(c, undefined, q, x, y, 44, (t) => ({ expr: t < aD ? "neutral" : "worried", look2: [x < 540 ? 0.7 : -0.7, y < 930 ? 0.4 : -0.3] }), { badge, k: i + 2 });
         A.jaillit(v, aA + 0.05 * i, x, y, 0.28); v.on((t, s) => { s.y += 4 * Math.sin(t * 2.2 + i * 1.3); });

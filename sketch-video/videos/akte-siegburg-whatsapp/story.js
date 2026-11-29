@@ -606,7 +606,7 @@
 
     /* ───────── SOCLE : HUD — barre de progression + logo (masqué pendant l'intro) ───────── */
     {
-      const progEl = document.getElementById("prog"), bar = progEl.firstElementChild, total = T(LAST + "@end"), endT = total + 0.9;
+      const progEl = document.getElementById("prog"), bar = progEl.firstElementChild, total = T(LAST + "@end"), endT = total + 0.7;
       const brand = document.getElementById("brand");
       sv.hooks.push((t) => {
         progEl.style.opacity = t > 0.2 && t < endT ? "1" : "0";
@@ -618,13 +618,13 @@
 
     /* ───────── SOCLE : affiche-résumé + question ÉCRITE (jamais dite) + teaser ─────────
      * cols / top / side selon le nombre de scènes (AKTE 02 : 18 cases, 6 colonnes) ; la grille finit avant la carte « commentaire ». */
-    st.flash(LAST + "@end+0.9", 0.35, 0.85);
+    st.flash(LAST + "@end+0.7", 0.35, 0.85);
     /* Scène 22 (storyboard) : 20 cases (les 21 scènes de récit moins l'intro), 5 colonnes × 4 rangées (163 × 183, y 372 → 1134), lecture
      * de droite à gauche ; trois cases figées ailleurs qu'à leur fin (freezeAt : indice de case → repère) : la carte « source » (sc. 9),
      * la loupe et sa traduction (sc. 10), LUI qui marche (sc. 14). Question écrite sur deux lignes, flèche vers le bouton « commentaire ». */
     // side 168 (storyboard : 92) : avec 92, la case de droite de la 4e rangée (x 825 → 988, y 951 → 1134) passait sous la colonne des
     // boutons Instagram (x > 915, y 980 → 1650) ; cases de 133 × 149, grille x 168 → 912, y 372 → 998 (étape « scènes, partie 4 »)
-    st.summary({ at: LAST + "@end+0.9", in: "cut", dezoomAt: LAST + "@end+1.25", cols: 5, crop: [262, 1470], top: 372, gap: 10, side: 168,
+    st.summary({ at: LAST + "@end+0.7", in: "cut", dezoomAt: LAST + "@end+1.05", cols: 5, crop: [262, 1470], top: 372, gap: 10, side: 168,
       freezeAt: { 7: "b8@المستعجلات", 8: "b10@end-0.5", 12: "b13@حتى+0.7" },
       below(c, cells) {
         SketchUI.dots(c);
@@ -641,11 +641,11 @@
       },
       above(c, cells) {
         const k = kit(c);
-        k.card(110, 1160, 760, 290, { seed: 990 }).pop(LAST + "@end+3.45", 0.4);
-        c.text(QUESTION_LIGNES[0], 490, 1236, 46, "ttl", "middle").wipe(LAST + "@end+3.55", 0.5, "rtl");
-        c.text(QUESTION_LIGNES[1], 490, 1302, 52, "ttl", "middle").wipe(LAST + "@end+3.7", 0.5, "rtl");
-        c.text("كتب ليا فالكومنتير", 490, 1392, 40, "ar strong", "middle").wipe(LAST + "@end+3.95", 0.5, "rtl");
-        c.put(`<path d="M800 1392 C 870 1392, 905 1360, 916 1300 M897 1314 L916 1300 L925 1322" stroke="#1C1A1C" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).wipe(LAST + "@end+4.15", 0.4);
+        k.card(110, 1160, 760, 290, { seed: 990 }).pop(LAST + "@end+2.6", 0.4);
+        c.text(QUESTION_LIGNES[0], 490, 1236, 46, "ttl", "middle").wipe(LAST + "@end+2.7", 0.5, "rtl");
+        c.text(QUESTION_LIGNES[1], 490, 1302, 52, "ttl", "middle").wipe(LAST + "@end+2.85", 0.5, "rtl");
+        c.text("كتب ليا فالكومنتير", 490, 1392, 40, "ar strong", "middle").wipe(LAST + "@end+3.1", 0.5, "rtl");
+        c.put(`<path d="M800 1392 C 870 1392, 905 1360, 916 1300 M897 1314 L916 1300 L925 1322" stroke="#1C1A1C" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).wipe(LAST + "@end+3.3", 0.4);
         cells.forEach((cell) => {
           const g = el("g"); const C = SC.util.ctx(g, 950 + cell.i, false, 1);
           SC.util.shape(C, "o", SC.util.rrect(cell.x, cell.y, cell.w, cell.h, 14), {}, { sw: 3 });

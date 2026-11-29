@@ -89,9 +89,43 @@
     H.mention(c, [{ at: "b5", de: "laut Urteil", ar: "حسب الحكم" }, { at: aB, de: "Rekonstruktion", ar: "مشهد تمثيلي" }], { forme: "etiquette" });
   } });
 
+  /* ═══════ 6b · Le planning du week-end (b5b → b6) — PIÈCE (glissement vers le haut), summary: false ═══════
+   * Phrase ajoutée par l'auteur (29.11.2026, « pour mieux comprendre ») : « هاد الطبيب كانو عندو des gardes فالـweekend، وكان شي واحد
+   * ضروري خصو يremplacer ». La salle des médecins, jeudi (widget « DO 29 »), sans personne ; SES aimants sur vendredi et dimanche
+   * (laut Urteil : il demande un remplaçant ; elle reprend vendredi et dimanche) : anneaux jaunes à « gardes », « ? » à « يremplacer ».
+   * La scène 7 (samedi) reprend la même pièce en coupe. */
+  st.scene({ from: "b5b", in: "slideUp", inDur: 0.34, summary: false, build(c) {
+    X.use(c);
+    SketchUI.dots(c, -1500, -150, 4080, 2700);   // pas de k.bg() : pendant le glissement, le salon reste visible au-dessus
+    const m = M.of(c), t0 = T("b5b"), aG = T("b5b@gardes"), aW = T("b5b@weekend"), aD = T("b5b@ضروري"), aR = T("b5b@يremplacer");
+    c.camera([{ at: "b5b", s: 1.0, cx: 540, cy: 916 }, { at: aG - 0.1, s: 1.12, cx: 564, cy: 860, d: 0.5 }, { at: aR + 0.25, s: 1.0, cx: 540, cy: 916, d: 0.45 }]);
+    const R = L.salle(c, { at: "b5b", tableauDrop: true, widget: { petit: true, haut: "DO", jour: "29", bas: "MAI" }, widgetAt: t0 + 0.2,
+      aimants: [{ qui: "lui", case: "fr" }, { qui: "lui", case: "so" }] });
+    // SES deux gardes : un anneau jaune qui se trace autour de chaque aimant (vendredi, puis dimanche), il respire
+    [[478, 690, 0], [650, 690, 0.18]].forEach(([x, y, d], i) => {
+      const g = el("g", { transform: `translate(${x} ${y})` }); D.anneau(g, { w: 92, h: 92, sw: 6, seed: 30 + i });
+      c.node(g, R.tableau.g).wipe(aG + d, 0.3).on((t, s) => { s.px = x; s.py = y; s.s *= 1 + 0.03 * Math.sin((t - aG) * 5 + i); });
+    });
+    // « weekend » : le jour du milieu (samedi) et les deux gardes clignotent une fois ensemble (petit rebond des aimants)
+    R.aimants.forEach((n, i) => n.on((t, s) => { const p = prog(t, aW + 0.05 * i, 0.3); if (p > 0 && p < 1) s.y -= 8 * Math.sin(Math.PI * p); }));
+    // « خصو يremplacer » : SA place devient un « ? » en pointillé, posé SUR chaque aimant (personne pour le remplacer) ; il balance
+    // (pas à côté : en (x + 44, y − 46) il couvrait l'en-tête « Sa » / « So · Tag » du planning)
+    [[478, 690, 0], [650, 690, 0.12]].forEach(([x, y, d], i) => {
+      const g = el("g", { transform: `translate(${x} ${y})` });
+      el("circle", { cx: 0, cy: 0, r: 30, fill: "#FFFFFF", stroke: "#1C1A1C", "stroke-width": 3.6, "stroke-dasharray": "7 6" }, g);
+      U.text(g, "?", 0, 15, 42, { fill: "#1C1A1C" });
+      const n = c.node(g, R.tableau.g); A.jaillit(n, aD + d, x, y, 0.3);
+      n.on((t, s) => { if (t > aD + d + 0.3) { s.px = x; s.py = y - 30; s.r += 6 * Math.sin((t - aD) * 3 + i); } });
+    });
+    H.banniere(c, { at: "b5b", until: "b5b+1.0", y: 284, titre: "Donnerstag, 29. Mai 2025", ar: "الخميس" });
+    H.pastille(c, "Dienstplan · Fr + So", "des gardes فالـweekend", { at: aG + 0.1, until: aD - 0.02, x: 520, y: 404, size: 26 });
+    H.pastille(c, "« … um Vertretung zu bitten »", "خصو يremplacer", { at: aD + 0.05, x: 520, y: 404, size: 24 });
+    H.mention(c, ["laut Urteil", "حسب الحكم"], { forme: "etiquette" });
+  } });
+
   /* ═══════ 7 · Samedi : la salle des médecins (b6 → b7) — PIÈCE (glissement vers le haut) ═══════
    * C'est elle qui écrit : elle a repris ses gardes. Les aimants de LUI tombent, les siens claquent à leur place ; elle tape, furieuse. */
-  st.scene({ from: "b6", in: "slideUp", inDur: 0.34, build(c) {
+  st.scene({ from: "b6", in: "cut", inDur: 0, build(c) {   // (29.11.2026) même pièce que la scène 6b : coupe
     X.use(c);
     // papier du fond limité au cadre (k.bg() monte jusqu'à y −1500 : pendant le glissement, il cachait le salon qui doit rester visible au-dessus)
     SketchUI.dots(c, -1500, -150, 4080, 2700);
@@ -100,7 +134,7 @@
     // § 4 : poussée ×1,03 puis ×1,08 à « خديت » ; sans ce zoom (et cy 916) : à ×1,08, le haut du tableau montait sous la traduction
     // de la pastille et ses pieds descendaient sur l'étiquette de mention (les deux à la fois : la pièce est trop haute pour ×1,08)
     c.camera([{ at: "b6", s: 1.0, cx: 540, cy: 916 }, { at: "b6+0.1", s: 1.03, cx: 540, cy: 916, d: 1.2, ease: "lin" }]);
-    const R = L.salle(c, { cascade: false, tableauDrop: true, widget: { petit: true, haut: "SA", jour: "31", bas: "MAI" }, widgetAt: "b6",
+    const R = L.salle(c, { cascade: false, tableauDrop: false, widget: { petit: true, haut: "SA", jour: "31", bas: "MAI" }, widgetAt: "b6",
       aimants: [{ qui: "lui", case: "fr" }, { qui: "lui", case: "so" }] });
     // ses aimants à LUI pivotent et tombent dans la gouttière (rebond) ; les siens à ELLE claquent à leur place
     const chute = (n, at, x0, y0, x1, y1, rot) => { const a = T(at); n.on((t, s) => { const p = prog(t, a, 0.38); if (p <= 0) return;
