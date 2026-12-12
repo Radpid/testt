@@ -266,7 +266,7 @@ function traverser(c,A,id,time,avant,apres){
     const edge=new Path2D('M-65 '+(y+17)+' q130 -141 301 -55 t398 -44')
     c.save()
     const mask=new Path2D(edge);mask.lineTo(668,1040);mask.lineTo(-65,1040);mask.closePath()
-    c.clip()
+    c.clip(mask)
     show(apres,1+.29*h,270,291,0,42*h,.035*h)
     c.restore()
     c.strokeStyle='#1f181b45';c.lineWidth=19;c.stroke(edge)
