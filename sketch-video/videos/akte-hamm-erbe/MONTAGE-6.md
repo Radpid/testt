@@ -16,7 +16,7 @@ Les 187 captures espacées de 0,5 s couvrent la version reconstituée depuis les
 
 ## Repères
 
-- `index.html` lit le montage long. Ajouter `?short=1` pour le court et `?cover=1` pour la couverture. `version5.html` conserve le point d’entrée précédent avec ses dépendances privées éventuelles.
+- `version6.html` lit le montage long. Ajouter `?short=1` pour le court et `?cover=1` pour la couverture. `version5.html` conserve le point d’entrée précédent avec ses dépendances privées éventuelles.
 - `film6.js` réalise le montage long. `print6.js` anime les personnages Persona et les accessoires. `land6.js` dessine la ferme et projette la parcelle. `short6.js` gère les douze plans à 100 BPM et les couvertures.
 - `son/score6.py` et `son/short6.py` composent et mixent les deux bandes originales avec des échantillons VSCO 2 CE (CC0, révision et crédits dans le code). La police Anton est livrée avec sa licence OFL dans `type6/`.
 - La légende de diffusion et les décisions citées sont dans `instagram.md`. Les données de consultation de l’audience ne figurent pas dans le dépôt. Pour comparer à ses autres Reels, relever au même délai le temps moyen regardé divisé par la durée, la rétention à 3 s si disponible et les partages pour 1 000 comptes touchés.

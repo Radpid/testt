@@ -124,8 +124,8 @@ const CAST = {
 
 // Sérigraphie · unités en pixels sur le négatif 1080 × 1920
 const I = "#1C1A1C",
-  P = "#FFFAE9",
-  Y = "#FFCE36",
+  P = window.AKTE7 ? "#F7F7F1" : "#FFFAE9",
+  Y = window.AKTE7 ? "#F8CE4E" : "#FFCE36",
   W = "#fff",
   D = "url(#dots)",
   H = "url(#hatch)";
@@ -170,8 +170,8 @@ const type = (
   size,
   c = I,
   max = 850,
-  font = /[ء-ي]/.test(txt) ? "Lalezar" : "Anton",
-  weight = 400,
+  font = /[ء-ي]/.test(txt) ? "Lalezar" : window.AKTE7 ? "Kalam" : "Anton",
+  weight = window.AKTE7 && font === "Kalam" ? 700 : 400,
 ) => {
   metrics.font = weight + " " + size + "px " + font;
   const w = metrics.measureText(txt).width;

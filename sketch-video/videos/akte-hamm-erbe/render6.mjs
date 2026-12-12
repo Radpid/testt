@@ -9,6 +9,8 @@ import path from "node:path";
 const dir = fileURLToPath(new URL(".", import.meta.url));
 process.chdir(dir);
 fs.mkdirSync("out", { recursive: true });
+const hybrid = process.argv.includes("--hybrid");
+const hook = process.argv.find((arg) => /^--hook=[ABC]$/.test(arg))?.at(-1);
 const short = process.argv.includes("--short");
 const cover = process.argv.includes("--cover");
 const browser = await chromium.launch(
@@ -34,8 +36,13 @@ try {
     return route.fulfill({ path: f });
   });
   await page.goto(
-    "http://episode.local/videos/akte-hamm-erbe/index.html?render=1" +
-      (cover ? "&cover" : short ? "&short" : ""),
+    hook
+      ? "http://episode.local/videos/akte-hamm-erbe/galerie.html?render=1&v=" +
+          hook
+      : "http://episode.local/videos/akte-hamm-erbe/" +
+          (hybrid ? "index.html" : "version6.html") +
+          "?render=1" +
+          (cover ? "&cover" : short ? "&short" : ""),
   );
   await page.waitForFunction(() => window.SV && (SV.ready || SV.error));
   const { duration, error, warnings } = await page.evaluate(() => ({
@@ -55,7 +62,7 @@ try {
         max = 0,
         bottom = 0,
         minfs = 100;
-      for (const b of SV.state.tm.beats)
+      for (const b of SV.state.tm.beats.filter((b) => b.start < SV.duration))
         for (const [n, [a, z]] of b.words.entries()) {
           SV.seek((a + z) / 2);
           const box = el.getBoundingClientRect();
@@ -95,16 +102,24 @@ try {
     if (result.errors.length || errors.length)
       throw Error("Contrôle des sous-titres ou du rendu en échec");
   } else if (cover) {
-    await page.screenshot({ path: "out/AKTE10-cover.png" });
+    await page.screenshot({
+      path: hybrid ? "out/AKTE10-v7-cover.png" : "out/AKTE10-cover.png",
+    });
     await page.screenshot({
       clip: { x: 0, y: 240, width: 1080, height: 1440 },
-      path: "out/AKTE10-grid.png",
+      path: hybrid ? "out/AKTE10-v7-grid.png" : "out/AKTE10-grid.png",
     });
   } else {
     const [
       from = "0",
       to = String(duration),
-      name = short ? "AKTE10-30s" : "AKTE10",
+      name = hybrid
+        ? "AKTE10-v7"
+        : hook
+          ? "Choix-" + hook
+          : short
+            ? "AKTE10-30s"
+            : "AKTE10",
     ] = process.argv.slice(2).filter((a) => !a.startsWith("--"));
     const cdp = await page.context().newCDPSession(page);
     const fps = 30,
@@ -127,6 +142,7 @@ try {
         String(start / fps),
         "-i",
         short ? "out/short6.wav" : "out/score6.wav",
+        ...(hook ? ["-af", "afade=t=out:st=5.413:d=0.12"] : []),
         "-t",
         String((end - start) / fps),
         "-vf",

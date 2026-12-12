@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar">
+  <meta charset="utf-8" />
+  <title>AKTE 10 · الأرض للطبيب</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../../engine/sketch.css" />
+  <style>
+    @font-face {
+      font-family: Anton;
+      src: url(type6/Anton-Regular.ttf);
+    }
+    #poster::before,
+    .cap::before {
+      display: none;
+    }
+    #poster {
+      background: #fffae9;
+    }
+    #poster svg {
+      display: block;
+    }
+    #captions {
+      bottom: auto !important;
+      top: 1438px;
+      left: 44px;
+      right: 104px;
+      align-items: center;
+      height: 146px;
+    }
+    .cap {
+      background: transparent;
+      box-shadow: none;
+      border: 0;
+      padding: 0;
+      max-width: none;
+      white-space: nowrap;
+      line-height: 1.55;
+      font: 700 72px/1.5 "Plex Arabic";
+      color: #fffaf0;
+      rotate: none !important;
+      scale: 1 !important;
+      opacity: 1 !important;
+    }
+    .cap:empty {
+      display: none;
+    }
+    .w {
+      display: inline-block;
+      opacity: 1 !important;
+      scale: 1 !important;
+      translate: none !important;
+    }
+    .w.on {
+      color: #ffce36;
+    }
+    .latgrp,
+    .lat {
+      unicode-bidi: isolate;
+      direction: ltr;
+    }
+    .lat {
+      font-family: Kalam;
+    }
+    ruby {
+      ruby-position: under;
+    }
+    .cap rt {
+      font: 600 36px/1.2 "Plex Arabic";
+      color: #fff;
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+    #stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 101;
+      pointer-events: none;
+      background-image: var(--grain);
+      opacity: 0.085;
+    }
+  </style>
+  <body>
+    <div id="stage">
+      <div id="poster">
+        <svg
+          viewBox="0 0 1080 1920"
+          width="1080"
+          height="1920"
+          id="reel"
+          xmlns="http://www.w3.org/2000/svg"
+        ></svg>
+      </div>
+    </div>
+    <script>
+      window.SV_CONFIG = {
+        preset: "instagram",
+        mode: "scenes",
+        hold: 0.412,
+        captions: "karaoke",
+        capSafeRight: 0,
+        capTr: false,
+      };
+    </script>
+    <script src="beats.js"></script>
+    <script src="timings.js"></script>
+    <script src="../../serie/glossaire.js"></script>
+    <script src="glossaire-episode.js"></script>
+    <script src="../../engine/vendor/rough.js"></script>
+    <script src="../../serie/lib/cast.js"></script>
+    <script src="../../serie/lib/sketch-cast.js"></script>
+    <script src="../../serie/lib/persona.js"></script>
+    <script src="land6.js"></script>
+    <script src="print6.js"></script>
+    <script src="film6.js"></script>
+    <script src="short6.js"></script>
+    <script src="../../engine/runtime.js"></script>
+  </body>
+</html>
