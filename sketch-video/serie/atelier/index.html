@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AKTE · Studio des épisodes</title><style>/*STYLES*/</style></head>
+<body>
+<header><strong>AKTE <em>Studio</em></strong><span>@dr.aguilo</span><button id="guide">Guide de voix ↓</button></header>
+<main>
+<section id="film"><div class="paper">
+<svg id="stage" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" stroke-linejoin="round" stroke-linecap="round" aria-label="Reel animé"></svg>
+</div>
+<div class="transport"><button id="play" aria-label="Lecture ou pause">▶</button>
+<input id="seek" type="range" min="0" step="0.01" value="0" aria-label="Position de lecture"><output id="time"></output></div>
+</section>
+<section id="panel">
+<div class="nav"><button id="prev" aria-label="Dossier précédent">←</button><select id="picker" aria-label="Sélectionner un dossier"></select><button id="next" aria-label="Dossier suivant">→</button></div>
+<div id="intro"></div>
+<div id="sound"><label for="audio">＋ Essayer ma voix</label><input id="audio" type="file" accept="audio/*,.wav,.mp3,.m4a,.aac,.ogg"><button hidden id="reset">Retirer</button>
+<p id="status" role="status"></p></div>
+<nav><button data-tab="beats" class="selected">Plans</button><button data-tab="roles">Personnages</button><button data-tab="case">Sources</button></nav>
+<section id="detail"></section>
+</section>
+</main><script>/*CODE*/</script></body></html>

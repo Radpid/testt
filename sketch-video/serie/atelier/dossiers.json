@@ -1,0 +1,1447 @@
+[
+  {
+    "id": "irm-table",
+    "title": "Le stagiaire et la table d’IRM",
+    "hook": "فألمانيا، مريض تكسّر ليه دراعو من بعد ما سالا الفحص… والمركز تحكم عليه يخلّص تلاتين ألف أورو.",
+    "role": [
+      "etudiants",
+      "equipe",
+      "medecins"
+    ],
+    "theme": "erreur",
+    "story": "Un patient passe une IRM pour des douleurs à la tête et au cou. L’examen est fini. À la sortie, son bras gauche se coince. Le stagiaire chargé de faire sortir la table entend ses cris et part chercher de l’aide. La table continue d’avancer.",
+    "outcome": "Le patient se fracture l’humérus. Après une première décision sur la responsabilité, le tribunal condamne le cabinet de radiologie à lui verser 30 000 € pour ses souffrances, avec intérêts.",
+    "lesson": "La cour évalue le geste selon le niveau attendu d’un professionnel formé, même s’il est délégué à un stagiaire. C’est le cabinet qui est condamné à indemniser.",
+    "visual": "Le compte à rebours de l’examen atteint zéro. Seules les flèches du plateau continuent à défiler pendant que la silhouette s’éloigne.",
+    "court": "LG Dortmund",
+    "date": "02.06.2022",
+    "ref": "4 O 12/19",
+    "status": "Jugement civil de première instance. Suite en appel non établie.",
+    "sources": [
+      {
+        "name": "Justice NRW · dispositif et § 3",
+        "url": "https://nrwe.justiz.nrw.de/lgs/dortmund/lg_dortmund/j2022/4_O_12_19_Urteil_20220602.html",
+        "proof": "ohne zuvor das Herausfahren der MRT-Liege zu stoppen"
+      },
+      {
+        "name": "Justice NRW · responsabilité, §§ 56–64",
+        "url": "https://nrwe.justiz.nrw.de/lgs/dortmund/lg_dortmund/j2020/4_O_12_19_Grund_und_Teilurteil_20201209.html",
+        "proof": "war ein Knopf vorhanden, um die Liege zum Stoppen zu bringen"
+      }
+    ],
+    "origin": "new",
+    "short": "سالا الفحص… وعاد تكسّر ليه دراعو!",
+    "ask": "شكون كيكون مع السطاجير ملي كيخرج المريض من الجهاز؟",
+    "note": "Le patient se blesse une fois l’examen fini. Le geste du stagiaire et la responsabilité du cabinet se racontent en un plan.",
+    "n": "01"
+  },
+  {
+    "id": "dialyse-huit",
+    "title": "C’est la patiente qui a prévenu",
+    "hook": "ممرضة فألمانيا تعطّلات باش تبلّغ نتيجة خطيرة… وفي الأخير حكموا ليها بأكثر من تمنية وعشرين ألف أورو.",
+    "role": [
+      "infirmiers",
+      "medecins",
+      "equipe"
+    ],
+    "theme": "erreur",
+    "story": "En dialyse, la kaliémie d’une patiente atteint 8,11 mmol/L. Une panne empêche le transfert du résultat au dossier. L’infirmière ne prévient pas immédiatement la médecin de garde. À la visite, c’est la patiente qui lui donne le chiffre.",
+    "outcome": "La cour retient un manquement, mais invalide le licenciement faute d’avertissement pertinent. L’employeur a ensuite accusé sans fondement l’infirmière d’avoir sciemment risqué la vie de la patiente. À la demande de l’infirmière, la cour rompt le contrat et fixe son indemnité à 28 292,92 €.",
+    "lesson": "La faute de transmission et l’indemnité de rupture répondent à deux questions différentes. Le jugement ne valide pas le retard.",
+    "visual": "Le chiffre 8,11 quitte l’analyseur et bute sur une case vide. Il réapparaît près de la patiente au passage de la médecin.",
+    "court": "LAG Berlin-Brandenburg",
+    "date": "21.01.2021",
+    "ref": "5 Sa 667/20",
+    "status": "Arrêt d’appel. Révision non admise par la cour, caractère définitif non vérifié.",
+    "sources": [
+      {
+        "name": "LAG · arrêt intégral, dispositif et motifs sur la rupture",
+        "url": "https://gerichtsentscheidungen.brandenburg.de/gerichtsentscheidung/18682",
+        "proof": "eine Abfindung in Höhe von 28.292,92 Euro zu zahlen."
+      }
+    ],
+    "origin": "new",
+    "short": "الممرضة غلطات… وعلاش حكموا ليها بالتعويض؟",
+    "ask": "إلا ما وصلاتش النتيجة للملف، شكون خاصّو يبلّغها؟",
+    "note": "Le chiffre renverse l’attente. L’équipe reconnaîtra la panne de transmission, puis découvrira pourquoi l’indemnité a été accordée.",
+    "n": "02"
+  },
+  {
+    "id": "mainz-etagere",
+    "title": "L’étudiante, la perfusion et l’étagère",
+    "hook": "فألمانيا، طالبة فالطب بقات بوحدها مع مريضة من بعد العملية… وحتى رفّ قالو ليها تركّبو إلا قدّات.",
+    "role": [
+      "etudiants",
+      "medecins",
+      "infirmiers"
+    ],
+    "theme": "garde",
+    "story": "À 20 h, les médecins sont partis. Seule soignante sur place après une opération du visage, une étudiante en dixième semestre doit aussi, si possible, monter une étagère. Elle remarque un liquide laiteux dans un flacon étiqueté sérum physiologique. Elle le perfuse sans vérifier. La patiente fait un arrêt cardiorespiratoire.",
+    "outcome": "Le tribunal retient le principe de la responsabilité civile de la clinique, du chirurgien et de l’étudiante. Il rejette la demande contre l’anesthésiste. La décision ne fixe pas encore les montants.",
+    "lesson": "La clinique répond de l’organisation. Pour l’étudiante, le juge retient l’erreur face au flacon suspect et laisse ouverte la question de sa faute en acceptant la garde.",
+    "visual": "À 20 h, les deux médecins sortent du cadre. Sur l’établi, une notice de montage se replie pour révéler l’étiquette du flacon.",
+    "court": "LG Mainz",
+    "date": "09.04.2014",
+    "ref": "2 O 266/11",
+    "status": "Jugement civil sur le principe. Suite non vérifiée.",
+    "sources": [
+      {
+        "name": "Jugement reproduit · faits et motifs",
+        "url": "https://www.medizinrechtsiegen.de/artikel/einsatz-eines-medizinstudenten-als-alleinige-postoperative-nachtwache-fuer-einen-patienten/",
+        "proof": "Als einziges medizinisches Personal stand noch die Beklagte zu 4 zur Verfügung."
+      }
+    ],
+    "origin": "new",
+    "short": "الثمنية ديال الليل… غير طالبة فالطب بقات مع المريضة.",
+    "ask": "إلا خلاوك بوحدك فالسطاج، شكون غادي تعيّط ليه؟",
+    "note": "Tout étudiant se projette dans cette première nuit. La consigne de monter une étagère rend le défaut d’encadrement tangible.",
+    "n": "03"
+  },
+  {
+    "id": "contrat-aachen",
+    "title": "La facture avant le premier jour",
+    "hook": "فألمانيا، ممرضة حكموا عليها تخلّص ألف وثمنمية وجوج وخمسين أورو… وهي ما بداتش الخدمة أصلاً!",
+    "role": [
+      "infirmiers",
+      "etudiants",
+      "equipe"
+    ],
+    "theme": "carriere",
+    "story": "Une infirmière signe pour un poste en soins intensifs à domicile. Elle change d’avis trois semaines avant son arrivée. Le futur employeur lui demande par WhatsApp d’envoyer sa démission par écrit. Elle le fait. Quatre jours après sa lettre, il réclame une pénalité.",
+    "outcome": "Le tribunal accorde à l’employeur 1 852 €, soit deux semaines de rémunération. Le contrat excluait la démission avant la prise de poste. La soignante savait aussi que son titre de séjour devait être adapté pour changer d’employeur.",
+    "lesson": "Le juge retient le désistement volontaire et la clause de ce contrat. Distinguer une pénalité contractuelle d’une amende et ne jamais suggérer de travailler sans autorisation.",
+    "visual": "Un contrat signé et un planning encore vide. Une bulle demande la lettre de démission. Le calendrier avance de quatre jours et la première demande de paiement arrive.",
+    "court": "ArbG Aachen",
+    "date": "28.05.2026",
+    "ref": "3 Ca 3249/25",
+    "status": "Jugement de première instance. Caractère définitif non indiqué.",
+    "sources": [
+      {
+        "name": "Justice NRW · dispositif, § 4 à 24 et 41 à 48",
+        "url": "https://nrwe.justiz.nrw.de/arbgs/koeln/arbg_aachen/j2026/3_Ca_3249_25_Urteil_20260528.html",
+        "proof": "Die Beklagte wird verurteilt, an die Klägerin 1.852,00 EUR zu zahlen."
+      }
+    ],
+    "origin": "new",
+    "short": "ممرضة خاصّها تخلّص على خدمة ما بداتهاش!",
+    "ask": "قبل ما توقّعو، واش كتقراو شرط التراجع على الخدمة؟",
+    "note": "La demande écrite de l’employeur donne l’impression que tout est réglé. Quatre jours après la lettre, la facture arrive.",
+    "n": "04"
+  },
+  {
+    "id": "berlin-blouse",
+    "title": "Elle enlève sa blouse à l’écran",
+    "hook": "طبيبة فألمانيا حيدات البلوزة قبل ما تدير الإشهار، وعلاش المحكمة منعاتو؟",
+    "role": [
+      "medecins",
+      "etudiants"
+    ],
+    "theme": "ethique",
+    "story": "Une dermatologue fait la promotion de sa propre marque de soins. Sur Instagram, la marque met en avant la profession de sa fondatrice. Dans une vidéo sur TikTok, elle retire sa blouse de médecin avant de présenter les produits.",
+    "outcome": "Le tribunal lui interdit ces formes de publicité et lui impose de payer 374,50 € plus intérêts au demandeur. Les 250 000 € du jugement sont un plafond de sanction éventuelle en cas de violation de l’interdiction.",
+    "lesson": "Le geste de retirer la blouse utilisait encore son image de médecin pour vendre. Le jugement applique les règles berlinoises à ces publicités précises. Ne pas généraliser à toute prise de parole médicale.",
+    "visual": "Une médecin pose sa blouse face caméra. Le flacon apparaît, mais le reflet de la blouse reste dans le miroir. Arrêt sur image avant la décision.",
+    "court": "LG Berlin II",
+    "date": "07.05.2026",
+    "ref": "93 O 103/25",
+    "status": "Première instance. Caractère définitif non vérifié.",
+    "sources": [
+      {
+        "name": "Jugement reproduit · dispositif et pièces K6 à K8",
+        "url": "https://www.medizinrechtsiegen.de/artikel/aerztliche-werbung-kosmetikprodukte-arztstatus-verboten/",
+        "proof": "Damit fehlt es auch hier an einer ausreichenden Trennung zwischen ärztlicher Tätigkeit und Werbung für Skincare."
+      }
+    ],
+    "origin": "new",
+    "short": "حيّدات البلوزة باش تدير الإشهار… والمحكمة منعاتو.",
+    "ask": "فين كتسالي التوعية وكيبدا الإشهار؟",
+    "note": "Un geste conçu pour les réseaux sociaux devient une question de déontologie. Un bon sujet à partager entre soignants qui publient.",
+    "n": "05"
+  },
+  {
+    "id": "pv-augsburg",
+    "title": "Le rapport qui suit l’examen",
+    "hook": "فألمانيا، طبيب سقط فالامتحان… ومن بعد جوج شهور سحبو ليه الرخصة المؤقتة.",
+    "role": [
+      "medecins",
+      "etudiants"
+    ],
+    "theme": "carriere",
+    "story": "Un médecin exerce sous autorisation temporaire. Le 2 mai, il échoue à l’examen allemand de connaissances médicales. Le jury joint une fiche au procès-verbal. Il y signale de graves lacunes et un possible danger pour les patients.",
+    "outcome": "Le 5 juillet, l’administration retire son autorisation avec effet immédiat. Le juge refuse de suspendre la décision, même en envisageant le travail sous surveillance ou en rééducation.",
+    "lesson": "Un seul échec n’entraîne pas mécaniquement le retrait. Le point décisif est le risque détaillé par les évaluateurs et examiné par l’administration.",
+    "visual": "Le résultat d’examen glisse hors du cadre. Une seconde feuille reste à l’écran et voyage du jury au bureau chargé des autorisations.",
+    "court": "VG Augsburg",
+    "date": "01.08.2023",
+    "ref": "Au 8 S 23.1160",
+    "status": "Référé rejeté. Le recours au fond Au 8 K 23.1140 restait pendant à cette date.",
+    "sources": [
+      {
+        "name": "Bayern.Recht · § 3 à 6 et 21 à 24",
+        "url": "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2023-N-28014",
+        "proof": "Dabei durften auch die Erkenntnisse aus der nicht bestandenen Kenntnisprüfung verwertet werden."
+      }
+    ],
+    "origin": "reserve",
+    "short": "سقط فالامتحان… ومن بعد سحبو ليه رخصة الخدمة المؤقتة.",
+    "ask": "واش كنتو عارفين شنو كيوقع للمحضر من بعد الامتحان؟",
+    "note": "Le procès-verbal intéresse directement les médecins formés à l’étranger. Révéler ce que le jury avait ajouté à la note.",
+    "n": "06"
+  },
+  {
+    "id": "garde",
+    "title": "Un lit pendant la garde",
+    "hook": "طبيب فألمانيا كيدوز خمسة وعشرين ساعة فالڭارد نهار السبت… والمحكمة حسبات ليه حتى الوقت اللي يقدر ينعس فيه.",
+    "role": [
+      "medecins",
+      "infirmiers",
+      "etudiants"
+    ],
+    "theme": "garde",
+    "story": "À Kiel, un médecin assistant en chirurgie assure notamment des gardes du samedi matin au dimanche matin, de 8 h 30 à 9 h 30 le lendemain. Il a un lit à l’hôpital. Il doit rester sur place et répondre aux appels. L’employeur conteste que les temps calmes comptent intégralement.",
+    "outcome": "La Cour européenne considère toute cette garde sur place comme du temps de travail pour les règles de durée du travail et de repos. Même quand le médecin a le droit de dormir.",
+    "lesson": "Le statut de ces heures ne fixe pas à lui seul leur taux de rémunération. Distinguer une garde sur place d’une astreinte chez soi.",
+    "visual": "Le lit devient un cadran. L’aiguille fait un tour complet, puis avance encore d’une heure.",
+    "court": "Cour de justice de l’Union européenne",
+    "date": "09.09.2003",
+    "ref": "C‑151/02",
+    "status": "Interprétation européenne · litige allemand à Kiel",
+    "origin": "new",
+    "sources": [
+      {
+        "name": "EUR-Lex · points 27–31 et dispositif",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:62002CJ0151",
+        "proof": "25 heures le samedi"
+      },
+      {
+        "name": "EUR-Lex · dispositif, point 1",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:62002CJ0151",
+        "proof": "comme constituant dans son intégralité du temps de travail"
+      }
+    ],
+    "short": "حتى النعاس فالڭارد كيتحسب خدمة؟",
+    "ask": "عندكم كيفاش كيتحسب الوقت ديال الڭارد؟",
+    "note": "Le lit de garde suffit à lancer la discussion. Distinguer repos, durée du travail et rémunération donne une vraie raison de partager le Reel.",
+    "n": "07"
+  },
+  {
+    "id": "photo-bebe",
+    "title": "Un bébé sur son profil personnel",
+    "hook": "فألمانيا، ممرضة نشرات تصاور ديال رضيع كانت كتعتاني بيه فالفيسبوك… والمحكمة لغات الطرد ديالها!",
+    "role": [
+      "infirmiers",
+      "etudiants",
+      "equipe"
+    ],
+    "theme": "secret",
+    "story": "En réanimation pédiatrique, une infirmière se lie à un bébé dont elle s’occupe. Elle publie plusieurs photos sur son Facebook personnel, dont une où ils sont ensemble. Dès les premières objections de son employeur, elle les retire. Il la licencie.",
+    "outcome": "La cour reconnaît la gravité de la publication non autorisée. Dans ces circonstances, un avertissement aurait suffi. Elle confirme que le licenciement est sans effet et rejette aussi la demande de rupture judiciaire de l’employeur.",
+    "lesson": "Un profil personnel ne protège pas le secret. L’annulation du licenciement ne donne aucune autorisation de publier.",
+    "visual": "Un cadre photo vide sur un téléphone, puis un geste pour le supprimer. La lettre de licenciement recouvre le téléphone. Aucun visage de bébé.",
+    "court": "LAG Berlin-Brandenburg",
+    "date": "11.04.2014",
+    "ref": "17 Sa 2200/13",
+    "status": "Arrêt d’appel. Révision non admise par la cour, caractère définitif non vérifié.",
+    "sources": [
+      {
+        "name": "LAG · arrêt intégral, motifs sur la proportionnalité",
+        "url": "https://gerichtsentscheidungen.brandenburg.de/gerichtsentscheidung/18158",
+        "proof": "die gleichwohl ausgesprochene ordentliche Kündigung ist unverhältnismäßig und damit rechtsunwirksam."
+      }
+    ],
+    "origin": "new",
+    "short": "حطّات تصاور رضيع فالفيسبوك… واش الطرد كان فبلاصتو؟",
+    "ask": "واش الحذف ديال التصاور كافي؟",
+    "note": "L’audience peut être d’accord sur la faute et divisée sur la sanction.",
+    "n": "08"
+  },
+  {
+    "id": "traduction-koeln",
+    "title": "Sa femme a traduit. A-t-il compris ?",
+    "hook": "فألمانيا، مريض طلب خمسين ألف أورو… واش مراتو ترجمت ليه مخاطر العملية مزيان؟",
+    "role": [
+      "medecins",
+      "infirmiers",
+      "etudiants"
+    ],
+    "theme": "consentement",
+    "story": "Un patient parle à peine allemand. Avant une prothèse de hanche, le médecin note que son épouse est présente pour traduire. Après une atteinte du nerf sciatique, le patient réclame au moins 50 000 € pour ses souffrances. Comment prouver qu’il avait compris les risques ?",
+    "outcome": "À Cologne, les juges doutent que la traduction ait suffi. Ils rejettent pourtant l’appel du patient. Le patient, qui souffrait depuis vingt ans, ne les a pas convaincus qu’une meilleure information l’aurait réellement fait hésiter.",
+    "lesson": "Quand un proche traduit, vérifier sa maîtrise du vocabulaire et faire reformuler le patient. Les 50 000 € étaient demandés, jamais accordés par cet arrêt.",
+    "visual": "Une bulle passe du médecin à l’épouse. Quand elle arrive au patient, elle se change en point d’interrogation.",
+    "court": "OLG Köln",
+    "date": "09.12.2015",
+    "ref": "5 U 184/14",
+    "status": "Appel rejeté. Pourvoi non autorisé par cette cour, caractère définitif non vérifié.",
+    "sources": [
+      {
+        "name": "Justice de Rhénanie-du-Nord–Westphalie · § 3, 7, 22–33",
+        "url": "https://nrwe.justiz.nrw.de/olgs/koeln/j2015/5_U_184_14_Urteil_20151209.html",
+        "proof": "Frau als Übersetzerin anwesend"
+      }
+    ],
+    "origin": "new",
+    "short": "مراتو ترجمات ليه… ولكن واش فهم مخاطر العملية؟",
+    "ask": "إلا كان المريض ما كيفهمش اللغة، شكون كيترجم عندكم؟",
+    "note": "Un problème quotidien dans les services multilingues. Les doutes de la cour ne suffisent pas à faire gagner le patient.",
+    "n": "09"
+  },
+  {
+    "id": "ecg-normal",
+    "title": "Un ECG jugé normal",
+    "hook": "فألمانيا رجّعوه للدار من بعد ما بان تخطيط القلب عادي… والغد ليه وقف ليه القلب.",
+    "role": [
+      "medecins",
+      "infirmiers",
+      "etudiants"
+    ],
+    "theme": "garde",
+    "story": "Un homme consulte aux urgences pour des douleurs cervicales. Le dossier mentionne aussi des douleurs thoraciques par moments. Un interniste juge l’ECG normal. Le patient repart avec un diagnostic de cervicalgie. Le lendemain, il s’effondre chez lui. Une artère coronaire est occluse.",
+    "outcome": "La cour retient notamment l’absence de dosage de troponine lors de la première visite. Elle accorde à la succession du patient 100 000 € pour ses souffrances et 42 892,85 € de dommages matériels. L’arrêt cardiaque avait causé des lésions cérébrales.",
+    "lesson": "Dans ce cas, l’ECG seul ne suffisait pas à lever le doute. La cour n’a pas tenu pour établi que le patient décrivait une douleur thoracique aiguë à l’arrivée. Son décès est survenu des années plus tard.",
+    "visual": "Une bande d’ECG déroule la chronologie. Au lieu de zoomer sur le tracé, la caméra revient sur les mots du dossier qui évoquent le thorax.",
+    "court": "OLG Düsseldorf",
+    "date": "18.09.2025",
+    "ref": "8 U 112/22",
+    "status": "Arrêt civil d’appel. Révision non admise, caractère définitif non vérifié.",
+    "sources": [
+      {
+        "name": "Justice NRW · dispositif et §§ 3–6, 27–29, 36–40",
+        "url": "https://nrwe.justiz.nrw.de/olgs/duesseldorf/j2025/8_U_112_22_Urteil_20250918.html",
+        "proof": "Allein die Ableitung eines EKG’s sei insoweit nicht ausreichend"
+      }
+    ],
+    "origin": "new",
+    "short": "بان التخطيط عادي… والغد ليه وقف ليه القلب.",
+    "ask": "شنو هي المعلومة اللي خاصّها تبدّل القرار هنا؟",
+    "note": "Le dossier des urgences réserve un élément que la première lecture du tracé laisse dans l’ombre.",
+    "n": "10"
+  },
+  {
+    "id": "courrier",
+    "title": "Le courrier resté au cabinet",
+    "hook": "فألمانيا، مريض جا عند الطبيبة على ودّ يدّو… وعرف باللي خبر الورم الخبيث وصل للعيادة من ستاشر شهر.",
+    "role": [
+      "medecins",
+      "etudiants",
+      "equipe"
+    ],
+    "theme": "erreur",
+    "story": "Après une opération derrière le genou, l’hôpital écrit que le patient sera informé du résultat. Le 9 janvier 2009, un second courrier destiné au cabinet généraliste annonce une tumeur maligne et demande un avis spécialisé. La généraliste ne prévient pas le patient. Il revient le 17 mai 2010 pour sa main. C’est là qu’ils en parlent.",
+    "outcome": "Le premier courrier ne dispensait pas la généraliste de s’assurer que l’information du second était parvenue au patient. La Cour casse le rejet de la demande et renvoie le dossier.",
+    "lesson": "Le lien entre ce retard et la récidive reste à établir. La question pour le service est de savoir qui vérifie que le résultat a bien été reçu.",
+    "visual": "Une main blessée se pose sur le bureau. La date du jour recule de seize mois jusqu’au deuxième courrier.",
+    "court": "Cour fédérale de justice",
+    "date": "26.06.2018",
+    "ref": "VI ZR 285/17",
+    "status": "Cassation avec renvoi · indemnisation non établie",
+    "origin": "new",
+    "sources": [
+      {
+        "name": "Arrêt intégral · § 3 à 5 et motifs",
+        "url": "https://de.openlegaldata.io/case/bgh-2018-06-26-vi-zr-28517",
+        "proof": "Eine Weiterleitung dieses Schreibens an den Kläger oder eine sonstige Information des Klägers durch die Beklagte"
+      }
+    ],
+    "short": "جا على ودّ يدّو… وسمع خبار الورم من بعد ستاشر شهر.",
+    "ask": "شكون كيتأكّد عندكم باللي المريض توصّل بالنتيجة؟",
+    "note": "Deux lettres, un seul patient et une consultation sans rapport avec le cancer. Le calendrier matérialise la rupture dans le suivi.",
+    "n": "11"
+  },
+  {
+    "id": "date-ordonnance",
+    "title": "Du 14 au 12 décembre",
+    "hook": "فألمانيا، بدّلات التاريخ بجوج يام فملف مريضة وخسرات خدمتها من بعد سبعتاش عام!",
+    "role": [
+      "equipe",
+      "etudiants",
+      "medecins"
+    ],
+    "theme": "ethique",
+    "story": "Après dix-sept ans au cabinet, une assistante en documentation médicale change la date d’une prescription dans le dossier informatique. Le 14 décembre devient le 12. L’ancienne date disparaît de l’affichage. Interrogée, elle ne reconnaît d’abord pas le changement.",
+    "outcome": "La cour confirme le licenciement extraordinaire, effectif le 31 décembre 2022. Elle retient notamment la falsification, la formation de l’assistante et la perte de confiance. Aucun avertissement préalable propre à cette faute n’était exigé.",
+    "lesson": "Corriger une erreur en conservant la trace de l’original est différent d’antidater un document. L’envoi postal de la prescription était contesté.",
+    "visual": "La date du dossier change sous les yeux du spectateur. Une ligne du temps de dix-sept ans se replie sur les deux jours qui séparent les dates.",
+    "court": "Thüringer LAG",
+    "date": "28.02.2024",
+    "ref": "4 Sa 166/23",
+    "status": "Arrêt d’appel. Révision non admise par la cour, caractère définitif non vérifié.",
+    "sources": [
+      {
+        "name": "Thüringer LAG · arrêt reproduit par Kanzlei Kotz, section Entscheidungsgründe",
+        "url": "https://www.arbeitsrechtsiegen.de/artikel/fristlose-kuendigung-wegen-aenderung-von-patientenakten/",
+        "proof": "Die Kündigung ist als außerordentliche Kündigung wirksam."
+      }
+    ],
+    "origin": "new",
+    "short": "بدّلات غير جوج يام… وخسرات خدمة ديال سبعتاش عام.",
+    "ask": "كيفاش كتصححو الغلط وكتخليو الأثر ديالو؟",
+    "note": "Faire basculer le 14 en 12 à l’écran. Le coût professionnel du geste arrive au second plan.",
+    "n": "12"
+  },
+  {
+    "id": "compresse-deux-blocs",
+    "title": "Deux blocs, une compresse oubliée",
+    "hook": "فألمانيا لقاو فوطة ديال العمليات فكرش مريض… شكون نساها من بين جوج سبيطارات؟",
+    "role": [
+      "infirmiers",
+      "medecins",
+      "equipe"
+    ],
+    "theme": "erreur",
+    "story": "Après plusieurs opérations abdominales, on retrouve une grande compresse chirurgicale dans l’intestin d’un patient. Son action contre un premier hôpital échoue. Il en poursuit un second. Pour départager les équipes, la cour examine le comptage et le compte rendu d’un scanner intermédiaire.",
+    "outcome": "Le premier bloc avait consigné le comptage. Le second disait compter systématiquement, sans trace écrite. Au vu de l’ensemble des indices, la cour confirme à la charge du second établissement 15 000 € pour les souffrances et 3 573,96 € de préjudice matériel.",
+    "lesson": "Ce qui se fait d’habitude et ce qu’on peut prouver pour une intervention précise sont deux questions distinctes. Le scanner a également pesé dans la décision.",
+    "visual": "Deux feuilles de bloc côte à côte. Une case de comptage reste vide, puis le compte rendu du scanner se glisse entre les feuilles.",
+    "court": "OLG Hamm",
+    "date": "18.01.2013",
+    "ref": "26 U 30/12",
+    "status": "Arrêt civil d’appel. Révision non admise, caractère définitif non vérifié.",
+    "sources": [
+      {
+        "name": "Justice NRW · §§ 4–8, 35–38, 48–57",
+        "url": "https://nrwe.justiz.nrw.de/olgs/hamm/j2013/26_U_30_12_Urteil_20130118.html",
+        "proof": "dass bei der Beklagten die bestehende Dokumentationspflicht nicht erfüllt worden ist"
+      }
+    ],
+    "origin": "new",
+    "short": "جوج سبيطارات وكومپريسة منسيّة… شكون نساها؟",
+    "ask": "واش كتوثّقو العدّ فكل عملية؟",
+    "note": "Le public peut examiner les indices dans l’ordre du tribunal, avec un scanner pour départager les équipes.",
+    "n": "13"
+  },
+  {
+    "id": "planning-de-nuit",
+    "title": "Interdite de nuit, privée de jour",
+    "hook": "فألمانيا، ممرضة ما بقاتش قادرة تخدم بالليل… والقرار ديال السبيطار حرمها حتى من خدمة النهار.",
+    "role": [
+      "infirmiers",
+      "equipe"
+    ],
+    "theme": "garde",
+    "story": "Une infirmière échange ses nuits avec ses collègues, en moyenne deux par mois. Son traitement la fait dormir. La médecine du travail confirme qu’elle ne peut plus assurer ces gardes. Après un service du matin, la direction la renvoie chez elle. Elle écrit qu’elle reste disponible pour tous les autres horaires.",
+    "outcome": "Le tribunal fédéral rejette le pourvoi de l’hôpital. Elle a droit à un poste sans nuits et à un rappel de 9 665,16 € bruts, sous déduction de 3 525,95 € d’allocations chômage.",
+    "lesson": "Elle pouvait remplir toutes ses missions et faire toutes ses heures. L’organisation permettait cette adaptation. Éviter de promettre une dispense de nuit à tout le monde.",
+    "visual": "Sur le planning mural, deux cases de nuit changent de main. Une gomme efface ensuite toute la ligne de l’infirmière.",
+    "court": "Bundesarbeitsgericht",
+    "date": "09.04.2014",
+    "ref": "10 AZR 637/13",
+    "status": "Pourvoi de l’hôpital rejeté",
+    "sources": [
+      {
+        "name": "BAG · arrêt intégral, sommaire et motifs",
+        "url": "https://www.bundesarbeitsgericht.de/entscheidung/10-azr-637-13/",
+        "proof": "Sie hat Anspruch auf Beschäftigung, ohne für Nachtschichten eingeteilt zu werden."
+      }
+    ],
+    "origin": "new",
+    "short": "ما بقاتش قادرة تخدم بالليل… حيدوها حتى من النهار!",
+    "ask": "إلا تعذّرات الڭارد بالليل، شنو الحلّ فالسيرفيس ديالكم؟",
+    "note": "Le conflit sur le planning change de sens dès qu’on lit ce que l’infirmière avait proposé par écrit.",
+    "n": "14"
+  },
+  {
+    "id": "urologie-cologne",
+    "title": "Son contrat courait jusqu’en 2028",
+    "hook": "طبيبة فألمانيا وقّعات كونطرا ديال خمس سنين… وخرّجوها قبل ما تكمّل عامين!",
+    "role": [
+      "medecins",
+      "etudiants"
+    ],
+    "theme": "carriere",
+    "story": "Une médecin en formation commence en août 2023 avec un contrat de cinq ans. Mais l’établissement perd son autorisation de proposer des soins en urologie dès avril 2025. Tous les médecins en formation dans cette spécialité sont licenciés. Elle fait valoir qu’elle aurait pu changer de service.",
+    "outcome": "La cour confirme le licenciement économique. Pour choisir les salariés à licencier, l’employeur n’avait pas à la comparer aux médecins formés dans les autres spécialités. Son contrat visait une formation structurée en urologie.",
+    "lesson": "La spécialité inscrite dans le parcours est le pivot du raisonnement. La cour ne dit pas qu’un changement de spécialité est impossible ni que tous les contrats à terme sont résiliables.",
+    "visual": "Un calendrier se déroule jusqu’en 2028. La ligne « Urologie » s’interrompt en 2025, les autres spécialités continuent et le badge de la médecin reste sans affectation.",
+    "court": "LAG Köln",
+    "date": "15.05.2026",
+    "ref": "8 SLa 67/26",
+    "status": "Arrêt en appel, pourvoi non autorisé par la cour. Caractère définitif non vérifié.",
+    "sources": [
+      {
+        "name": "Justice NRW · dispositif, § 3 à 6 et 33 à 38",
+        "url": "https://nrwe.justiz.nrw.de/arbgs/koeln/lag_koeln/j2026/8_SLa_67_26_Urteil_20260515.html",
+        "proof": "Deshalb hatte eine Sozialauswahl mit den Assistenzärzten anderer Fachrichtungen nicht zu erfolgen."
+      }
+    ],
+    "origin": "new",
+    "short": "وقّعات على خمس سنين… وطردوها قبل ما تكمّل عامين.",
+    "ask": "إلا تسدّ التخصص ديالك، واش من حقّك تبدّل السيرفيس؟",
+    "note": "Un calendrier de formation de cinq ans s’arrête brutalement. L’intitulé de la spécialité dans le contrat devient décisif.",
+    "n": "15"
+  },
+  {
+    "id": "kassel-blouse",
+    "title": "La fausse interne d’anesthésie",
+    "hook": "فألمانيا، وحدة خدامة فالتخدير برخصة مزوّرة… والحكم وصل لخمستاش عام ديال الحبس.",
+    "role": [
+      "medecins",
+      "equipe",
+      "etudiants"
+    ],
+    "theme": "carriere",
+    "story": "En 2015, une biologiste présente une fausse autorisation d’exercer et un CV mensonger. Recrutée comme médecin en formation en médecine interne, elle passe en anesthésie et participe à de nombreuses opérations. Trois patients meurent à la suite de ses actes.",
+    "outcome": "Le premier verdict est partiellement cassé, y compris la peine de perpétuité. Au second procès, la peine totale est de 15 ans, notamment pour des violences ayant entraîné la mort. En 2026, le BGH rejette le pourvoi de la partie civile qui voulait faire reconnaître un meurtre dans un des cas.",
+    "lesson": "Le dossier donne deux sujets de discussion en équipe. Qui authentifie les titres avant la première garde ? Pourquoi la qualification pénale a-t-elle changé ?",
+    "visual": "Un même badge passe de la médecine interne au bloc. Au verso, le faux document remplit l’écran, puis le compteur de peine s’arrête à quinze ans.",
+    "court": "BGH · Kassel en première instance",
+    "date": "20.05.2026",
+    "ref": "2 StR 635/25",
+    "status": "Pourvoi de la partie civile rejeté. Peine de 15 ans maintenue.",
+    "sources": [
+      {
+        "name": "BGH sur HRRS · § 1 à 7",
+        "url": "https://www.hrr-strafrecht.de/2/25/2-635-25.php",
+        "proof": "zu einer Gesamtfreiheitsstrafe von 15 Jahren verurteilt."
+      }
+    ],
+    "origin": "new",
+    "short": "خمستاش عام ديال الحبس… خدامة فالتخدير بشهادة مزوّرة.",
+    "ask": "شكون كيتأكّد من الرخصة قبل أول نهار ديال الخدمة؟",
+    "note": "Le dossier de recrutement ouvre une enquête sur la confiance. Rester sur les décisions et éviter le spectaculaire.",
+    "n": "16"
+  },
+  {
+    "id": "main-chirurgien",
+    "title": "Le bon geste, le mauvais chirurgien",
+    "hook": "فألمانيا، الخبير قال الجرّاح ما غلطش… ولكن المريض كان موافق غير على رئيس المصلحة!",
+    "role": [
+      "medecins",
+      "infirmiers",
+      "etudiants"
+    ],
+    "theme": "consentement",
+    "story": "Pour sa main gauche, un patient choisit le chef de service par contrat. Un autre chirurgien l’opère sans son accord pour ce remplacement. La main présente ensuite de graves séquelles. Selon l’expert, le geste technique était correct.",
+    "outcome": "La cour d’appel avait retenu que le résultat aurait été le même avec le chef. Le BGH refuse cet argument, annule la décision et renvoie le dossier à Coblence.",
+    "lesson": "Vérifier si le patient a expressément limité son accord à un opérateur. Cet arrêt ne fixe aucune indemnité et ne vise pas tous les changements de planning.",
+    "visual": "Gros plan sur la main gauche qui signe. Raccord sur deux badges différents, celui du contrat et celui du chirurgien au bloc.",
+    "court": "Bundesgerichtshof",
+    "date": "19.07.2016",
+    "ref": "VI ZR 75/15",
+    "status": "Cassation avec renvoi. Issue après renvoi non établie.",
+    "sources": [
+      {
+        "name": "Arrêt intégral · Open Legal Data · § 2, 4, 6, 15–17",
+        "url": "https://de.openlegaldata.io/case/bgh-2016-07-19-vi-zr-7515",
+        "proof": "In die Operation durch den Beklagten zu 2 hatte der Kläger nicht eingewilligt."
+      }
+    ],
+    "origin": "new",
+    "short": "العملية دازت بلا غلط تقني… ولكن الجرّاح تبدّل.",
+    "ask": "إلا تبدّل الجرّاح، إمتى خاصّنا نعاودو ناخدو الموافقة؟",
+    "note": "Un contrat portant sur une personne précise change tout, même quand l’expert valide le geste.",
+    "n": "17"
+  },
+  {
+    "id": "vestiaire",
+    "title": "Les trente minutes du vestiaire",
+    "hook": "فألمانيا، ممرضة حيدو ليها نص ساعة كل نهار من حساب الخدمة.",
+    "role": [
+      "infirmiers",
+      "etudiants",
+      "equipe"
+    ],
+    "theme": "garde",
+    "story": "Une infirmière se change au sous-sol, monte au bloc au dernier étage et change encore de tenue. L’hôpital comptait trente minutes par jour pour les changements et le trajet interne. En août 2007, il arrête de les compter.",
+    "outcome": "Dans le cadre de sa convention, le temps nécessaire pour les deux tenues imposées sur place et le trajet du vestiaire au bloc doit être rémunéré. La durée exacte reste à déterminer.",
+    "lesson": "Les trente minutes sont l’ancien forfait. Ne pas en faire un droit automatique de trente minutes dans tous les hôpitaux.",
+    "visual": "En coupe, suivre la même silhouette du sous-sol au dernier étage. Deux tenues changent, l’horloge de paie reste à zéro.",
+    "court": "Cour fédérale du travail",
+    "date": "19.09.2012",
+    "ref": "5 AZR 678/11",
+    "status": "Principe tranché · renvoi partiel sur la durée",
+    "origin": "new",
+    "sources": [
+      {
+        "name": "Arrêt officiel · § 6–7 et dispositif",
+        "url": "https://www.bundesarbeitsgericht.de/entscheidung/5-azr-678-11/",
+        "proof": "wo sie die Berufskleidung wieder ausziehen und Bereichskleidung"
+      }
+    ],
+    "short": "واش تبديل البلوزة كيتحسب من وقت الخدمة؟",
+    "ask": "فاش كيبدا وقت الخدمة عندكم، فالفستيير ولا فالسيرفيس؟",
+    "note": "Un trajet banal que toute l’équipe peut chronométrer. Le point décisif est le changement imposé sur place.",
+    "n": "18"
+  },
+  {
+    "id": "hanche-hamm",
+    "title": "La patiente avait pourtant signé",
+    "hook": "مريضة فألمانيا وقّعات قبل العملية… والمحكمة حكمات ليها بعشرين ألف أورو، علاش؟",
+    "role": [
+      "medecins",
+      "etudiants"
+    ],
+    "theme": "consentement",
+    "story": "Un médecin en formation, en poste depuis moins de trois semaines, explique une prothèse de hanche. Il n’a encore jamais participé à cette opération. La patiente signe un formulaire annoté. Après une nouvelle intervention, elle conteste la qualité de l’information reçue.",
+    "outcome": "La cour ne retient aucune faute technique. Faute de preuve que les risques particuliers liés à sa dysplasie ont été expliqués, le chirurgien senior et la clinique doivent notamment lui verser ensemble 20 000 € pour ses souffrances.",
+    "lesson": "Le médecin débutant était témoin. Les 20 000 € sont une indemnité civile due par les deux défendeurs. Une signature seule ne prouve pas le contenu de l’entretien.",
+    "visual": "Le stylo signe une feuille déjà remplie. La caméra revient à la hanche de la patiente et souligne la particularité que le formulaire ne suffit pas à expliquer.",
+    "court": "OLG Hamm",
+    "date": "20.12.2022",
+    "ref": "26 U 46/21",
+    "status": "Arrêt civil en appel. Pourvoi non autorisé par la cour, caractère définitif non vérifié.",
+    "sources": [
+      {
+        "name": "OLG Hamm · dispositif et § 54 à 66",
+        "url": "https://nrwe.justiz.nrw.de/olgs/hamm/j2022/26_U_46_21_Urteil_20221220.html",
+        "proof": "noch an keiner Operation dieser Art mitgewirkt zu haben"
+      }
+    ],
+    "origin": "reserve",
+    "short": "وقّعات قبل العملية… وحكموا ليها بعشرين ألف أورو.",
+    "ask": "واش تقدر تشرح عملية عمرك ما شاركتي فيها؟",
+    "note": "La scène passe d’une signature rassurante au témoignage d’un médecin arrivé depuis moins de trois semaines.",
+    "n": "19"
+  },
+  {
+    "id": "alarme",
+    "title": "Un appel sans un seul mot",
+    "hook": "فألمانيا، راجل ضغط على زرّ النجدة وما قدرش يهضر… صيفطو السيكوريتي بلا ما يعيّطو للإسعاف.",
+    "role": [
+      "infirmiers",
+      "equipe",
+      "medecins"
+    ],
+    "theme": "erreur",
+    "story": "Un homme active son alarme à domicile. Le centre n’entend que des gémissements. Les rappels échouent. Deux agents de sécurité interviennent successivement, l’installent sur un canapé puis repartent. Deux jours après, le service de soins le retrouve au sol. Un AVC est diagnostiqué.",
+    "outcome": "La Cour retient un manquement grave du service de téléassistance, qui aurait dû alerter les secours médicaux. Elle inverse la charge de la preuve sur le lien de causalité et renvoie l’affaire.",
+    "lesson": "L’heure précise de l’AVC est incertaine. Ne pas confondre le service privé de téléassistance avec la régulation des secours publics.",
+    "visual": "Un bouton, une horloge à 12 h 20 et une ligne audio sans paroles. Deux silhouettes arrivent, sans ambulance.",
+    "court": "Cour fédérale de justice",
+    "date": "11.05.2017",
+    "ref": "III ZR 92/16",
+    "status": "Cassation partielle et renvoi · issue ultérieure non vérifiée",
+    "origin": "new",
+    "sources": [
+      {
+        "name": "Arrêt intégral · § 6–7 et 25–29",
+        "url": "https://de.openlegaldata.io/case/bgh-2017-05-11-iii-zr-9216",
+        "proof": "die gebotene Alarmierung des Rettungsdienstes unterließ"
+      }
+    ],
+    "short": "سمعو غير الأنين… وصيفطو السيكوريتي.",
+    "ask": "إلا المريض ما قدرش يجاوب، كيفاش كتبلّغو درجة الاستعجال؟",
+    "note": "Commencer par le son permet de comprendre en quelques secondes ce qui manque lors du passage de relais.",
+    "n": "20"
+  },
+  {
+    "id": "gelsenkirchen-examen",
+    "title": "Trois bulletins, une porte fermée",
+    "hook": "طالبة فالتمريض فألمانيا ما خلاوهاش تدوز الامتحان النهائي… واش السطاج يقدر يعوّض نقطة الدروس؟",
+    "role": [
+      "infirmiers",
+      "etudiants"
+    ],
+    "theme": "carriere",
+    "story": "Une élève infirmière demande à passer l’examen final. Sur trois bulletins, sa moyenne de cours est de 5,0, une note insuffisante en Allemagne. Elle défend le calcul d’une moyenne commune entre les cours et les stages.",
+    "outcome": "Le juge des référés refuse son admission provisoire. Selon son interprétation, la théorie et la pratique doivent chacune atteindre le seuil requis. La décision évoque une possibilité de poursuivre la formation.",
+    "lesson": "La décision porte sur le droit de se présenter à l’examen. Elle ne prononce aucune exclusion définitive du métier. La note pratique exacte ne figure pas dans l’ordonnance.",
+    "visual": "Trois bulletins se superposent devant la salle d’examen. La moyenne générale se sépare en deux colonnes, école et stages.",
+    "court": "VG Gelsenkirchen",
+    "date": "30.04.2026",
+    "ref": "4 L 652/26",
+    "status": "Référé rejeté. Recours ultérieur non vérifié.",
+    "sources": [
+      {
+        "name": "Justice NRW · § 7, 8 et 17",
+        "url": "https://nrwe.justiz.nrw.de/ovgs/vg_gelsenkirchen/j2026/4_L_652_26_Beschluss_20260430.html",
+        "proof": "Der Antragsgegner hat der Antragstellerin die Zulassung zur Abschlussprüfung zu Recht versagt."
+      }
+    ],
+    "origin": "new",
+    "short": "قرات التمريض… وما خلاوهاش تدوز الامتحان النهائي.",
+    "ask": "واش النقطة ديال السطاج خاصّها تعوّض نقطة الدروس؟",
+    "note": "Deux colonnes de notes donnent deux résultats possibles. Le calcul du tribunal intéressera les étudiants.",
+    "n": "21"
+  },
+  {
+    "id": "arret-14",
+    "title": "L’arrêt maladie à 14 euros",
+    "hook": "فألمانيا، شهادة طبية بأربعتاش أورو… والطبيبة ما هضراتش حتى مع المريض!",
+    "role": [
+      "medecins",
+      "etudiants",
+      "equipe"
+    ],
+    "theme": "ethique",
+    "story": "En quelques clics, le site fournit un arrêt de travail en PDF pour 14 €. La signature d’une médecin de 80 ans est déjà intégrée. Aucun appel ni consultation vidéo. Le tribunal évoque 90 000 arrêts et au moins 2 000 certificats d’autotests.",
+    "outcome": "Pour trois arrêts, elle avait déjà reçu un blâme et une amende disciplinaire de 6 000 €. Quand l’administration lui retire ensuite son autorisation d’exercer, elle demande à suspendre la mesure. La cour refuse.",
+    "lesson": "Le prix était celui du PDF. Le problème tient aux certificats délivrés en masse sans échange individuel ni vérification fiable. Le cas ne condamne pas la téléconsultation.",
+    "visual": "Une case se coche, le prix apparaît et la signature se répète sur une pile de feuilles. Le téléphone reste silencieux.",
+    "court": "OVG Hamburg",
+    "date": "15.12.2022",
+    "ref": "3 Bs 78/22",
+    "status": "Sanction disciplinaire de 2021 définitive. En 2022, rejet en référé sur le retrait, sans décision au fond dans cet arrêt.",
+    "sources": [
+      {
+        "name": "OVG Hamburg · PDF, p. 4 à 8 et 15",
+        "url": "https://justiz.hamburg.de/resource/blob/637566/8a80b244916160f28814362f36ef75e5/3bs78-22-data.pdf",
+        "proof": "90.000 ausgestellte AU-Bescheinigungen"
+      }
+    ],
+    "origin": "reserve",
+    "short": "شهادة طبية بأربعتاش أورو… بلا ما تهضر مع الطبيبة!",
+    "ask": "فين كاين الفرق بين الاستشارة عن بُعد وبيع الشواهد؟",
+    "note": "Le contraste entre le prix d’un seul document et le volume de certificats permet de traiter le risque professionnel.",
+    "n": "22"
+  },
+  {
+    "id": "rein-pere",
+    "title": "Le risque oublié du don de rein",
+    "hook": "فألمانيا، عطات كلية لباها… ومن بعد خمس سنين، الكلية حبسات عندو!",
+    "role": [
+      "medecins",
+      "etudiants",
+      "equipe"
+    ],
+    "theme": "consentement",
+    "story": "Une femme donne un rein à son père en 2009. En 2014, le greffon cesse de fonctionner. L’état de santé du père augmentait déjà ce risque. La donneuse n’en avait pas été correctement informée. Ses propres valeurs rénales étaient aussi à la limite basse.",
+    "outcome": "Le BGH reconnaît le principe de la responsabilité et renvoie l’affaire pour évaluer les préjudices. En matière de don de rein de son vivant, impossible d’écarter ce défaut d’information en présumant qu’elle aurait accepté de toute façon.",
+    "lesson": "Le risque de perdre le greffon concernait aussi la décision de la donneuse. Ne pas attribuer automatiquement au don les symptômes qu’elle rapporte.",
+    "visual": "Placer les dossiers du père et de sa fille côte à côte. Le même risque est surligné sur l’un, puis glisse vers l’autre.",
+    "court": "Bundesgerichtshof",
+    "date": "29.01.2019",
+    "ref": "VI ZR 495/16",
+    "status": "Responsabilité reconnue en principe. Montant après renvoi non vérifié.",
+    "sources": [
+      {
+        "name": "BGH · communiqué 010/2019 · première affaire",
+        "url": "https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2019/2019010.html",
+        "proof": "Im Mai 2014 kam es zum Transplantatverlust beim Vater."
+      }
+    ],
+    "origin": "new",
+    "short": "عطات كلية لباها… واش شرحوا ليها الخطر كامل؟",
+    "ask": "واش كيتشرح للمتبرّع حتى احتمال أن الزرع ما ينجحش؟",
+    "note": "Un don entre proches pose une question rarement abordée, le droit de la donneuse de comprendre les chances du receveur.",
+    "n": "23"
+  },
+  {
+    "id": "fax-berlin",
+    "title": "Le fax qui révèle la plainte",
+    "hook": "فألمانيا، ممرضة بلّغات على الخصاص فالخدمة… والمحكمة الأوروبية حكمات ليها بعشرة لاف أورو.",
+    "role": [
+      "infirmiers",
+      "equipe",
+      "medecins"
+    ],
+    "theme": "ethique",
+    "story": "À Berlin, une soignante en gériatrie et ses collègues signalent à plusieurs reprises un manque de personnel. Elle porte plainte. Déjà licenciée avec préavis pour ses absences maladie, elle faxe un tract qui révèle la plainte à son employeur. Un deuxième licenciement tombe, cette fois avec effet immédiat.",
+    "outcome": "La justice allemande valide le second licenciement. La Cour européenne des droits de l’homme constate une violation de la liberté d’expression. Elle condamne l’Allemagne à verser 10 000 € pour préjudice moral, plus des frais.",
+    "lesson": "La bonne foi et les alertes internes antérieures ont compté. Le parquet a classé la plainte. L’arrêt ne prouve aucune fraude et ne donne pas carte blanche pour publier des dossiers de patients.",
+    "visual": "Deux lettres de licenciement encadrent une feuille qui sort du fax. La caméra s’arrête sur les dates de réception.",
+    "court": "CEDH · Allemagne",
+    "date": "21.07.2011",
+    "ref": "28274/08",
+    "status": "Arrêt définitif le 21 octobre 2011",
+    "sources": [
+      {
+        "name": "CEDH · arrêt officiel, §§ 8–28, 87–95 et 104",
+        "url": "https://hudoc.echr.coe.int/app/conversion/docx/html/body?library=ECHR&id=001-105777",
+        "proof": "There has accordingly been a violation of Article 10 of the Convention."
+      }
+    ],
+    "origin": "new",
+    "short": "جوج قرارات ديال الطرد… وفاكس واحد بدّل القضية.",
+    "ask": "إلا نبّهتي المسؤول وما تبدّل والو، شنو هي الخطوة الموالية؟",
+    "note": "Un objet daté raconte un dilemme actuel. Bien attribuer les 10 000 € à la condamnation de l’État par la cour européenne.",
+    "n": "24"
+  },
+  {
+    "id": "cheville-radio",
+    "title": "La fracture était déjà là",
+    "hook": "فألمانيا قالو ليه غير التواء… والخبير قال باللي الكسر كان صعيب يبان ولكن كان ممكن يتشاف.",
+    "role": [
+      "etudiants",
+      "medecins"
+    ],
+    "theme": "garde",
+    "story": "Après une chute dans un escalier, un homme passe une radio aux urgences. L’équipe retient une entorse de la cheville gauche. Il reprend son travail et part en vacances. Le 25 novembre, une nouvelle radio montre une fracture déplacée. Retour sur le cliché du 8 octobre.",
+    "outcome": "La cour confirme 10 000 € pour les souffrances à la charge de l’établissement. Le trait de fracture, initialement sans déplacement, était difficile à voir. Selon l’expert, un spécialiste aurait dû le repérer au plus tard à la relecture.",
+    "lesson": "Une erreur compréhensible chez un débutant pose la question de la relecture par un senior. La décision ne dit pas que le premier médecin était lui-même débutant.",
+    "visual": "Deux dates espacées de sept semaines ou presque. Les clichés dessinés se superposent et un surligneur retrouve le trait sur le premier.",
+    "court": "OLG Hamm",
+    "date": "13.11.2018",
+    "ref": "26 U 56/18",
+    "status": "Arrêt civil d’appel. Révision non admise, caractère définitif non vérifié.",
+    "sources": [
+      {
+        "name": "Justice NRW · §§ 4–8, 29–30 et 44–48",
+        "url": "https://nrwe.justiz.nrw.de/olgs/hamm/j2018/26_U_56_18_Urteil_20181113.html",
+        "proof": "Vor allem hätte die Fraktur spätestens bei einer Nachbefundung oder in der Röntgenbesprechung"
+      }
+    ],
+    "origin": "new",
+    "short": "قالو ليه غير التواء… رجعو شافو الراديو اللول.",
+    "ask": "شكون كيراجع الراديو ديال الڭارد فالصباح؟",
+    "note": "Montrer le même cliché deux fois, en expliquant la différence entre première lecture et relecture spécialisée.",
+    "n": "25"
+  },
+  {
+    "id": "foulard-hamm",
+    "title": "Le foulard et les salaires refusés",
+    "hook": "ممرضة فألمانيا بغات ترجع تخدم بالحجاب، كيفاش وصلات القضية لكثر من خمستاش ألف أورو؟",
+    "role": [
+      "infirmiers",
+      "etudiants",
+      "medecins"
+    ],
+    "theme": "carriere",
+    "story": "Après un congé parental et une maladie, une infirmière veut reprendre son poste avec son foulard. Son hôpital protestant refuse. Elle réclame plus de 15 000 € bruts de salaire pour la période où elle n’a pas travaillé. Elle gagne en première instance. En appel, les juges se penchent sur le statut exact de l’établissement.",
+    "outcome": "Après renvoi par le tribunal fédéral, la cour de Hamm rejette la demande en 2015. Elle retient le rattachement de l’hôpital à l’Église protestante et lit dans le contrat une obligation de neutralité dans ce contexte.",
+    "lesson": "Le litige portait sur le salaire. Ne parler ni de licenciement ni d’interdiction générale du voile en Allemagne. Présenter cette décision historique dans son contexte, sans en déduire le droit actuel.",
+    "visual": "Trois demandes de salaire s’additionnent sur le bureau. Le total se replie pour révéler la clause du contrat en jeu.",
+    "court": "Landesarbeitsgericht Hamm",
+    "date": "08.05.2015",
+    "ref": "18 Sa 1727/14",
+    "status": "Appel après renvoi · pourvoi non autorisé par la cour, suite non établie",
+    "sources": [
+      {
+        "name": "LAG Hamm · arrêt après renvoi",
+        "url": "https://nrwe.justiz.nrw.de/arbgs/hamm/lag_hamm/j2015/18_Sa_1727_14_Urteil_20150508.html",
+        "proof": "Die Klage wird abgewiesen."
+      },
+      {
+        "name": "BAG · arrêt du 24 septembre 2014",
+        "url": "https://www.bundesarbeitsgericht.de/entscheidung/5-azr-611-12/",
+        "proof": "Die Parteien streiten über Vergütung wegen Annahmeverzugs."
+      }
+    ],
+    "origin": "new",
+    "short": "بغات ترجع للخدمة بالحجاب… ووصلات للمحكمة.",
+    "ask": "كيفاش خاصّ السبيطار يوازن بين اللباس والحرية الشخصية؟",
+    "note": "Le débat porte sur le salaire et le contrat dans un établissement précis. Afficher l’année dès l’ouverture.",
+    "n": "26"
+  },
+  {
+    "id": "premiere-copie",
+    "title": "Qui paie la première copie ?",
+    "hook": "فألمانيا، واش المريض يخلّص على أول نسخة من الملف ديالو؟ هاد السؤال وصل لمحكمة العدل الأوروبية!",
+    "role": [
+      "medecins",
+      "equipe",
+      "etudiants"
+    ],
+    "theme": "secret",
+    "story": "Un patient en Allemagne soupçonne une erreur de soins dentaires. Sa dentiste veut lui faire payer la copie de son dossier. Il obtient gain de cause deux fois. Saisie par la praticienne, la Cour fédérale allemande interroge la justice européenne.",
+    "outcome": "La CJUE confirme que la première copie des données personnelles traitées est en principe gratuite, même pour préparer une action en responsabilité. Elle doit inclure les documents complets si nécessaire pour rendre les données compréhensibles et vérifiables.",
+    "lesson": "Le droit d’accès aux données ne tranche pas la question de la faute médicale. Éviter d’étendre la gratuité à toutes les copies ultérieures.",
+    "visual": "Une feuille sort du photocopieur. Une pièce de monnaie roule vers elle, puis longe les silhouettes de trois juridictions allemandes jusqu’à la CJUE.",
+    "court": "CJUE · renvoi du BGH allemand",
+    "date": "26.10.2023",
+    "ref": "C‑307/22",
+    "status": "Arrêt préjudiciel sur le RGPD. Le litige individuel relève du juge national.",
+    "sources": [
+      {
+        "name": "CJUE · points 18 à 20, puis dispositif",
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62022CJ0307",
+        "proof": "unentgeltlich eine erste Kopie ihrer personenbezogenen Daten"
+      }
+    ],
+    "origin": "new",
+    "short": "بغى نسخة من الملف ديالو… شكون يخلّص؟",
+    "ask": "عندكم كيفاش كياخد المريض نسخة من الملف ديالو؟",
+    "note": "Le patient veut préparer une action contre sa dentiste. Son motif change-t-il le prix de la copie ?",
+    "n": "27"
+  },
+  {
+    "id": "koeln-moniteur",
+    "title": "Le cardiologue dans la pièce voisine",
+    "hook": "فألمانيا طبيبة فالتخصص دارت قسطرة للقلب، والطبيب اللي كيراقبها كان فالقاعة اللي حداها!",
+    "role": [
+      "medecins",
+      "etudiants"
+    ],
+    "theme": "erreur",
+    "story": "Une médecin en formation réalise un cathétérisme cardiaque. Une artère coronaire se déchire, la patiente doit être opérée en urgence. Elle conteste notamment la surveillance. Le médecin senior était-il vraiment dans la pièce de contrôle voisine ?",
+    "outcome": "La cour retient sa présence et rejette l’appel de la patiente. La praticienne avait déjà participé à 100 examens. Dans ce contexte, l’encadrement depuis la salle adjacente était suffisant. La cour écarte aussi le lien avec un manque d’expérience.",
+    "lesson": "Ce dossier permet de distinguer complication et faute. Les cent examens relèvent des faits de cette affaire, sans constituer un seuil légal de compétence.",
+    "visual": "Partir du champ de vision de la patiente allongée, puis passer en vue du dessus pour faire apparaître la seconde pièce et le senior.",
+    "court": "OLG Köln",
+    "date": "09.01.2019",
+    "ref": "5 U 25/18",
+    "status": "Appel rejeté. Révision non admise par la cour.",
+    "sources": [
+      {
+        "name": "Justice NRW · § 6 et 39 à 49",
+        "url": "https://nrwe.justiz.nrw.de/olgs/koeln/j2019/5_U_25_18_Urteil_20190109.html",
+        "proof": "der dem Geschehen von einem angrenzenden Monitorraum aus folgt."
+      }
+    ],
+    "origin": "new",
+    "short": "الطبيبة كتدير القسطرة… والسينيور فالقاعة اللي حداها.",
+    "ask": "إمتى كتكون المراقبة من القاعة اللي حداك كافية؟",
+    "note": "Une vitre sépare la complication de la question du contrôle. Le nombre d’actes déjà réalisés donne un indice décisif.",
+    "n": "28"
+  },
+  {
+    "id": "remariage",
+    "title": "Le chef de service qui se remarie",
+    "hook": "فألمانيا، رئيس مصلحة طردوه من سبيطار تابع للكنيسة حيت عاود تزوّج… ومن بعد عشر سنين ربح القضية.",
+    "role": [
+      "medecins",
+      "equipe"
+    ],
+    "theme": "ethique",
+    "story": "Un chef de service catholique divorce et se remarie civilement en 2008. Son premier mariage n’a pas été annulé par l’Église. En mars 2009, l’établissement confessionnel où il exerce lui notifie son licenciement. L’affaire monte jusqu’à la justice européenne puis revient en Allemagne.",
+    "outcome": "En 2019, la Cour fédérale rejette le recours de l’employeur. Elle juge le licenciement injustifié. L’exigence de loyauté religieuse en cause ne se justifiait pas pour ces fonctions médicales.",
+    "lesson": "C’est le lien entre la vie privée et les missions concrètes du médecin qui compte. Éviter les généralisations sur tous les employeurs confessionnels.",
+    "visual": "Un anneau d’alliance laisse une empreinte sur le courrier de licenciement. Les dates 2009 et 2019 s’éloignent.",
+    "court": "Cour fédérale du travail",
+    "date": "20.02.2019",
+    "ref": "2 AZR 746/14",
+    "status": "Licenciement jugé injustifié · recours rejeté",
+    "origin": "new",
+    "sources": [
+      {
+        "name": "Arrêt officiel · § 2, 5 et 10",
+        "url": "https://www.bundesarbeitsgericht.de/entscheidung/2-azr-746-14/",
+        "proof": "Im August 2008 heiratete er ein zweites Mal standesamtlich"
+      },
+      {
+        "name": "EUR-Lex · question préjudicielle",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:62017CJ0068",
+        "proof": "les chefs de service sont considérés comme des employés"
+      }
+    ],
+    "short": "عاود تزوّج… والسبيطار طردو!",
+    "ask": "واش من حقّ المشغّل يتدخّل فالحياة الخاصة ديال الطبيب؟",
+    "note": "L’alliance et la lettre de rupture ouvrent une question sur la vie privée des chefs de service.",
+    "n": "29"
+  },
+  {
+    "id": "dialyse",
+    "title": "Les heures invisibles du temps partiel",
+    "hook": "خدّامة فالدياليز فألمانيا ربحات كثر من تمانية وثلاثين ساعة فالحساب وزادوها ميتين وخمسين أورو.",
+    "role": [
+      "infirmiers",
+      "equipe"
+    ],
+    "theme": "garde",
+    "story": "Une soignante en dialyse travaille à 40 %. Son compte affiche déjà 129 h 24 de crédit. Mais pour toucher la majoration de 30 %, elle devrait dépasser le seuil d’un temps plein. Sa propre durée contractuelle ne déclenche rien.",
+    "outcome": "La Cour ordonne de créditer 38 h 49 de plus et de verser 250 € pour discrimination indirecte fondée sur le sexe. Deux formes de réparation différentes.",
+    "lesson": "Les heures étaient déjà enregistrées. C’est la majoration qui manquait. L’arrêt porte sur une convention précise et la composition des effectifs.",
+    "visual": "Deux jauges parallèles, contrat à 40 % et temps plein. La seconde fixe le seuil des deux. Le décompte se corrige à l’écran.",
+    "court": "Cour fédérale du travail",
+    "date": "05.12.2024",
+    "ref": "8 AZR 370/20",
+    "status": "Arrêt au fond · crédit et indemnité ordonnés",
+    "origin": "new",
+    "sources": [
+      {
+        "name": "Arrêt officiel · dispositif et faits",
+        "url": "https://www.bundesarbeitsgericht.de/entscheidung/8-azr-370-20/",
+        "proof": "weitere 38 Stunden und 49 Minuten gutzuschreiben"
+      },
+      {
+        "name": "EUR-Lex · affaires jointes de 2024",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:62022CJ0184",
+        "proof": "prestataire de services de dialyse ambulatoire"
+      }
+    ],
+    "short": "خدامة بربعين فالمية… وعلاش الزيادة مربوطة بالوقت الكامل؟",
+    "ask": "كيفاش كتتحسب الزيادة فالسوايع عندكم؟",
+    "note": "Deux compteurs permettent de faire comprendre en quelques secondes à qui s’applique le seuil de majoration.",
+    "n": "30"
+  },
+  {
+    "id": "transfert-fauteuil",
+    "title": "Deux fauteuils et une fracture",
+    "hook": "فألمانيا، سيدة طاحت ملي كانوا كينقّلوها من كرسي لكرسي… دار المسنّين تحكم عليها تردّ كثر من ستة وسبعين ألف أورو.",
+    "role": [
+      "infirmiers",
+      "equipe",
+      "etudiants"
+    ],
+    "theme": "erreur",
+    "story": "Une résidente de 81 ans a peu de force dans les mains et les jambes. Une seule personne l’aide à passer du fauteuil roulant à la chaise percée. La résidente chute et se fracture le fémur. L’établissement invoque une faiblesse imprévisible.",
+    "outcome": "Le tribunal retient que le dossier de soins signalait le risque. Il condamne l’exploitant à rembourser 76 933,12 € à l’organisme de sécurité sociale pour les frais de soins et de transport, plus intérêts.",
+    "lesson": "L’experte retenait deux options adaptées à cette résidente, dont une à un seul soignant. Éviter d’en tirer une obligation générale de travailler à deux ou de présenter le remboursement comme une amende.",
+    "visual": "En plongée, le très court trajet entre les sièges est matérialisé par un trait. En reculant, on découvre la feuille d’évaluation de la mobilité.",
+    "court": "LG Aachen",
+    "date": "09.01.2024",
+    "ref": "7 O 24/21",
+    "status": "Jugement civil de première instance. Suite en appel non établie.",
+    "sources": [
+      {
+        "name": "Justice NRW · dispositif et §§ 1, 23, 31–35",
+        "url": "https://nrwe.justiz.nrw.de/lgs/aachen/lg_aachen/j2024/7_O_24_21_Urteil_20240109.html",
+        "proof": "den Transfer entweder durch zwei Pflegekräfte durchzuführen"
+      }
+    ],
+    "origin": "new",
+    "short": "من كرسي لكرسي… فاتت الفاتورة ستة وسبعين ألف أورو.",
+    "ask": "شنو كتقراو فالملف قبل ما تنقّلو المريض؟",
+    "note": "Le coût d’un transfert mal préparé surprend. Le dossier de soins contient l’indice qui change l’affaire.",
+    "n": "31"
+  },
+  {
+    "id": "bebe-telephone",
+    "title": "Quinze minutes avec le père",
+    "hook": "فألمانيا، رضيعة عندها تلات سيمانات… وطبيب التخدير شرح لباها المخاطر فالتليفون!",
+    "role": [
+      "medecins",
+      "infirmiers",
+      "etudiants"
+    ],
+    "theme": "consentement",
+    "story": "Une fillette de trois semaines doit être opérée d’une hernie. Deux jours avant, l’anesthésiste explique les risques au père par téléphone pendant quinze minutes. Après une complication anesthésique et de graves séquelles, la qualité de l’information est contestée.",
+    "outcome": "Le BGH rejette le pourvoi. L’intervention était jugée simple. Surtout, le médecin avait exigé que les deux parents soient présents le matin de l’opération pour pouvoir poser leurs questions et signer.",
+    "lesson": "L’appel portait sur l’information. Les deux parents ont signé sur place. Cet arrêt de 2010 n’autorise pas à remplacer systématiquement un entretien par un appel.",
+    "visual": "Après quinze minutes, le combiné se repose. Au lieu du verdict attendu, deux stylos apparaissent le matin de l’opération.",
+    "court": "Bundesgerichtshof",
+    "date": "15.06.2010",
+    "ref": "VI ZR 204/09",
+    "status": "Pourvoi rejeté. Le rejet de la demande civile est maintenu.",
+    "sources": [
+      {
+        "name": "Arrêt intégral · ra.de · information anesthésique",
+        "url": "https://ra.de/bgh/urteil-vi-zr-20409-2010-06-15",
+        "proof": "Nach den weiteren Feststellungen des Berufungsgerichts dauerte das Telefonat 15 Minuten"
+      }
+    ],
+    "origin": "new",
+    "short": "تخدير ديال رضيعة… وشرح المخاطر فالتليفون؟",
+    "ask": "شنو اللي خاصّ يتشرح حضورياً قبل التخدير؟",
+    "note": "Le quart d’heure au téléphone attire l’attention. La rencontre du matin de l’intervention explique la décision.",
+    "n": "32"
+  },
+  {
+    "id": "note-cologne",
+    "title": "Même avec tous les points contestés",
+    "hook": "طالبة فالتمريض فألمانيا نجحات فالتطبيقي… وعلاش القاضي عاود حسب ليها النقط ديال الكتابي؟",
+    "role": [
+      "infirmiers",
+      "etudiants"
+    ],
+    "theme": "carriere",
+    "story": "Une élève infirmière réussit la pratique mais échoue aux autres épreuves. Après le rattrapage, son recours fait annuler deux résultats défavorables. Elle demande au juge une nouvelle correction de deux autres copies. Il refait le calcul sur l’une d’elles.",
+    "outcome": "Le juge lui accorde pour le calcul tous les points demandés, voire le maximum sur certaines questions. Même dans cette hypothèse, elle atteint 32,5 points sur les 34 nécessaires pour valider cette épreuve. Le tribunal rejette sa demande.",
+    "lesson": "Ne pas présenter 32,5 comme sa note réelle. Les deux correctrices avaient donné 17,5 et 17 points. La question décisive est de savoir si les erreurs alléguées auraient changé l’issue.",
+    "visual": "Deux curseurs affichent les notes des correctrices. Un troisième additionne les points réclamés et s’arrête juste avant le seuil de 34.",
+    "court": "VG Köln",
+    "date": "28.09.2026",
+    "ref": "10 K 2476/25",
+    "status": "Jugement définitif, mention expresse de la juridiction.",
+    "sources": [
+      {
+        "name": "Justice NRW · en-tête, § 2 à 6 et 32 à 34",
+        "url": "https://nrwe.justiz.nrw.de/ovgs/vg_koeln/j2026/10_K_2476_25_Urteil_20260928.html",
+        "proof": "zu einer Gesamtpunktzahl von 32,5 Punkten führen würde"
+      }
+    ],
+    "origin": "new",
+    "short": "حتى إلا عطاوها كاع النقط اللي طلبات، واش غادي تنجح؟",
+    "ask": "إلا تبدّلات النقطة وبقات نفس النتيجة، واش تعاود التصحيح؟",
+    "note": "Le spectateur peut refaire le calcul avec le juge. Annoncer dès le début qu’il s’agit d’une hypothèse.",
+    "n": "33"
+  },
+  {
+    "id": "huit-comptes-rendus",
+    "title": "Huit opérations sans compte rendu",
+    "hook": "فألمانيا، طبيب تْغرّم ألف وخمسمية أورو على تمنية ديال العمليات بقاو بلا تقارير.",
+    "role": [
+      "medecins",
+      "equipe",
+      "etudiants"
+    ],
+    "theme": "erreur",
+    "story": "Après le départ d’un gynécologue, huit comptes rendus opératoires manquent. Il invoque un service mal organisé et dit avoir réclamé les dossiers à terminer. Pour au moins trois patientes, le rapporteur estime que le manque d’informations menaçait la suite des soins.",
+    "outcome": "En appel, le blâme est maintenu et l’amende disciplinaire passe de 2 000 à 1 500 €. Les problèmes d’organisation ne suffisent pas à le libérer de son obligation personnelle de documentation.",
+    "lesson": "Le risque pour le suivi des patientes est documenté. Ne pas inventer de préjudice clinique. Les 300 € de frais de procédure sont distincts de l’amende.",
+    "visual": "Huit dossiers opératoires se ferment. À la relève, on les rouvre un par un et la même page manque à chaque fois.",
+    "court": "Landesberufsgericht für Heilberufe NRW",
+    "date": "25.11.2015",
+    "ref": "6t A 2679/13.T",
+    "status": "Jugement disciplinaire en appel. Caractère définitif non précisé dans le texte.",
+    "sources": [
+      {
+        "name": "Justice NRW · dispositif et § 57 à 64",
+        "url": "https://nrwe.justiz.nrw.de/lbg/lbghnrw/j2015/6t_A_2679_13_T_Urteil_20151125.html",
+        "proof": "Geldbuße auf 1.500 Euro reduziert wird"
+      }
+    ],
+    "origin": "reserve",
+    "short": "تمنية ديال التقارير ناقصين… وغرامة ألف وخمسمية أورو.",
+    "ask": "شكون كيتبع التقارير اللي باقي ما تسالاوش فالسيرفيس؟",
+    "note": "Les dossiers incomplets restent après le départ du médecin. Un épisode sur un geste souvent renvoyé à la fin de la garde.",
+    "n": "34"
+  },
+  {
+    "id": "schleswig-formation",
+    "title": "Quatre apprentis contredisent la direction",
+    "hook": "مركز فألمانيا تمنع عليه يكوّن الممرضين، وآش قالو ربعة ديال المتدربين؟",
+    "role": [
+      "infirmiers",
+      "etudiants",
+      "equipe"
+    ],
+    "theme": "carriere",
+    "story": "La direction d’un établissement de soins assure qu’au moins un professionnel qualifié est prévu à chaque service. Quatre apprentis, un formateur externe et d’autres salariés contredisent cette version. Les apprentis se retrouvent livrés à eux-mêmes lors de complications.",
+    "outcome": "Le recours en urgence de l’exploitant échoue. L’interdiction de former des apprentis reste applicable. La juridiction confirme aussi le caractère insuffisant de l’encadrement pratique.",
+    "lesson": "Un planning théorique ne suffit pas à démontrer l’accompagnement réel. L’interdiction vise la formation, sans fermer tout l’établissement.",
+    "visual": "Le planning du service remplit le cadre. Quatre voix en marge font apparaître les écarts entre le tableau et les personnes présentes.",
+    "court": "OVG Schleswig-Holstein",
+    "date": "04.09.2026",
+    "ref": "3 MB 21/26",
+    "status": "Ordonnance de référé sans recours. Issue au fond non vérifiée.",
+    "sources": [
+      {
+        "name": "Ordonnance reproduite · motifs et dispositif",
+        "url": "https://www.medizinrechtsiegen.de/artikel/untersagung-ausbildung-pflege-fehlende-pflegefachkraefte/",
+        "proof": "Die Auszubildenden seien bei Komplikationen auf sich alleine gestellt gewesen."
+      }
+    ],
+    "origin": "new",
+    "short": "منعوهم يكوّنو الممرضين… شنو قالو المتدرّبين؟",
+    "ask": "واش المؤطّر اللي فالپلانينگ كيكون حاضر فالواقع؟",
+    "note": "Les horaires affichés et ce que racontent les apprentis se contredisent. L’interdiction vise la formation.",
+    "n": "35"
+  },
+  {
+    "id": "quarante-mille",
+    "title": "Prolonger la vie, un préjudice ?",
+    "hook": "فألمانيا، ولد المريض ربح أربعين ألف أورو فمحكمة الاستئناف حيث قال إنّ الطبيب طوّل عذاب باه… ومن بعد؟",
+    "role": [
+      "medecins",
+      "infirmiers",
+      "equipe"
+    ],
+    "theme": "ethique",
+    "story": "Un homme atteint de démence avancée est nourri par sonde pendant cinq ans. Il n’a laissé aucune directive et sa volonté reste inconnue. Après son décès, son fils estime que le médecin a prolongé ses souffrances. En appel, il obtient 40 000 €.",
+    "outcome": "Le BGH annule cette indemnité et rétablit le rejet de la demande. La poursuite de la vie ne peut, en elle-même, constituer le dommage indemnisable. Les juges laissent ouverte la question d’un éventuel manquement du médecin.",
+    "lesson": "Le tribunal ne commande pas de poursuivre tout traitement. Il ne se prononce pas sur le cas d’un refus de soins établi.",
+    "visual": "Les 40 000 € s’affichent sur un jugement d’appel. La caméra recule et découvre une case vide, celle des directives anticipées.",
+    "court": "Bundesgerichtshof",
+    "date": "02.04.2019",
+    "ref": "VI ZR 13/18",
+    "status": "Le BGH tranche la demande civile sans renvoi.",
+    "sources": [
+      {
+        "name": "BGH · communiqué 040/2019",
+        "url": "https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2019/2019040.html",
+        "proof": "Dem Kläger steht kein Anspruch auf Zahlung eines Schmerzensgeldes zu."
+      }
+    ],
+    "origin": "new",
+    "short": "أربعين ألف أورو فمحكمة الاستئناف… ومن بعد تلغى الحكم.",
+    "ask": "إلا المريض ما خلّاش وصية طبية، كيفاش نعرفو شنو كان باغي؟",
+    "note": "Le retournement invite à distinguer le respect de la volonté du malade et le préjudice que le droit permet d’indemniser.",
+    "n": "36"
+  },
+  {
+    "id": "avis-anonyme",
+    "title": "L’auteur de l’avis était-il patient ?",
+    "hook": "فألمانيا، طبيب السنان عطاوه أسوأ نقطة، وهو كيقول عمره ما عالج مول التعليق!",
+    "role": [
+      "medecins",
+      "etudiants"
+    ],
+    "theme": "secret",
+    "story": "Sur un site allemand, un profil anonyme attribue à un dentiste la pire note dans trois rubriques. Le praticien conteste avoir soigné cette personne. La plateforme interroge l’auteur, garde sa réponse confidentielle et maintient l’avis.",
+    "outcome": "La Cour fédérale annule l’arrêt d’appel et renvoie le dossier. Le site aurait dû demander une description précise et des justificatifs de soins, puis communiquer au dentiste les éléments légalement transmissibles.",
+    "lesson": "En Allemagne, 6 est ici la plus mauvaise note. La Cour n’a pas établi que l’avis était faux ni ordonné la divulgation du nom.",
+    "visual": "Trois 6 apparaissent sur la fiche du dentiste. L’échelle des notes se retourne pour montrer pourquoi ces 6 sont si mauvais.",
+    "court": "BGH · Karlsruhe",
+    "date": "01.03.2016",
+    "ref": "VI ZR 34/15",
+    "status": "Cassation avec renvoi. Issue après renvoi non établie ici.",
+    "sources": [
+      {
+        "url": "https://de.openlegaldata.io/case/bgh-2016-03-01-vi-zr-3415",
+        "name": "Arrêt intégral · dispositif et faits",
+        "proof": "Die Sache wird zur neuen Verhandlung und Entscheidung, auch über die Kosten des Revisionsverfahrens"
+      },
+      {
+        "name": "BGH · communiqué officiel 49/2016 et arrêt en pièce jointe",
+        "url": "https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2016/2016049.html",
+        "proof": "Der Kläger bestreitet, dass er den Bewertenden behandelt hat."
+      }
+    ],
+    "origin": "new",
+    "short": "عطاه أسوأ نقطة… وطبيب السنان كيقول عمره ما عالجو.",
+    "ask": "كيفاش يقدر الطبيب يدافع على راسو بلا ما يفشي السر؟",
+    "note": "L’anonymat du commentaire crée une énigme concrète. Quelles vérifications sont possibles sans livrer l’identité du patient ?",
+    "n": "37"
+  },
+  {
+    "id": "annee-pratique",
+    "title": "Le diplôme était authentique",
+    "hook": "فألمانيا، طبيب نجح فجوج امتحانات وخدا الرخصة… من بعد رجعو سولو على عام ديال التدريب.",
+    "role": [
+      "medecins",
+      "etudiants"
+    ],
+    "theme": "carriere",
+    "story": "Après les examens de connaissances et de langue médicale, un médecin obtient son autorisation en septembre 2020. Son chef soulève des doutes. Une nouvelle expertise confirme ses études en Irak mais conclut qu’il lui manquait une année de pratique pour achever sa formation.",
+    "outcome": "En juillet 2021, l’administration retire son autorisation. Le juge en suspend l’exécution sous conditions strictes, dont la supervision en médecine générale. C’est l’administration qui perd le recours en urgence.",
+    "lesson": "Le litige porte sur la formation complète, sans accusation de faux diplôme. La cour se prononce sur l’urgence de l’interdiction, sans trancher définitivement la validité du titre.",
+    "visual": "Deux résultats sont cochés sur le dossier. Un calendrier de douze mois se déplie sur une autre ligne de la même formation.",
+    "court": "OVG Hamburg",
+    "date": "08.10.2021",
+    "ref": "3 Bs 217/21",
+    "status": "Recours de l’administration rejeté en référé. Issue au fond non établie ici.",
+    "sources": [
+      {
+        "name": "OVG Hamburg · PDF, p. 3 à 6 et 8 à 10",
+        "url": "https://justiz.hamburg.de/resource/blob/637592/eca07233be3174e227138010e2b84135/3bs217-21-data.pdf",
+        "proof": "Die Beschwerde der Antragsgegnerin gegen den Beschluss des Verwaltungsgerichts Hamburg vom 24. August 2021 wird zurückgewiesen."
+      }
+    ],
+    "origin": "reserve",
+    "short": "الدبلوم صحيح وداز الامتحان… فين مشات سنة التدريب؟",
+    "ask": "شنو هي الوثيقة اللي كتثبت باللي التكوين سالا؟",
+    "note": "Un diplôme authentique ne répond pas à la question de la fin de formation. Le recours de l’administration renverse l’attente.",
+    "n": "38"
+  },
+  {
+    "id": "alerte-endoscopie",
+    "title": "Trente minutes pour un exercice",
+    "hook": "فألمانيا، فتمرين ديال الإنعاش دازت نص ساعة عاد جا شي حد، والطبيبة اللي نبّهاتهم طردوها!",
+    "role": [
+      "medecins",
+      "infirmiers",
+      "etudiants"
+    ],
+    "theme": "ethique",
+    "story": "À Berlin, il faut trente minutes pour voir arriver quelqu’un lors d’un exercice d’alerte. Après le départ annoncé de quatre assistantes formées, une gastro-entérologue écrit à son employeur sur la surveillance des patients sous sédation. Un premier licenciement tombe. Elle saisit aussi la chambre des médecins.",
+    "outcome": "La cour écarte les licenciements contestés et ordonne le maintien de la médecin à la tête de la gastro-entérologie. Dans cette affaire, ses démarches professionnelles après tentative de résolution interne ne justifiaient pas une rupture.",
+    "lesson": "Le délai concerne une simulation. La cour tranche le conflit de travail, sans certifier toutes les accusations médicales. Le premier licenciement précède la saisine de la chambre.",
+    "visual": "Un chronomètre tourne sur une salle d’endoscopie dessinée. Le mot « exercice » reste visible. À trente minutes, une silhouette entre.",
+    "court": "LAG Berlin-Brandenburg",
+    "date": "06.11.2020",
+    "ref": "9 Sa 426/20",
+    "status": "Arrêt d’appel. Révision non admise par la cour, caractère définitif non vérifié.",
+    "sources": [
+      {
+        "name": "LAG · arrêt intégral, courriel du 21 août et motifs",
+        "url": "https://gerichtsentscheidungen.brandenburg.de/gerichtsentscheidung/1331",
+        "proof": "bei einem Notruf als Probealarm 30 Minuten gedauert hat, bis jemand gekommen ist"
+      }
+    ],
+    "origin": "new",
+    "short": "دازت نص ساعة باش جا شي حد… غير فتمرين ديال الطوارئ!",
+    "ask": "آخر مرة درتو تمرين ديال الطوارئ، شنو تبدّل من بعدو؟",
+    "note": "Le chronomètre mène à une suite de courriers. Il faut raconter dans quel ordre les alertes et les licenciements sont arrivés.",
+    "n": "39"
+  },
+  {
+    "id": "garde-vingt-deux-heures",
+    "title": "Une journée payée vingt-deux heures",
+    "hook": "فألمانيا، المحكمة حسبات لمساعدة فالرعاية تنين وعشرين ساعة فالنهار، كيفاش؟",
+    "role": [
+      "infirmiers",
+      "equipe"
+    ],
+    "theme": "garde",
+    "story": "Une aide-soignante vit sur place auprès de religieuses âgées, par périodes de près de deux semaines. Son employeur assure qu’elle peut dormir la nuit. Elle a une chambre, mais ne peut pas quitter les lieux et doit intervenir si nécessaire.",
+    "outcome": "Le tribunal confirme le calcul du minimum salarial sur 22 heures par journée de garde. Elle obtient un complément de 2 198,59 € bruts pour trois mois de 2010, avec intérêts.",
+    "lesson": "Le jugement porte sur la rémunération de la présence imposée. Il ne valide pas la légalité d’un planning de 22 heures de travail par jour. Le salaire minimum cité est historique.",
+    "visual": "Une horloge se transforme en cadran de paie. Deux heures s’effacent, le déjeuner et l’office religieux des résidentes. La nuit reste colorée.",
+    "court": "Bundesarbeitsgericht",
+    "date": "19.11.2014",
+    "ref": "5 AZR 1101/12",
+    "status": "Pourvoi de l’employeur rejeté",
+    "sources": [
+      {
+        "name": "BAG · arrêt intégral, motifs II.5",
+        "url": "https://www.bundesarbeitsgericht.de/entscheidung/5-azr-1101-12/",
+        "proof": "Sie durfte die in § 1 Arbeitsvertrag bezeichnete Pflegestelle nicht verlassen."
+      }
+    ],
+    "origin": "new",
+    "short": "نهار واحد تحسبو ليها فيه تنين وعشرين ساعة!",
+    "ask": "إلا خاصّك تبقى فبلاصتك وواجد تنوض، واش هادي راحة؟",
+    "note": "Une chambre privée, une présence imposée et une paie contestée. Le lieu de travail sort de l’hôpital.",
+    "n": "40"
+  },
+  {
+    "id": "signature-immediate",
+    "title": "Il signe dès la fin de l’entretien",
+    "hook": "فألمانيا، الطبيبة سالات الشرح والمريض وقّع دغيا… واش كان خاصّها تسنّى؟",
+    "role": [
+      "medecins",
+      "etudiants",
+      "equipe"
+    ],
+    "theme": "consentement",
+    "story": "Le 1er novembre, un patient signe dès que la médecin finit d’expliquer les risques. Il est opéré du nez et des sinus le 4. Une hémorragie cérébrale est découverte après l’intervention. Pour la cour d’appel de Brême, la signature était trop rapide.",
+    "outcome": "Le BGH annule cette décision et renvoie l’affaire. Aucune durée minimale ne sépare automatiquement information et consentement. Le patient doit avoir pu choisir librement et disposer de temps si nécessaire.",
+    "lesson": "Distinguer le temps entre l’entretien et la signature du temps avant l’opération. Le BGH ne tranche pas ici toute la responsabilité médicale.",
+    "visual": "Deux horloges. L’une mesure quelques instants entre l’explication et la signature. L’autre fait défiler les trois jours avant le bloc.",
+    "court": "Bundesgerichtshof",
+    "date": "20.12.2022",
+    "ref": "VI ZR 375/21",
+    "status": "Cassation avec renvoi. Issue après renvoi non établie.",
+    "sources": [
+      {
+        "name": "Arrêt intégral · Open Legal Data · § 2, 7, 16 et suivants",
+        "url": "https://de.openlegaldata.io/case/bgh-2022-12-20-vi-zr-37521",
+        "proof": "Die Bestimmung enthält kein Erfordernis, wonach zwischen Aufklärung und Einwilligung ein bestimmter Zeitraum liegen müsste"
+      }
+    ],
+    "origin": "new",
+    "short": "سالا الشرح ووقّع دغيا… واش تسرّع؟",
+    "ask": "كيفاش كتتأكّدو باللي المريض خدا وقتو باش يقرّر؟",
+    "note": "Une signature immédiate et une opération trois jours plus tard font comprendre les deux délais à distinguer.",
+    "n": "41"
+  },
+  {
+    "id": "mammographie-bi-rads",
+    "title": "La mammographie et le doute",
+    "hook": "فألمانيا، طبيبة حسّات بكتلة فالثدي والماموگرافي ما بيّنتش السرطان… شكون خاصّو يكمّل الفحوصات؟",
+    "role": [
+      "medecins",
+      "etudiants",
+      "equipe"
+    ],
+    "theme": "erreur",
+    "story": "Chez une patiente de 41 ans, une gynécologue palpe une masse qui reste difficile à caractériser à l’échographie. La mammographie de mars est classée BI-RADS 1. La douleur augmente. En juin, une nouvelle mammographie est classée BI-RADS 5 et la biopsie confirme un cancer.",
+    "outcome": "La cour fixe à 40 000 € l’indemnisation des souffrances transmise aux héritiers, à la charge de la gynécologue. Elle ne retient pas la responsabilité du centre de radiologie. Le premier cliché ne permettait pas de voir ce cancer.",
+    "lesson": "La gynécologue n’a pas démontré avoir insisté sur la biopsie indiquée dans cette situation. La tension vient de la discordance entre les examens, sans accuser le radiologue d’avoir manqué une lésion visible.",
+    "visual": "Deux comptes rendus illustrés, mars et juin. Le chiffre 1 devient 5. Retour au croquis de la consultation initiale et au point d’interrogation laissé par l’échographie.",
+    "court": "OLG Hamm",
+    "date": "12.10.2018",
+    "ref": "26 U 172/17",
+    "status": "Arrêt civil d’appel. Révision non admise, caractère définitif non vérifié.",
+    "sources": [
+      {
+        "name": "Justice NRW · résumé et §§ 5–8, 36–37, 65–83",
+        "url": "https://nrwe.justiz.nrw.de/olgs/hamm/j2018/26_U_172_17_Urteil_20181012.html",
+        "proof": "Mit einer Mammographie kann der Krebsverdacht nicht sicher ausgeräumt werden."
+      }
+    ],
+    "origin": "new",
+    "short": "الطبيبة حسّات بكتلة… وعلاش ما بانتش فالماموگرافي؟",
+    "ask": "إلا الفحص والصورة ما توافقوش، كيفاش كتنظمو المتابعة؟",
+    "note": "La seconde image change de catégorie. Le premier cliché était-il forcément mal lu ? La décision évite ce raccourci.",
+    "n": "42"
+  },
+  {
+    "id": "trois-essais",
+    "title": "Trois échecs et un dossier neuf",
+    "hook": "جرّاح سقط ثلاث مرات فامتحان المعادلة فألمانيا… واش وثائق جداد يقدرو يبدلو القرار؟",
+    "role": [
+      "medecins",
+      "etudiants"
+    ],
+    "theme": "carriere",
+    "story": "Un chirurgien formé hors de l’Union européenne échoue trois fois à l’examen de connaissances. Il obtient ensuite des documents détaillés de sa faculté et fait valoir son expérience en Allemagne pour demander un nouvel examen de son dossier.",
+    "outcome": "Le tribunal refuse l’autorisation d’exercer et la demande subsidiaire d’équivalence. Les trois résultats étaient devenus définitifs et le candidat n’entrait dans aucune des exceptions retenues par le juge.",
+    "lesson": "Les résultats d’examen étaient définitifs. Le jugement, lui, pouvait encore être contesté. Rester sur ce dossier de 2023 et éviter toute promesse sur les règles actuelles.",
+    "visual": "Trois courriers datés rejoignent un dossier. On place ensuite le programme détaillé des études sur la balance face aux trois décisions.",
+    "court": "VG Arnsberg",
+    "date": "31.08.2023",
+    "ref": "7 K 785/22",
+    "status": "Première instance. Demande d’autorisation d’appel possible à cette date, suite non vérifiée.",
+    "sources": [
+      {
+        "name": "Justice NRW · § 2 à 13 et 39 à 51",
+        "url": "https://nrwe.justiz.nrw.de/ovgs/vg_arnsberg/j2023/7_K_785_22_Urteil_20230831.html",
+        "proof": "Diese Prüfung kann nach § 37 Abs. 7 Satz 2 ÄApprO zweimal wiederholt werden."
+      }
+    ],
+    "origin": "reserve",
+    "short": "سقط ثلاث مرات… واش ملف جديد يعطيه فرصة أخرى؟",
+    "ask": "شنو كنتو باغين تعرفو قبل امتحان المعادلة؟",
+    "note": "Le parcours d’un chirurgien rend concrète la différence entre apporter de nouvelles pièces et contester un résultat.",
+    "n": "43"
+  },
+  {
+    "id": "fenetre-troisieme",
+    "title": "La chambre du troisième étage",
+    "hook": "مرات مريض فألمانيا طلبات خمسين ألف أورو على الأقل، والسبب الشرجم ديال غرفتو.",
+    "role": [
+      "infirmiers",
+      "equipe",
+      "medecins"
+    ],
+    "theme": "erreur",
+    "story": "Dans une maison de retraite, un résident désorienté, mais encore très mobile, occupe une chambre au troisième étage. Il chute par une fenêtre et décède plus tard de ses blessures. Son épouse réclame au moins 50 000 € pour les souffrances subies. Deux tribunaux rejettent la demande.",
+    "outcome": "La Cour fédérale casse l’arrêt et renvoie le dossier en appel. Les juges avaient sous-estimé des indices concrets du risque et la gravité possible des conséquences. Les 50 000 € sont la demande de la famille.",
+    "lesson": "Comment protéger le résident tout en respectant son autonomie ? Le diagnostic à lui seul ne suffit pas. Le dossier porte sur la responsabilité de l’établissement, sans condamnation individuelle d’un soignant.",
+    "visual": "Un plan de chambre et une fiche de transmission se rejoignent. Le troisième étage s’allume. La scène s’arrête sur une chambre vide.",
+    "court": "Bundesgerichtshof",
+    "date": "14.01.2021",
+    "ref": "III ZR 168/19",
+    "status": "Cassation avec renvoi · issue après renvoi non établie",
+    "sources": [
+      {
+        "url": "https://de.openlegaldata.io/case/bgh-2021-01-14-iii-zr-16819",
+        "name": "Arrêt intégral · dispositif et faits",
+        "proof": "Die Sache wird zur neuen Verhandlung und Entscheidung"
+      }
+    ],
+    "origin": "new",
+    "short": "الغرفة فالطابق الثالث… واش تقدّر الخطر مزيان؟",
+    "ask": "كيفاش نوازنو بين سلامة المقيم والحرية ديالو؟",
+    "note": "Une chambre ordinaire prend un autre sens à la lumière du dossier de ce résident. Éviter de montrer la chute.",
+    "n": "44"
+  },
+  {
+    "id": "ambulance",
+    "title": "La quarante-neuvième heure",
+    "hook": "سبعة ديال المسعفين فألمانيا مشاو للمحكمة… الخلاف كان على ساعة زايدة فالسيمانة.",
+    "role": [
+      "equipe",
+      "infirmiers"
+    ],
+    "theme": "garde",
+    "story": "Sept secouristes contestent le décompte de leurs permanences. Deux réclament un paiement, les autres veulent connaître leur plafond horaire. Une convention autorise, dans certaines conditions, une moyenne de 49 heures par semaine. Leur contrat y renvoie.",
+    "outcome": "La Cour juge qu’un simple renvoi à la convention ne vaut pas consentement individuel, libre et explicite à déroger à la limite moyenne de 48 heures prévue par la directive en cause.",
+    "lesson": "Le plafond s’apprécie en moyenne. La Cour répond sur le droit européen, sans accorder aux deux secouristes les sommes qu’ils réclament.",
+    "visual": "Quarante-huit cases sur un planning d’ambulance. La quarante-neuvième fait glisser le planning jusqu’à la signature du contrat.",
+    "court": "Cour de justice de l’Union européenne",
+    "date": "05.10.2004",
+    "ref": "C‑397/01 à C‑403/01",
+    "status": "Réponse européenne · sept litiges à Lörrach",
+    "origin": "new",
+    "sources": [
+      {
+        "name": "EUR-Lex · points 28–35 et dispositif",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:62001CJ0397",
+        "proof": "une acceptation explicitement et librement exprimée par chaque travailleur pris individuellement"
+      }
+    ],
+    "short": "سبعة مسعفين فالمحكمة على ودّ سوايع الخدمة.",
+    "ask": "واش العقد بوحدو كافي باش تزيد ساعات الخدمة؟",
+    "note": "Un planning dépasse le plafond moyen d’une heure. La signature de chaque membre de l’équipe devient la question centrale.",
+    "n": "45"
+  },
+  {
+    "id": "six-mois",
+    "title": "La lettre avant les six mois",
+    "hook": "مساعدة طبية فألمانيا رفضات لقاح كورونا، علاش تاريخ رسالة الطرد كان مهم؟",
+    "role": [
+      "equipe",
+      "infirmiers",
+      "etudiants"
+    ],
+    "theme": "carriere",
+    "story": "Une assistante médicale au contact des patients commence le 1er février 2021. Elle refuse les offres de vaccination contre le Covid. La lettre de licenciement date du 22 juillet, pour une fin de contrat le 31 août. Elle dénonce des représailles, à une époque où le justificatif sanitaire n’était pas encore obligatoire à l’hôpital.",
+    "outcome": "Le tribunal fédéral rejette son pourvoi. Il retient la protection des patients et du personnel comme motif principal. Le licenciement lui ayant été notifié avant six mois d’ancienneté, les juges n’ont pas eu à trancher la question de sa justification sociale.",
+    "lesson": "Distinguer notification et sortie des effectifs. L’affaire est datée et concerne une assistante médicale. Elle ne pose aucune obligation vaccinale actuelle.",
+    "visual": "Deux pages du calendrier s’affrontent. La lettre frappe le mois de juillet et la fin du contrat apparaît en août.",
+    "court": "Bundesarbeitsgericht",
+    "date": "30.03.2023",
+    "ref": "2 AZR 309/22",
+    "status": "Pourvoi de la salariée rejeté",
+    "sources": [
+      {
+        "name": "BAG · arrêt intégral",
+        "url": "https://www.bundesarbeitsgericht.de/entscheidung/2-azr-309-22/",
+        "proof": "Die Parteien streiten über die Wirksamkeit einer Kündigung in der Wartezeit."
+      },
+      {
+        "name": "BAG · communiqué 18/23 et précision sur les six mois",
+        "url": "https://www.bundesarbeitsgericht.de/presse/kuendigung-einer-nicht-gegen-das-coronavirus-geimpften-medizinischen-fachangestellten/",
+        "proof": "Die Revision der Klägerin hatte vor dem Zweiten Senat des Bundesarbeitsgerichts keinen Erfolg."
+      }
+    ],
+    "origin": "new",
+    "short": "رسالة الطرد وصلات قبل ما تكمّل ستة شهور.",
+    "ask": "واش كتفرقو بين نهار توصّلتو بالقرار وآخر نهار فالخدمة؟",
+    "note": "Le calendrier est la clé. Marquer 2021 à l’écran pour éviter de présenter le litige comme une règle sanitaire actuelle.",
+    "n": "46"
+  }
+]

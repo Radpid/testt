@@ -1,0 +1,15 @@
+out/
+local/
+media/
+*.mp4
+*.wav
+*.m4a
+*.mp3
+*.webm
+*.flac
+*.aac
+*.ogg
+*.opus
+*.aif
+*.aiff
+*.mov
