@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fcfcfa">
+<title>AKTE · Persona V2.1 · Dr Aguilo</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<header>
+  <div class="brand"><strong>AKTE</strong><span>Persona V2.1</span></div>
+  <button id="encre">Étude à l’encre</button>
+</header>
+<main>
+  <nav aria-label="Choisir le dossier">
+    <button id="prev" title="Dossier précédent" aria-label="Dossier précédent">
+      <svg viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>
+    </button>
+    <div class="chooser">
+      <span aria-hidden="true" id="caseName"></span>
+      <select aria-label="Tous les dossiers" id="cases"></select>
+      <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+    </div>
+    <button id="next" title="Dossier suivant" aria-label="Dossier suivant">
+      <svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
+    </button>
+  </nav>
+  <figure>
+    <div class="viewport"><canvas width="720" height="1280" id="screen" aria-label="Animation du dossier"></canvas></div>
+  </figure>
+  <article>
+    <div class="label">
+      <span>Film <b id="number"></b> <span class="dim" id="total"></span></span>
+      <button id="star" aria-label="Ajouter aux favoris" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="m12 2 3.2 6.5 7.1 1-5.1 5 1.2 7.1-6.4-3.4-6.4 3.4 1.2-7.1-5.1-5 7.1-1z"/></svg>
+        <span>Favori</span>
+      </button>
+    </div>
+    <h1 id="film"></h1>
+    <p dir="rtl" lang="ary"><span id="hook"></span></p>
+    <p id="story"></p>
+  </article>
+  <section class="player" aria-label="Commandes de lecture">
+    <div class="progress">
+      <output for="scrub" id="time">0,00</output>
+      <input id="scrub" type="range" min="0" max="119" value="0" step="1" aria-label="Position dans le film">
+      <span id="seconds" class="dim">5,00 s</span>
+    </div>
+    <div class="buttons">
+      <div class="transport">
+        <button id="back" title="Image précédente (←)" aria-label="Image précédente">
+          <svg viewBox="0 0 24 24"><path d="M5 5v14"/><path d="M19 5 9 12l10 7z" fill="currentColor"/></svg>
+        </button>
+        <button id="play" title="Pause (espace)" aria-label="Pause">
+          <svg viewBox="0 0 24 24"><path id="glyph" fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+        </button>
+        <button id="forward" title="Image suivante (→)" aria-label="Image suivante">
+          <svg viewBox="0 0 24 24"><path d="M19 5v14"/><path d="m5 5 10 7-10 7z" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <div class="speeds" role="group" aria-label="Vitesse">
+        <button data-speed=".25" aria-pressed="false">0,25×</button>
+        <button data-speed=".5" aria-pressed="false">0,5×</button>
+        <button data-speed="1" aria-pressed="true">1×</button>
+      </div>
+    </div>
+    <div class="note"><button id="zoom" title="Agrandir le dessin et déplacer le cadre" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>Loupe</button><button id="sound" hidden aria-pressed="false">Son coupé</button><span id="rate">24 images/s</span></div>
+  </section>
+</main>
+<script>/* PLAYER */</script>
+</body>
+</html>
