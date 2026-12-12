@@ -464,9 +464,32 @@
     const Hd = (HAIR[p.hair] || HAIR.short)[side ? "side" : "front"] || {};
     const hx = tq ? -5 : 0, HP = (pts) => hx ? pts.map((q) => [q[0] + hx, q[1]]) : pts;
     const E = Object.assign({ open: 1, mode: "open" }, EXPR[p.expr] || EXPR.neutral);
+    // Mode continu optionnel. Conserver les anciens dessins si jeu est absent.
+    if (tq && p.jeu) {
+      const { accent, peur, squint } = p.jeu;
+      E.brow = [accent * 4 + peur * 2.8, -accent * 2.3, accent * 3, 1 + peur];
+      E.open = clamp(1 + 0.39 * accent - squint * 0.56, 0.42, 1.41);
+      E.iris = clamp(1 - 0.15 * accent, 0.8, 1.04);
+      E.low = 0.24 * peur;
+      E.knit = accent < -0.5;
+    }
     if (p.blink) { if (E.mode === "open") E.open = E.open * (1 - clamp(p.blink, 0, 1)); }
     const gz0 = p.look2 || [0, 0], gz = [clamp(gz0[0] + (E.gaze ? E.gaze[0] : 0), -1, 1), clamp(gz0[1] + (E.gaze ? E.gaze[1] : 0), -1, 1)];
     const lay = faceLayout(view);
+
+    if (tq && p.jeu) {
+      // La monture, le nez et la bouche pivotent sur le même volume que les yeux.
+      const u = clamp(p.jeu.tour, 0, 1);
+      const dx = 15 * u - 7;
+      lay.eyes[0][0] += dx;
+      lay.eyes[1][0] += dx * 0.91;
+      lay.eyes[1][2] = 0.98 - 0.29 * u;
+      lay.noseX += dx * 1.31;
+      lay.mouth[0] += dx * 1.10;
+      lay.mw = 1 - 0.15 * u;
+      lay.cheeks[0][0] += dx;
+      lay.cheeks[1][0] += dx * 0.86;
+    }
 
     // cheveux derrière
     if (Hd.behind) Hd.behind.forEach((b, i) => shape(C, "hairB" + i, blob(HP(b)), hm));
