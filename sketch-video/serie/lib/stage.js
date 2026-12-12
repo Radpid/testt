@@ -35,6 +35,13 @@
     if (parent) parent.appendChild(n);
     return n;
   }
+  function resolveOrigin(orig, t, sc, def) {
+    if (!orig) return def;
+    const v = typeof orig === "function" ? orig(t, sc) : orig;
+    if (Array.isArray(v)) return v;
+    if (v && typeof v.x === "number" && typeof v.y === "number") return [v.x, v.y];
+    return def;
+  }
 
   /* ------------------------------------------------------------------ */
   /* Nœud animable : un <g> enveloppe dont on compose la transformation */
@@ -209,6 +216,9 @@
       this.hud = el("g", {}, this.layer);   // textes fixes à l'écran (hors caméra)
       this.start = stage.T(def.from);
       this.inType = def.in || "fade"; this.inDur = def.inDur != null ? def.inDur : 0.55;
+      this.inOrigin = def.inOrigin || null;
+      this.splitAxis = def.splitAxis || "x";
+      this.splitAt = def.splitAt != null ? def.splitAt : (this.splitAxis === "y" ? H / 2 : W / 2);
       this.bg = def.bg;
     }
     T(at) { return this.stage.T(at); }
@@ -240,6 +250,17 @@
         if (p > 0 && p < 1) { const k = (1 - p) * sh.amp; dx += Math.sin(t * 90) * k; dy += Math.cos(t * 77) * k * 0.8; }
       }
       return { s: cur.s, cx: cur.cx - dx / cur.s, cy: cur.cy - dy / cur.s };
+    }
+    worldToScreen(x, y, t) {
+      const tt = typeof t === "number" ? t : (t != null ? this.T(t) : this.start);
+      const c = this.camAt(tt);
+      let cs = c.s, oy = 0;
+      if (this.def.view !== false) {
+        const V = this.stage.view, life = isFinite(this.end) ? Math.max(1, this.end - this.start) : 4;
+        cs *= V.s * (1 + V.breathe * E.inOut(clamp((tt - this.start) / life, 0, 1))) * this.kickAt(tt);
+        oy = V.oy;
+      }
+      return { x: W / 2 - c.cx * cs + x * cs, y: H / 2 + oy - c.cy * cs + y * cs, s: cs };
     }
     // --- construction ---
     node(inner, parent) { return new Node(this, parent || this.cam, inner); }
@@ -328,12 +349,13 @@
       this.fx = el("g", { "pointer-events": "none" }, this.svg);
       const defs = (this.defs = el("defs", {}, this.svg));
       defs.innerHTML = `<radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset="55%" stop-color="var(--accent)" stop-opacity="0"/><stop offset="100%" stop-color="var(--accent)" stop-opacity=".55"/></radialGradient>`;
+      this.bridgeG = el("g", { "pointer-events": "none" }, this.fx);
       this.flashR = el("rect", { x: 0, y: 0, width: W, height: H, fill: "#fff", opacity: 0 }, this.fx);
       this.vigR = el("rect", { x: 0, y: 0, width: W, height: H, fill: "url(#vig)", opacity: 0 }, this.fx);
       // bande de la transition « swipe » (motion design) : elle court le long du bord oblique qui révèle la nouvelle scène
       this.bandG = el("g", { display: "none" }, this.fx);
       this.bandG.innerHTML = `<path d="M96 -20 L206 -20 L-94 1940 L-204 1940 Z" fill="#F8CE4E" stroke="#1C1A1C" stroke-width="5" stroke-linejoin="round"/><path d="M222 -20 L240 -20 L-60 1940 L-78 1940 Z" fill="#1C1A1C"/><path d="M62 -20 L80 -20 L-220 1940 L-238 1940 Z" fill="#FFFFFF" stroke="#1C1A1C" stroke-width="3"/>`;
-      this.flashes = []; this.vigs = [];
+      this.flashes = []; this.vigs = []; this.bridges = [];
       // cadrage global : agrandit toutes les scènes (s), les descend (oy) et les pousse lentement (breathe)
       this.view = Object.assign({ s: 1, oy: 0, breathe: 0 }, (opts && opts.view) || {});
       sv.hooks.push((t) => this.update(t));
@@ -352,7 +374,14 @@
       def.build(sc);
       return sc;
     }
-    flash(at, dur = 0.35, strength = 0.9) { this.flashes.push({ a: this.T(at), d: dur, k: strength }); return this; }
+    bridge(def) {
+      const a = this.T(def.at != null ? def.at : def.from);
+      const d = def.dur != null ? def.dur : (def.end != null ? this.T(def.end) - a : 0);
+      const g = el("g", { display: "none" }, this.bridgeG);
+      this.bridges.push({ a, d, draw: def.draw, g, _on: false });
+      return this;
+    }
+    flash(at, dur = 0.35, strength = 0.9, col = "#fff") { this.flashes.push({ a: this.T(at), d: dur, k: strength, col: col || "#fff" }); return this; }
     vignette(at, dur = 1, pulses = 3) { this.vigs.push({ a: this.T(at), d: dur, n: pulses }); return this; }
     /* Affiche-résumé finale (signature de la vidéo de référence) : chaque scène est figée à sa fin, rangée en
      * vignettes numérotées (lecture de droite à gauche), puis la caméra part de la dernière vignette (qui remplit
@@ -424,7 +453,36 @@
           case "slideUp": tr = `translate(0 ${(1 - p) * H})`; break;
           case "slideLeft": tr = `translate(${(1 - p) * W} 0)`; break;
           case "zoom": op = p; tr = `translate(${W / 2} ${H / 2}) scale(${1.18 - 0.18 * p}) translate(${-W / 2} ${-H / 2})`; break;
-          case "iris": clip = p < 1 ? `circle(${(p * 120).toFixed(2)}% at 50% 45%)` : ""; break;
+          case "zoomIn": {
+            op = p;
+            if (p < 1) {
+              const [ox, oy] = resolveOrigin(sc.inOrigin, t, sc, [W / 2, H / 2]);
+              const s = 0.86 + 0.14 * p;
+              tr = `translate(${ox.toFixed(1)} ${oy.toFixed(1)}) scale(${s.toFixed(4)}) translate(${(-ox).toFixed(1)} ${(-oy).toFixed(1)})`;
+            }
+            break;
+          }
+          case "iris":
+            if (p < 1) {
+              if (sc.inOrigin) {
+                const [ox, oy] = resolveOrigin(sc.inOrigin, t, sc, [W / 2, H / 2]);
+                clip = `circle(${(p * 135).toFixed(2)}% at ${ox.toFixed(1)}px ${oy.toFixed(1)}px) view-box`;
+              } else {
+                clip = `circle(${(p * 120).toFixed(2)}% at 50% 45%)`;
+              }
+            }
+            break;
+          case "splitOpen":
+            if (p < 1) {
+              if (sc.splitAxis === "y") {
+                const f = clamp(sc.splitAt / H, 0, 1);
+                clip = `inset(${(f * (1 - p) * 100).toFixed(2)}% 0 ${((1 - f) * (1 - p) * 100).toFixed(2)}% 0) view-box`;
+              } else {
+                const f = clamp(sc.splitAt / W, 0, 1);
+                clip = `inset(0 ${((1 - f) * (1 - p) * 100).toFixed(2)}% 0 ${(f * (1 - p) * 100).toFixed(2)}%) view-box`;
+              }
+            }
+            break;
           case "wipe": clip = p < 1 ? `inset(0 ${((1 - p) * 100).toFixed(2)}% 0 0)` : ""; break;
           case "whip": tr = `translate(${((1 - p) * W * 0.85).toFixed(1)} 0) rotate(${((1 - p) * 3).toFixed(2)} ${W / 2} ${H / 2})`; op = Math.min(1, p * 2.5); break;
           case "whipUp": tr = `translate(0 ${((1 - p) * H * 0.5).toFixed(1)})`; op = Math.min(1, p * 2.5); break;
@@ -442,21 +500,33 @@
         sc.layer.setAttribute("transform", tr);
         sc.layer.style.opacity = op;
         sc.layer.style.clipPath = clip;
-        const c = sc.camAt(t);
-        let cs = c.s, oy = 0;
-        if (sc.def.view !== false) {
-          const V = this.view, life = isFinite(sc.end) ? Math.max(1, sc.end - sc.start) : 4;
-          cs *= V.s * (1 + V.breathe * E.inOut(clamp((t - sc.start) / life, 0, 1))) * sc.kickAt(t);
-          oy = V.oy;
-        }
-        sc.cam.setAttribute("transform", `translate(${(W / 2 - c.cx * cs).toFixed(2)} ${(H / 2 + oy - c.cy * cs).toFixed(2)}) scale(${cs.toFixed(4)})`);
+        const m = sc.worldToScreen(0, 0, t);
+        sc.cam.setAttribute("transform", `translate(${m.x.toFixed(2)} ${m.y.toFixed(2)}) scale(${m.s.toFixed(4)})`);
         for (const f of sc.every) f(t, t - sc.start);
         for (const n of sc.nodes) n.apply(t);
       }
+      for (const b of this.bridges) {
+        const on = b.d > 0 && t >= b.a && t < b.a + b.d;
+        if (on) {
+          if (!b._on) { b.g.removeAttribute("display"); b._on = true; }
+          while (b.g.firstChild) b.g.removeChild(b.g.firstChild);
+          if (b.draw) b.draw(b.g, clamp((t - b.a) / b.d, 0, 1), t);
+        } else if (b._on || b.g.firstChild) {
+          b.g.setAttribute("display", "none");
+          while (b.g.firstChild) b.g.removeChild(b.g.firstChild);
+          b._on = false;
+        }
+      }
       if (band == null) this.bandG.setAttribute("display", "none");
       else { this.bandG.removeAttribute("display"); this.bandG.setAttribute("transform", `translate(${band.toFixed(1)} 0)`); }
-      let fo = 0;
-      for (const f of this.flashes) { const q = prog(t, f.a, f.d); if (q > 0 && q < 1) fo = Math.max(fo, f.k * (1 - q)); }
+      let fo = 0, fc = "#fff";
+      for (const f of this.flashes) {
+        if (f.d > 0 && t >= f.a && t < f.a + f.d) {
+          const q = prog(t, f.a, f.d), o = f.k * (1 - q);
+          if (o > fo) { fo = o; fc = f.col || "#fff"; }
+        }
+      }
+      if (this.flashR.getAttribute("fill") !== fc) this.flashR.setAttribute("fill", fc);
       this.flashR.setAttribute("opacity", fo.toFixed(3));
       let vo = 0;
       for (const v of this.vigs) { const q = prog(t, v.a, v.d); if (q > 0 && q < 1) vo = Math.max(vo, Math.sin(q * Math.PI * v.n) ** 2 * (1 - q * 0.3)); }

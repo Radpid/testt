@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ar" data-palette="reference">
+<head>
+<meta charset="utf-8">
+<title>AKTE 10 – couverture Instagram</title>
+<!-- Couverture du Reel AKTE 10 (« الأرض للطبيب ») — 100 % vectorielle (rough.js + decor-5.js + decor-6.js)
+     + photo originale intacte de Yassine (assets/portrait.png).
+     1080 × 1920 ; tout le sujet principal dans le cadre grille 3:4 (y 240–1680, x 90–990).
+     Rendu : node videos/akte-hamm-erbe/cover.mjs videos/akte-hamm-erbe/out/AKTE10_couverture_v5.png -->
+<link rel="stylesheet" href="../../engine/sketch.css">
+<link rel="stylesheet" href="../../serie/lib/palette.css">
+<style>
+  @font-face {
+    font-family: "AKTE Mono";
+    src: local("Liberation Mono Bold"), local("LiberationMono-Bold");
+    font-weight: 700;
+    font-display: block;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #F7F7F1;
+  }
+  svg { display: block; }
+  .ttl { font-family: Lalezar, sans-serif; }
+  .ar  { font-family: "Plex Arabic", sans-serif; font-weight: 700; }
+  .de  { font-family: Kalam, sans-serif; font-weight: 700; }
+</style>
+</head>
+<body>
+<svg id="c" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+
+<script src="../../engine/vendor/rough.js"></script>
+<script src="../../serie/lib/sketch-cast.js"></script>
+<script src="decor-5.js"></script>
+<script src="decor-6.js"></script>
+<script>
+(async function () {
+  await document.fonts.ready;
+
+  // Préchargement explicite de la photo originale intacte (zéro image non peinte au screenshot)
+  const PORTRAIT_SRC = "assets/portrait.png";
+  const preload = new Image();
+  preload.src = PORTRAIT_SRC;
+  await new Promise((res, rej) => {
+    if (preload.complete && preload.naturalWidth > 0) return res();
+    preload.addEventListener("load", res, { once: true });
+    preload.addEventListener("error", () => rej(new Error("Image non chargée : " + PORTRAIT_SRC)), { once: true });
+  });
+  if (typeof preload.decode === "function") await preload.decode().catch(() => {});
+
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.getElementById("c");
+  const D = window.EpDecor;
+  const SC = window.SketchCast;
+  const U = SC.util;
+
+  const INK = "#1C1A1C";
+  const YEL = "#F8CE4E";
+  const PAPER = "#F7F7F1";
+  const WHITE = "#FFFFFF";
+  const MAT_YELLOW = { base: YEL, hatch: "#E3AE2C", gap: 5, fw: 1.3 };
+
+  const el = (tag, at, p) => {
+    const n = document.createElementNS(NS, tag);
+    if (at) for (const k in at) if (at[k] != null) n.setAttribute(k, at[k]);
+    (p || svg).appendChild(n);
+    return n;
+  };
+  const grp = (x, y, s, r, p) =>
+    el("g", { transform: `translate(${x} ${y}) rotate(${r || 0}) scale(${s || 1})` }, p);
+  const text = (s, x, y, size, cls, o = {}) => {
+    const t = el("text", Object.assign({
+      x, y, "font-size": size, class: cls, "text-anchor": "middle", fill: INK,
+    }, o.attr || {}), o.parent);
+    t.textContent = s;
+    return t;
+  };
+  const circ = (cx, cy, r) =>
+    `M${(cx - r).toFixed(1)} ${cy.toFixed(1)} A${r.toFixed(1)} ${r.toFixed(1)} 0 1 1 ${(cx + r).toFixed(1)} ${cy.toFixed(1)} A${r.toFixed(1)} ${r.toFixed(1)} 0 1 1 ${(cx - r).toFixed(1)} ${cy.toFixed(1)} Z`;
+
+  // Bande surligneur jaune mesurée sur la boîte réelle du texte (ADN exact d'AKTE 05)
+  const highlight = (txtEl, padX = 24, padTop = 14, padBot = 10, tilt = 5) => {
+    const b = txtEl.getBBox();
+    const x0 = b.x - padX;
+    const x1 = b.x + b.width + padX;
+    const y0 = b.y + padTop;
+    const y1 = b.y + b.height - padBot;
+    const p = el("path", {
+      d: `M${x0.toFixed(1)} ${(y0 + tilt).toFixed(1)} L${x1.toFixed(1)} ${(y0 - tilt * 0.6).toFixed(1)} L${(x1 + 5).toFixed(1)} ${(y1 - tilt * 0.6).toFixed(1)} L${(x0 - 5).toFixed(1)} ${(y1 + tilt * 0.6).toFixed(1)} Z`,
+      fill: YEL,
+      opacity: 0.95,
+    });
+    txtEl.parentNode.insertBefore(p, txtEl);
+    return p;
+  };
+
+  // Étoile éditoriale 4 branches (jaune surligneur + contour encre)
+  const sparkle = (parent, cx, cy, r, sw = 2.8) => {
+    const ri = r * 0.27;
+    const d =
+      `M${cx} ${cy - r} Q${cx + ri * 0.35} ${cy - ri * 0.35} ${cx + r} ${cy} ` +
+      `Q${cx + ri * 0.35} ${cy + ri * 0.35} ${cx} ${cy + r} ` +
+      `Q${cx - ri * 0.35} ${cy + ri * 0.35} ${cx - r} ${cy} ` +
+      `Q${cx - ri * 0.35} ${cy - ri * 0.35} ${cx} ${cy - r} Z`;
+    el("path", { d, fill: YEL, stroke: INK, "stroke-width": sw, "stroke-linejoin": "round" }, parent);
+    if (r >= 14) el("circle", { cx, cy, r: (r * 0.16).toFixed(1), fill: WHITE }, parent);
+  };
+
+  // ── 1. FOND PAPIER #F7F7F1 + POINTS SUBTILS + HALO JAUNE CENTRAL (style AKTE 05) ──
+  el("rect", { x: 0, y: 0, width: 1080, height: 1920, fill: PAPER });
+  const defs = el("defs", {});
+  const rg = el("radialGradient", { id: "glow", cx: "50%", cy: "50%", r: "50%" }, defs);
+  el("stop", { offset: "0%",   "stop-color": YEL, "stop-opacity": 0.48 }, rg);
+  el("stop", { offset: "62%",  "stop-color": YEL, "stop-opacity": 0.16 }, rg);
+  el("stop", { offset: "100%", "stop-color": YEL, "stop-opacity": 0 },    rg);
+
+  const dots = el("g", { opacity: 0.34 });
+  for (let x = 30; x < 1080; x += 40) {
+    for (let y = 30; y < 1920; y += 40) {
+      el("circle", { cx: x, cy: y, r: 2, fill: "#BEBEB6" }, dots);
+    }
+  }
+  el("ellipse", { cx: 540, cy: 1010, rx: 520, ry: 560, fill: "url(#glow)" });
+
+  // ── 2. EN-TÊTE (y ≈ 282–530, centré dans le cadre 3:4 y 240–1680) ──
+  // Gros titre arabe impactant « الأرض للطبيب » en Lalezar sur bandeau surligneur jaune
+  const ttl = text("الأرض للطبيب", 540, 412, 162, "ttl", { attr: { direction: "rtl" } });
+  const tb = ttl.getBBox();
+  const tx0 = Math.max(96, tb.x - 32);
+  const tx1 = Math.min(984, tb.x + tb.width + 32);
+  const ty0 = tb.y + 34;
+  const ty1 = tb.y + tb.height - 22;
+  ttl.parentNode.insertBefore(el("path", {
+    d: `M${tx0.toFixed(1)} ${(ty0 + 6).toFixed(1)} L${tx1.toFixed(1)} ${(ty0 - 5).toFixed(1)} L${(tx1 + 6).toFixed(1)} ${(ty1 - 4).toFixed(1)} L${(tx0 - 6).toFixed(1)} ${(ty1 + 5).toFixed(1)} Z`,
+    fill: YEL,
+    opacity: 0.96,
+  }), ttl);
+
+  // Sous-bandeau : pastille noire arrondie « AKTE 10 » + discrète puce « @dr.aguilo »
+  const subBar = grp(540, 502, 1, 0);
+
+  // Pastille noire AKTE 10 (à gauche du centre)
+  const akteG = grp(-126, 0, 1, 0, subBar);
+  el("rect", { x: -102, y: -30, width: 204, height: 60, rx: 15, fill: INK, opacity: 0.16, transform: "translate(4 5)" }, akteG);
+  el("rect", { x: -102, y: -30, width: 204, height: 60, rx: 15, fill: INK }, akteG);
+  text("AKTE 10", 0, 13, 38, "de", { parent: akteG, attr: { fill: WHITE, "letter-spacing": "0.02em" } });
+
+  // Point séparateur discret
+  el("circle", { cx: -4, cy: 0, r: 4, fill: INK, opacity: 0.55 }, subBar);
+
+  // Discrète puce @dr.aguilo (à droite du centre)
+  const brandG = grp(124, 0, 1, 0, subBar);
+  el("rect", { x: -110, y: -26, width: 220, height: 52, rx: 26, fill: INK, opacity: 0.14, transform: "translate(4 5)" }, brandG);
+  el("rect", { x: -110, y: -26, width: 220, height: 52, rx: 26, fill: WHITE, stroke: INK, "stroke-width": 3.4 }, brandG);
+  // Mini icône ECG jaune
+  const ecgG = grp(-82, 0, 1, 0, brandG);
+  el("circle", { cx: 0, cy: 0, r: 17, fill: YEL, stroke: INK, "stroke-width": 2.6 }, ecgG);
+  el("path", {
+    d: "M-12 2 h6 l2.5 -6.5 l4 13 l3 -9.5 l2.5 3 h6",
+    fill: "none", stroke: INK, "stroke-width": 2.6, "stroke-linecap": "round", "stroke-linejoin": "round",
+  }, ecgG);
+  // Surlignage discret sous @dr.aguilo
+  el("rect", { x: -55, y: 2, width: 146, height: 13, rx: 4, fill: YEL, opacity: 0.85 }, brandG);
+  text("@dr.aguilo", 18, 9, 28, "de", { parent: brandG, attr: { fill: INK } });
+
+  // ── 3. COMPOSITION CENTRALE 100 % VECTORIELLE + PHOTO ORIGINALE INTACTE (y ≈ 568–1374) ──
+
+  // 3A. Grande parcelle héroïque 2,3 ha vert sauge (#4A7C59) + 4 bornes jaunes (centre-bas)
+  const parcelG = grp(540, 1138, 1.23, 0);
+  D.parcelleHero(parcelG, { trace: 1, fill: 1, stones: 4, stampMark: 0, seed: 5101 });
+
+  // 3B. Marteau de juge vectoriel rough.js + onde de choc (haut-gauche)
+  const gavelG = grp(260, 836, 1.02, 0);
+  D.marteauTampon(gavelG, { mode: "gavel", angle: -28, impact: 0.65, seed: 6111 });
+
+  // 3C. Médaillon rond de Yassine avec sa PHOTO ORIGINALE INTACTE (haut-droite, style anciens AKTE)
+  const medX = 776, medY = 738;
+  const r = 148, bw = 22, ro = r + bw, rMid = r + bw / 2;
+  const medG = grp(medX, medY, 1, 0);
+  const CM = U.ctx(medG, 881, false, 1);
+
+  const cp = el("clipPath", { id: "pmClip" }, defs);
+  el("circle", { cx: 0, cy: 0, r }, cp);
+
+  // Ombre douce + disque blanc socle
+  el("circle", { cx: 8, cy: 10, r: ro, fill: "#D2D2CB" }, medG);
+  el("circle", { cx: 0, cy: 0, r: ro, fill: WHITE }, medG);
+
+  // Anneau jaune #F8CE4E dessiné au trait rough.js (MAT.yellow)
+  U.shape(CM, "ring", circ(0, 0, ro), MAT_YELLOW, { sw: 3.4 });
+
+  // Photo originale intacte (assets/portrait.png) découpée dans le cercle — 0 retouche IA, 0 cheveu coupé
+  const clipG = el("g", { "clip-path": "url(#pmClip)" }, medG);
+  el("circle", { cx: 0, cy: 0, r, fill: "#508EF5" }, clipG);
+  const imgS = r * 2 * 1.22;
+  const imgX = -0.455 * imgS;
+  const imgY = -r - 2;
+  el("image", {
+    href: PORTRAIT_SRC,
+    x: imgX.toFixed(1),
+    y: imgY.toFixed(1),
+    width: imgS.toFixed(1),
+    height: imgS.toFixed(1),
+    preserveAspectRatio: "xMidYMid slice",
+  }, clipG);
+
+  // Double contour encre rough.js (intérieur + extérieur) + reflet blanc incurvé sur l'anneau
+  U.shape(CM, "ring1", circ(0, 0, r + 0.8), {}, { sw: 5.0, stroke: INK });
+  U.stroke(CM, "ring2", circ(0, 0, ro + 0.8), { sw: 3.6, stroke: INK });
+  U.stroke(CM, "dash",
+    `M${(-rMid * 0.56).toFixed(1)} ${(-rMid * 0.83).toFixed(1)} C ${(-rMid * 0.24).toFixed(1)} ${(-rMid * 1.02).toFixed(1)}, ${(rMid * 0.24).toFixed(1)} ${(-rMid * 1.02).toFixed(1)}, ${(rMid * 0.56).toFixed(1)} ${(-rMid * 0.83).toFixed(1)}`,
+    { sw: 4.0, stroke: WHITE, single: true });
+
+  // Éclats jaunes discrets en haut-droite du médaillon
+  sparkle(svg, 928, 594, 26, 2.8);
+  sparkle(svg, 962, 644, 12, 2.1);
+
+  // ── 4. CARTE SOUS-TITRE EN BAS DU CADRE 3:4 (y ≈ 1406–1642, style AKTE 05 avec scotch gris) ──
+  const card = grp(540, 1524, 1, -1.6);
+  // Ombre portée nette + carte blanche encadrée #1C1A1C
+  el("rect", { x: -420, y: -109, width: 840, height: 218, rx: 22, fill: INK, opacity: 0.18, transform: "translate(9 11)" }, card);
+  el("rect", { x: -420, y: -109, width: 840, height: 218, rx: 22, fill: WHITE, stroke: INK, "stroke-width": 5 }, card);
+  // Bout de scotch gris mat en haut-gauche
+  el("rect", {
+    x: -444, y: -131, width: 132, height: 42,
+    fill: "#BEBEB6", opacity: 0.92,
+    transform: "rotate(-8 -378 -110)",
+  }, card);
+
+  // Ligne 1 (arabe pur + décimal 2,3 isolé LTR pour BiDi propre)
+  const l1 = el("text", {
+    x: 0, y: -22, "font-size": 58, class: "ar", "text-anchor": "middle", fill: INK, direction: "rtl",
+  }, card);
+  l1.append("مريض خلى لطبيبو ");
+  const numSpan = el("tspan", { direction: "ltr", "unicode-bidi": "isolate" }, l1);
+  numSpan.textContent = "2,3";
+  l1.append(" هكتار…");
+
+  // Ligne 2 (arabe pur 100 % RTL sur bandeau surligneur jaune #F8CE4E)
+  const l2 = text("250 ألف أورو!", 0, 74, 80, "ar", { parent: card, attr: { direction: "rtl" } });
+  highlight(l2, 30, 16, 4, 4.5);
+
+  // Attendre le paint complet de l'image SVG avant la capture Playwright
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  window.COVER_READY = true;
+})().catch((e) => {
+  document.title = "ERREUR " + e.message;
+  window.COVER_ERROR = e.message;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+{
+  "composition_plan": {
+    "positive_global_styles": [
+      "modern acoustic investigative documentary storytelling score for short-form Instagram Reels",
+      "felt upright piano, crisp intimate close microphone",
+      "low pizzicato strings, double bass and cello",
+      "warm expressive solo bowed cello",
+      "clean dry wooden chamber room acoustic",
+      "D minor tonal center, cinematic yet light and gripping",
+      "sparse transparent arrangement leaving generous midrange headroom for a voice-over",
+      "purely instrumental, refined European editorial tone"
+    ],
+    "negative_global_styles": [
+      "vocals",
+      "singing",
+      "choir",
+      "humming",
+      "speech",
+      "spoken word",
+      "drums",
+      "drum kit",
+      "kick drum",
+      "snare",
+      "hi-hat",
+      "percussion loop",
+      "EDM",
+      "electronic",
+      "synthesizers",
+      "synth pad",
+      "whooshes",
+      "risers",
+      "swells",
+      "sub drops",
+      "booms",
+      "trailer hits",
+      "braams",
+      "sound effects",
+      "beeps",
+      "ringtones",
+      "electric guitar",
+      "loud brass",
+      "heavy reverb",
+      "muddy bass",
+      "silence",
+      "dead air",
+      "long pauses",
+      "early ending",
+      "stop playing",
+      "fade out early"
+    ],
+    "sections": [
+      {
+        "section_name": "M1 Hook",
+        "positive_local_styles": [
+          "immediate gripping investigative hook from the first beat",
+          "crisp dry low pizzicato double bass and cello ostinato at 110 bpm",
+          "tense intriguing felt upright piano minor chord stabs",
+          "continuous unbroken playing, modern documentary Reel vibe"
+        ],
+        "negative_local_styles": [
+          "slow intro",
+          "pause",
+          "silence",
+          "drums"
+        ],
+        "duration_ms": 5550,
+        "lines": []
+      },
+      {
+        "section_name": "M2 Ferme & 1985",
+        "positive_local_styles": [
+          "warm human tender rural storytelling, steady 86 bpm",
+          "singing expressive solo bowed cello melody sustained gracefully",
+          "continuous gentle arpeggiated felt upright piano chords in F major and D minor",
+          "intimate nostalgic wooden chamber warmth, steady level"
+        ],
+        "negative_local_styles": [
+          "aggressive",
+          "silence",
+          "pause",
+          "drums",
+          "horror"
+        ],
+        "duration_ms": 11800,
+        "lines": []
+      },
+      {
+        "section_name": "M3 Hausarzt & Deal 250k",
+        "positive_local_styles": [
+          "steady clockwork pizzicato double bass and cello groove at 104 bpm",
+          "mysterious rhythmic felt upright piano repeating subtle motif",
+          "continuous investigative pulse like a true-story legal mystery unfolding",
+          "light active momentum with clean midrange space for narration"
+        ],
+        "negative_local_styles": [
+          "silence",
+          "pause",
+          "drums",
+          "loud brass"
+        ],
+        "duration_ms": 18750,
+        "lines": []
+      },
+      {
+        "section_name": "M4 Bascule décès",
+        "positive_local_styles": [
+          "solemn warm sustained low bowed cello legato chord at steady audible level",
+          "gentle sparse felt upright piano held chords underneath, slower dignified feel",
+          "continuous unbroken chamber sound across the full five seconds"
+        ],
+        "negative_local_styles": [
+          "silence",
+          "complete stop",
+          "fast",
+          "drums",
+          "bells"
+        ],
+        "duration_ms": 5050,
+        "lines": []
+      },
+      {
+        "section_name": "M5 Twist faillite & Insolvenzverwalter",
+        "positive_local_styles": [
+          "sharp energetic dry staccato entry right on beat one",
+          "driving nervous low pizzicato double bass and cello pulse at 114 bpm",
+          "punchy rhythmic felt upright piano low minor chords, tight momentum",
+          "continuous unbroken investigative urgency across the whole section"
+        ],
+        "negative_local_styles": [
+          "silence",
+          "pause",
+          "gap",
+          "slow",
+          "drums"
+        ],
+        "duration_ms": 9250,
+        "lines": []
+      },
+      {
+        "section_name": "M6 Match tribunaux 2024–2026",
+        "positive_local_styles": [
+          "continuous energetic courtroom storytelling groove at 114 bpm with zero pauses",
+          "steady interlocking pizzicato double bass and cello carrying nonstop rhythm",
+          "resonant expressive bowed cello soaring nobly with bright piano harmonies in the middle",
+          "firm resolute D minor felt piano chords maintaining strong uninterrupted pulse through the end"
+        ],
+        "negative_local_styles": [
+          "silence",
+          "pause",
+          "gap",
+          "stop",
+          "fade out",
+          "drums",
+          "choir"
+        ],
+        "duration_ms": 18600,
+        "lines": []
+      },
+      {
+        "section_name": "M7 Avertissement & Question finale",
+        "positive_local_styles": [
+          "unbroken continuous instrumental groove from start to the very last second, 108 bpm",
+          "firm clear crisp felt upright piano chords with grounded cello pulse in the first half",
+          "lively catchy light pizzicato strings and bright curious upright piano riff in the second half",
+          "keeps playing steadily right through second 90 with warm upbeat investigative resolution"
+        ],
+        "negative_local_styles": [
+          "silence",
+          "early ending",
+          "fade out",
+          "pause",
+          "gap",
+          "stop",
+          "drums",
+          "vocals"
+        ],
+        "duration_ms": 21500,
+        "lines": []
+      }
+    ]
+  },
+  "model_id": "music_v1"
+}

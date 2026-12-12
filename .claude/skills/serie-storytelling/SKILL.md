@@ -126,7 +126,14 @@ videos/<episode>/
 - **Pas d'arabe standard à l'écran ni dans la description** (AKTE 04 : « مذنبة n'existe pas en darija ») : pour une
   accroche, une pastille, la description, reprendre en priorité SES mots de l'audio (« مريض مات… لا حبس، لا غرامة ») ;
   sinon [FR] et lui demander son mot.
-- Dialogue reconstitué → « Rekonstruktion » ; citation réelle → « laut Urteil ».
+- **Écran épuré — peu d'écriture dans la vidéo (règle auteur, 10.12.2026) :** **SUPPRIMER** les mentions parasites à
+  l'écran (`laut Urteil`, `حسب الحكم`, `Rekonstruktion`, `مشهد تمثيلي`, `Rn. XX`, `Stand MM/YYYY`, `Keine Rechtsberatung`,
+  articles de loi secondaires et longs paragraphes allemands illisibles sur téléphone). Garder à l'écran **uniquement** :
+  les sous-titres karaoké (1 ligne) + **1 repère court et choc par scène** (un chiffre : `800 €`, `~250.000 €` ; un tampon :
+  `FRISTLOS` ; une ville/cour : `BGH`, `LAG Hamm` ; ou le mot-clé du beat). Toutes les sources exactes, numéros de dossier
+  (`Az.`), *Rechtskraft* et mentions légales (`Namen anonymisiert · Szenen nachgestellt · Keine Rechtsberatung`) vont
+  **uniquement dans la description Instagram**, pas sur la vidéo. (On continue bien sûr de ne rien inventer et de ne jamais
+  affirmer qu'un jugement non définitif est acquis.)
 
 ## Voix (sa voix ; outils ElevenLabs, c'est son choix)
 
