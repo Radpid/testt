@@ -78,3 +78,32 @@ Le contrôle des articulations parcourt les 5 520 images, vérifie les longueurs
 Le mixage contrôle la durée, la résolution, le nombre d’images et la stéréo de chaque clip. Sur le montage final, FFprobe doit indiquer 230 secondes pour la vidéo et l’audio, 5 520 images H.264 à 24 images/s et deux canaux AAC à 48 kHz.
 
 Pour comparer les personnages à pose identique, `node tools/compare.mjs` produit `out/Personnages-V1-V2.png`. Pour examiner les gestes des deux médecins, `node tools/poses.mjs` produit `out/Persona-gestes.png`.
+
+## Dossier 25 · Trois récits en 2,5D
+
+Le comparateur actuel est dans `choix/`. Il réunit trois ouvertures de 8 secondes avec sous-titres en darija et créations sonores. La garde commence par une lecture d’image, le patient fait vivre la chute en caméra subjective et le verdict remonte les pièces du dossier. Chaque film se prolonge par un scénario complet à enregistrer, dans `choix/recits.js`. Les horaires du texte sont indicatifs. Le vote est conservé sur l’appareil.
+
+Les radios de cheville et le jugement dessinés sont des illustrations. Les dates, la distinction entre la fracture initiale et le déplacement ultérieur, l’interprétation du spécialiste et le montant proviennent de [l’arrêt du 13 novembre 2018, OLG Hamm, 26 U 56/18](https://nrwe.justiz.nrw.de/olgs/hamm/j2018/26_U_56_18_Urteil_20181113.html), notamment les paragraphes 4 à 8, 29 et 45. La mise en scène, les papiers et les lacets jaunes sont des choix de narration.
+
+Depuis `sketch-video/serie/prisme`, avec les dépendances indiquées plus haut et SciPy installé, exécuter les commandes suivantes.
+
+```sh
+mkdir -p out
+python3 choix/sons.py
+node choix/film.mjs A B C --render
+node choix/assembler.mjs
+node choix/test.mjs
+```
+
+Le rendu produit les trois MP4 verticaux 1080 × 1920 à 24 images/s et `out/AKTE-3-ouvertures.zip`. Les versions 720 × 1280 du lecteur sont regroupées dans `out/choix/`. La version autonome `out/Choisir-Persona.html` embarque les trois vidéos. Les tests vérifient les durées, les images, le son stéréo, la navigation et la lecture des scénarios.
+
+Les éléments de profondeur sont séparés dans chaque plan. A utilise des matrices de projection et des clichés reconstruits, B un escalier en perspective et des objets à différentes distances, C une pile de pièces et des pages mobiles. Les scripts de `relief/` fournissent les primitives de projection et les dessins de radiologie. Le premier essai du médecin, conservé séparément pour comparaison technique, combine une scène Blender de construction et une passe de dessin Canvas. Son anatomie reste à retravailler. Les trois nouvelles ouvertures utilisent leurs propres caméras et n’affichent pas ce modèle.
+
+Pour reproduire uniquement cette étude antérieure de six secondes avec Blender 4.3, lancer les commandes suivantes.
+
+```sh
+blender -b -t 2 -noaudio -P relief/plateau.py
+python3 relief/son.py
+node relief/film.mjs --render
+node relief/test.mjs
+```
