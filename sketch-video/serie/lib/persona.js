@@ -293,8 +293,8 @@
       const k = p.armLen || [1, 1];
       return joints(s0, a[0] - lean, UA * k[0], a[0] + a[1] - lean, FA * k[1]);
     };
-    const AL = mkArm(p.armL, shL, p.reachL, p.bendL || (side ? -1 : 1));
-    const AR = mkArm(p.armR, shR, p.reachR, p.bendR || -1);
+    const AL = p.jointL ? [T(shL), ...p.jointL] : mkArm(p.armL, shL, p.reachL, p.bendL || (side ? -1 : 1));
+    const AR = p.jointR ? [T(shR), ...p.jointR] : mkArm(p.armR, shR, p.reachR, p.bendR || -1);
     const handOf = (J) => add(J[2], mul(norm(sub(J[2], J[1])), 10));
     const nk = side ? 5 : 0;
     const headRot = lean * 0.55 + (p.headTilt || 0);
@@ -638,7 +638,9 @@
           shape(C, key + "sl", limbPath([J[0], mid(J[0], e), e], [aw[0] + 2.5, aw[0] + 2.5, aw[0] + 3]), topM, { sw: 2.4 });
         }
       }
-      drawHand(C, key, J[2], d, p["thumb" + key.slice(3)] || th, skin);
+      // Les épisodes peuvent fournir leurs poses de main sans dupliquer le squelette.
+      if (typeof p.paintHand === "function") p.paintHand(C.g, key, J, p, skin.base);
+      else drawHand(C, key, J[2], d, p["thumb" + key.slice(3)] || th, skin);
       if (!handOnly && O.cuffs) {
         const n = [d[1], -d[0]], c = sub(J[2], mul(d, 7)), hwd = (aw[2] + 4) / 2 + 1;
         stroke(C, key + "cuff", P(null, "M", add(c, mul(n, hwd)), "L", sub(c, mul(n, hwd))), { sw: 2.2, r: 0.5, stroke: O.top === "dark" ? "#000" : INK });

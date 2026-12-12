@@ -22,21 +22,9 @@
       0,
       path("M-12 -36 H12 V-12 H36 V12 H12 V36 H-12 V12 H-36 V-12 H-12Z", Y, 4),
     );
-  const floor = (y = 1286) =>
-    line("M92 " + y + "q380 -3 815 0", 4) +
-    seq(14, (i) =>
-      line(
-        "M" +
-          (127 + 53 * i) +
-          " " +
-          (y + 11 + 10 * sin(3 * i)) +
-          "l" +
-          (22 + 14 * cos(i)) +
-          " 2",
-        2.4,
-        gray,
-      ),
-    );
+  // Les deux chaussures reposent sur le même plan de sol. Au lieu de
+  // déplacer tout le corps en respiration, on joue le sternum et les épaules.
+  const planted = (id, t, y) => y + 3 * cos((t + CAST[id].seed * 0.485) * 3);
   const shadow = (x, y, w) =>
     group(
       x,
@@ -50,25 +38,51 @@
   const wood = (x, y, w, h) =>
     paper7(x, y, w, h, light, 3, 3) + rect(x, y, w, h, hatch7);
   const wall = () =>
-    rect(54, 492, 952, 619, "#F0F0EB") +
-    seq(6, (i) => line("M" + (129 + 166 * i) + " 490v613", 2.5, "#D9D9D1")) +
-    wood(52, 1063, 961, 20) +
-    wood(52, 1090, 961, 5);
-  function cabinet(t) {
-    // Salle d'examen et petite plante devant le carreau central. Les silhouettes
-    // occupent les zones calmes du papier, les gris sont réservés au second plan.
+    rect(-510, -50, 2110, 1170, "#F0F0EB") +
+    seq(14, (i) => line("M" + (-480 + i * 156) + " -50v1140", 2.5, "#D9D9D1")) +
+    wood(-490, 330, 2080, 31) +
+    wood(-490, 1063, 2080, 23) +
+    wood(-490, 1090, 2080, 10) +
+    rect(-510, 1102, 2110, 901, P) +
+    seq(11, (i) =>
+      line(
+        "M" + (-175 + 140 * i) + " 1102l" + 300 * (i - 5) + " 850",
+        2.5,
+        "#D1D1CB",
+      ),
+    ) +
+    seq(5, (i) =>
+      line(
+        "M-505 " + (1153 + i * 56 + i * i * 24) + "q804 -3 2100 0",
+        2.1,
+        "#D1D1CB",
+      ),
+    );
+  function cabinet(t, phone = false) {
     return group(
       0,
       0,
       1,
       0,
       wall() +
-        paper7(96, 581, 174, 217, W, 3) +
-        rect(107, 592, 154, 199, light, 2) +
-        path("M108 720L207 594H253L108 776Z M118 789L260 614V629L131 789Z", W) +
-        rect(187, 591, 10, 199, W, 2) +
-        rect(107, 689, 154, 9, W, 2) +
-        wood(84, 795, 199, 13) +
+        group(
+          517,
+          355,
+          phone ? 0 : 1,
+          0.75 * sin(t * 2.7),
+          line("M0 -482L1 126", 5) +
+            paper7(-31, 116, 62, 33, P, 4) +
+            disc(0, 177, 28, Y, 4) +
+            path("M-92 185Q-73 135 0 134Q75 134 92 185Z", W, 4) +
+            path("M-90 184Q-78 147 -5 134Q-49 146 -51 185Z", hatch7) +
+            paper7(-96, 181, 192, 9, W, 3, 3),
+        ) +
+        paper7(-5, 408, 281, 390, W, 3) +
+        rect(6, 419, 258, 370, light, 2) +
+        path("M7 724L201 420H255L7 788Z M38 787L263 451V482L57 787Z", W) +
+        paper7(126, 419, 12, 370, W, 2) +
+        paper7(5, 578, 259, 13, W, 2) +
+        wood(-18, 795, 309, 17) +
         group(
           205,
           800,
@@ -97,8 +111,8 @@
             path("M-35 -49h70l-9 47h-52Z", W, 4) +
             rect(-34, -43, 68, 11, Y, 2),
         ) +
-        wood(803, 602, 129, 196) +
-        paper7(814, 613, 107, 174, W, 3) +
+        wood(792, 574, 149, 224) +
+        paper7(803, 585, 127, 202, W, 3) +
         cross(867, 667, 0.92) +
         seq(4, (i) =>
           line("M830 " + (723 + i * 14) + "h" + (70 - (i % 3) * 9), 3, gray),
@@ -128,24 +142,44 @@
       0.72,
     );
   }
+  // L'axe entre les yeux permet de retrouver exactement les oreilles quand
+  // l'acteur penche la tête, y compris au moment où il se redresse.
+  function earOf(person, side) {
+    const [[a, b], [c, d]] = person.eyes;
+    const dx = (c - a) / 44,
+      dy = (d - b) / 44;
+    return [
+      person.head[0] + side * 55 * dx - 9 * dy,
+      person.head[1] + side * 55 * dy + 9 * dx,
+    ];
+  }
   function scope(doctor, pulseK) {
+    const [ex, ey] = earOf(doctor, -1),
+      [fx, fy] = earOf(doctor, 1);
     const [x, y] = doctor.head,
       [a, b] = doctor.handR,
       X = x + 1,
-      Y = y + 179;
-    // Deux branches métalliques partent des oreilles. La lyre et la tubulure
-    // bougent avec la tête et avec le poignet, même pendant le retrait.
-    const wire = `M${x - 86} ${y + 26} Q${x - 104} ${y + 141} ${X} ${Y} Q${x + 112} ${y + 134} ${x + 85} ${y + 20}`;
-    const tube = `M${X} ${Y} C${x + 32} ${Y + 139} ${a + 41} ${Y + 191} ${a} ${b}`;
+      B = y + 165;
+    const wire = `M${fx} ${fy} Q${fx - 16} ${y + 129} ${X} ${B} Q${ex + 14} ${y + 132} ${ex} ${ey}`;
+    const tube = `M${X} ${B} C${x + 17} ${B + 158} ${a + 41} ${B + 217} ${a - 3} ${b + 6}`;
     return (
       line(wire, 10) +
       line(wire, 4, gray) +
-      disc(x - 86, y + 26, 7, I) +
-      disc(x + 85, y + 20, 7, I) +
-      line(tube, 11) +
-      line(tube, 3, "#6E6E6A") +
-      disc(a - 11, b - 6, 20 + 3 * pulseK, W, 5) +
-      disc(a - 11, b - 6, 12, Y, 2.5)
+      disc(ex, ey, 7, I) +
+      disc(fx, fy, 7, I) +
+      line(tube, 10) +
+      line(tube, 2, "#6E6E6A") +
+      disc(a - 20, b - 3, 22, light, 4.5) +
+      disc(a - 20, b - 3, 13, Y, 2.5) +
+      group(
+        a - 20,
+        b - 3,
+        1,
+        0,
+        disc(0, 0, 25 + pulseK * 7, "none", 2.5),
+        pulseK,
+      ) +
+      doctor.layer("handR")
     );
   }
   function auscultation(t) {
@@ -156,20 +190,29 @@
       contact = go - off;
     const inhale = ease(t, 22.26, 0.59) - ease(t, 23.07, 0.75);
     const nod = pulse(t, 24.01, 0.5);
-    const patient = play7("PAT1", t, 370, 695, 1.53, 1, {
-      ...Persona.Pose.sitEdge34,
-      torsoLean: 6 - 7 * go + 2 * off,
-      headTilt: 1 - 9 * inhale + 4 * pulse(t, 24.39, 0.53),
-      look2: [0.78, -0.34 + 0.4 * go],
-      expr: t < 22.21 ? "worried" : t < 24.16 ? "calm" : "smile",
-      talk: 0.45 * inhale,
-      blink: inhale * 0.84 + 0.9 * pulse(t, 24.14, 0.16),
-      armR: [3 + 6 * contact, 34 + 9 * contact],
-      armL: [18, 27],
-      lift: 5 * inhale,
-    });
-    const sx = 671 + 58 * (1 - ease(t, 21.02, 0.54)),
-      sy = 722,
+    const patient = play7(
+      "PAT1",
+      t,
+      370,
+      planted("PAT1", t, 1284 - 363 * 1.53),
+      1.53,
+      1,
+      {
+        ...Persona.Pose.sitEdge34,
+        torsoLean: 6 - 7 * go + 2 * off - 2 * inhale,
+        headTilt: 1 - 9 * inhale + 4 * pulse(t, 24.39, 0.53),
+        look2: [0.78, -0.34 + 0.4 * go],
+        expr: t < 22.21 ? "worried" : t < 24.16 ? "calm" : "smile",
+        talk: 0.45 * inhale,
+        blink: inhale * 0.84 + 0.9 * pulse(t, 24.14, 0.16),
+        armR: [3 + 6 * contact, 34 + 9 * contact],
+        armL: [18, 27],
+        legL: [84, -84],
+        legR: [82.1, -97.1],
+      },
+    );
+    const sx = 665,
+      sy = planted("MED", t, 1284 - 363 * 1.55),
       s = 1.55;
     const doctor = play7("MED", t, sx, sy, s, -1, {
       expr: t < 21.52 || t > 24 ? "smile" : "focused",
@@ -178,50 +221,57 @@
         sx,
         sy,
         s,
-        move(586, patient.chest[0] + 37, contact),
-        move(1002, patient.chest[1] - 2, contact),
+        move(550, patient.chest[0] + 32, contact),
+        move(1014, patient.chest[1] + 2, contact),
       ),
       bendR: 1,
       armL: [-4 - 10 * contact, 30 + 17 * contact],
-      torsoLean: 1 + 9 * contact,
+      torsoLean: -2 + 11 * contact,
       headTilt: 6 * contact + 9 * nod,
       talk: chat(t, 21.11, 0.6) + chat(t, 24.14, 0.66),
       look2: [0.69, 0.2 + 0.65 * contact - 0.33 * inhale],
     });
-    const legs = seq(2, (i) => paper7(170 + i * 194, 1111, 24, 168, light, 4));
+    const legs = seq(2, (i) => paper7(170 + i * 194, 1209, 24, 74, light, 4));
     const bench =
       legs +
-      paper7(142, 1081, 286, 42, W, 4) +
-      rect(149, 1087, 271, 29, H) +
-      paper7(121, 1030, 322, 62, W, 5, 21) +
-      line("M141 1070q125 5 282 0", 3, gray);
+      paper7(142, 1172, 286, 42, W, 4) +
+      rect(149, 1178, 271, 29, H) +
+      paper7(121, 1128, 322, 62, W, 5, 21) +
+      line("M141 1168q125 5 282 0", 3, gray);
     const room =
       cabinet(t) +
-      floor() +
+      shadow(474, 1283, 79) +
       shadow(648, 1289, 137) +
       shadow(332, 1292, 187) +
       bench +
       patient.svg +
       doctor.svg +
       scope(doctor, pulse(t, 22.33, 0.18) + pulse(t, 23.07, 0.18)) +
-      ticks(502, 883, 0.46 * pulse(t, 22.33, 0.49), 10);
+      ticks(487, 945, 0.46 * pulse(t, 22.33, 0.49), 10);
     // Lent resserrement sur l'écoute, relâché sur le sourire qui suit.
-    return box("aus", cam(495, 858, 1 + 0.105 * go - 0.08 * off, 0, room));
+    return cam(496, 913, 0.952 + 0.041 * go - 0.034 * off, 0, room);
   }
   const desk = (y = 1077) =>
-    paper7(119, y + 21, 795, 314, W, 5, 6) +
-    rect(125, y + 39, 783, 19, H) +
-    line(`M146 ${y + 175}h739`, 3, gray) +
-    paper7(88, y, 854, 38, light, 5, 9) +
-    line(`M111 ${y + 14}q340 4 800 0`, 3, gray) +
-    seq(2, (i) => wood(138 + 712 * i, y + 40, 26, 284)) +
     group(
       0,
       y,
       1,
       0,
-      line("M185 54Q352 58 832 54 M198 212Q618 207 823 212", 2.5, gray) +
-        seq(3, (i) => line("M" + (217 + 272 * i) + " 57v151", 2, light)),
+      paper7(-85, 22, 1240, 965, light, 5, 6) +
+        rect(-85, 39, 1240, 22, H) +
+        paper7(-108, 0, 1285, 38, P, 5, 9) +
+        line("M-70 14q670 4 1200 0", 3, gray) +
+        seq(4, (i) =>
+          group(
+            -41 + i * 294,
+            78,
+            1,
+            0,
+            paper7(0, 0, 269, 824, P, 3) +
+              line("M16 806V17H252", 3, gray) +
+              path("M0 0H268L252 16H16V804L0 824Z", hatch7),
+          ),
+        ),
     );
   function offer(t) {
     // b7a · 25,19. Il cherche ses mots, regarde la carte, puis lève la feuille.
@@ -242,8 +292,8 @@
         289,
         769,
         1.98,
-        450 + 38 * give,
-        1055 - 74 * open + 18 * give - 8 * lift,
+        475 + 27 * give,
+        1055 - 55 * open + 14 * give - 11 * lift,
       ),
       bendR: 1,
       armL: [-7, 17],
@@ -260,7 +310,7 @@
     const [hx, hy] = patient.handR;
     // L'angle de la carte se stabilise quand le bord vient toucher le bureau.
     const a = move(-8, 4, give) + 1.2 * sin(4 * t),
-      w = 0.88 + 0.1 * lift;
+      w = 0.83 + 0.07 * lift;
     // Projection orthographique du volet mobile, avec une ombre au pli.
     const plan = map7(0, 0, 1, 0, ease(t, 27.46, 0.67), 0),
       side = cos(PI * open);
@@ -306,15 +356,12 @@
       box("plan", map, 95, 536, 830, 549) +
       patient.layer("handR") +
       ticks(813, 621, 0.57 * surprise, 17);
-    return box(
-      "offer",
-      cam(
-        503,
-        847,
-        1.004 + 0.08 * read - 0.06 * give + 0.035 * surprise,
-        0,
-        scene,
-      ),
+    return cam(
+      509,
+      880,
+      0.904 + 0.043 * read - 0.031 * give + 0.024 * surprise,
+      0,
+      scene,
     );
   }
 
@@ -330,27 +377,69 @@
         disc(0, 59, 39, W, 4) +
         cross(0, 60, 0.75),
     );
-  function receiver(person, dir, k) {
-    const [x, y] = person.handL;
-    return group(
-      x,
-      y,
+  // Le combiné se lève le long de la joue. Deux formes de manche
+  // se recouvrent au coude pour permettre la flexion sans étranglement.
+  function call(t, id, x, d, k) {
+    const med = id === "MED",
+      s = 1.84;
+    const person = play7(id, t, x, 806, s, d, {
+      expr: "smile",
+      look2: [0.19, 0.25],
+      torsoLean: 1,
+      headTilt: -5 * k - 4 * pulse(t, 33.03, 0.37),
+      talk: med ? chat(t, 32.88, 0.77) : 0,
+      hide: ["armL"],
+      armR: [3 + 3 * k, 6 + 3 * k],
+    });
+    const [ex, ey] = earOf(person, -1),
+      [sx, sy] = person.shoulderL;
+    // Axe local vers l'interlocuteur. Le bout écouteur vient exactement
+    // se caler sur l'oreille. Un léger arc à l'extérieur évite les lunettes.
+    const hx = (ex - sx) * d - 23 - 26 * (1 - k) - 22 * sin(PI * k),
+      hy = ey - sy + 67 + 137 * (1 - k);
+    const dist = Math.hypot(hx, hy),
+      half = dist * 0.5;
+    const aft = Math.sqrt(Math.max(0, (81 + 24 * k) ** 2 - half * half));
+    const ax = hx * 0.5 + (hy / dist) * aft,
+      ay = hy * 0.5 - (hx / dist) * aft;
+    const arm = `M0 0 L${ax} ${ay} L${hx} ${hy + 8}`;
+    const sleeve =
+      line(arm, 51, I) +
+      line(arm, 42, med ? W : "#CFCECA") +
+      (med ? "" : line(arm, 42, hatch7));
+    const handle = group(
+      hx,
+      hy,
       1,
-      (dir === 1 ? 22 : -22) * (1 - k),
-      group(
-        0,
-        0,
-        `${dir} 1`,
-        0,
+      -17 * (1 - k),
+      path(
+        "M-13 -81 Q-28 -49 -12 23 Q3 68 45 82 Q63 89 72 56 L74 45 Q74 37 63 36 L39 39 Q33 41 33 49 Q15 34 10 -6 Q3 -32 8 -53 L28 -49 Q41 -45 39 -80 Q33 -92 -13 -81Z",
+        I,
+        4,
+      ) +
+        line("M-8 -63Q-14 -39 -9 -27 M48 47L59 45", 3, light) +
         path(
-          "M-22 -83 Q-29 -17 -14 24 L16 89 Q28 100 48 78 L53 60 Q51 47 20 52 Q-2 17 9 -49 Q48 -40 39 -80 Q33 -97 -22 -83Z",
-          I,
+          "M-22 13 Q-33 -12 -15 -19 L9 -21 Q20 -25 23 -16 L23 -10 Q29 -4 23 4 Q26 13 13 17 Q0 26 -18 21Z",
+          W,
           4,
         ) +
-          line("M-13 -67q-5 25 -2 43M31 63l6 -6", 4, light) +
-          path("M-19 -9 q26 -14 29 1 q0 20 -29 25 q-19 -5 -11 -17Z", W, 4),
+        line("M22 -10L6 -7 M23 3L6 5 M-24 0Q-16 -8 -9 -5", 2.5),
+    );
+    const cord = group(
+      hx + 50 + 15 * (1 - k),
+      hy + 65 - 13 * (1 - k),
+      1,
+      0,
+      line(
+        "M0 0 " +
+          seq(
+            47,
+            (i) => "q-15 17 0 " + (21 + 2 * sin(t * 12 + i)) + " q18 6 0 -6 ",
+          ),
+        3.5,
       ),
     );
+    return person.svg + group(sx, sy, `${d} 1`, 0, sleeve + cord + handle);
   }
   function promises(t) {
     // b8 · projection au conditionnel. Bulle reliée au cabinet, deux coups de
@@ -360,7 +449,8 @@
     const work = play7("MED", t, 747, 811, 2.1, -1, {
       look2: [0.78, -0.31],
       expr: "smile",
-      armR: [32 + 34 * arrival, 61 + 17 * arrival],
+      reachR: at(747, 811, 2.1, 541 - 49 * arrival, 1047 - 51 * arrival),
+      bendR: 1,
       talk: chat(t, 30.42, 1.26),
       headTilt: 6 * pulse(t, 30.95, 0.49),
       armL: [-4, 9],
@@ -370,7 +460,7 @@
       "MED",
       t,
       471 + 118 * (1 - arrival),
-      814 - 9 * sin(2 * PI * arrival) ** 2,
+      planted("MED", t, 814),
       1.07,
       -1,
       {
@@ -400,7 +490,7 @@
       0,
       cabinet(t) +
         work.svg +
-        desk() +
+        desk(1118) +
         disc(623, 863, 12 * bubble, W, 3) +
         group(0, 0, 1, 0, disc(603, 834, 17 * bubble, W, 4)) +
         group(
@@ -419,10 +509,11 @@
                 door +
                   doctor.svg +
                   bag(
-                    doctor.handL[0] - 22,
-                    doctor.handL[1] + 14,
-                    3 * sin(t * 9),
+                    doctor.handL[0] - 14,
+                    doctor.handL[1] + 17,
+                    4 * sin(t * 9) * (1 - arrival),
                   ) +
+                  doctor.layer("handL") +
                   ticks(329, 766, 0.6 * knock, -24),
                 128,
                 621,
@@ -433,56 +524,17 @@
           ),
         ),
     );
-    if (t < 32.45) return box("knock", panel);
+    if (t < 32.45) return cam(524, 896, 0.876, 0, panel);
     const answer = ease(t, 32.46, 0.34),
       listen = ease(t, 32.56, 0.38);
-    const call = (id, x, d, k) => {
-      const person = play7(id, t, x, 816, 1.94, d, {
-        expr: "smile",
-        look2: [0.1, 0.37],
-        torsoLean: 1,
-        headTilt: 6 * k + 4 * pulse(t, 33.03, 0.37),
-        talk: id === "MED" ? chat(t, 32.88, 0.77) : 0,
-        reachL: [-d * (82 - 10 * k + 13 * sin(PI * k)), -194 - 132 * k],
-        bendL: -1,
-        armR: [4 + 4 * k, 6 + 5 * k],
-      });
-      const [a, b] = person.handL;
-      return (
-        person.svg +
-        group(
-          a,
-          b + 77,
-          1,
-          0,
-          line(
-            "M0 0 " +
-              seq(
-                26,
-                (i) =>
-                  "q-15 17 0 " + (21 + 2 * sin(t * 12 + i)) + " q18 6 0 -6 ",
-              ),
-            4,
-          ),
-        ) +
-        receiver(person, d, k)
-      );
-    };
-    return box(
-      "phone",
-      paper7(95, 593, 855, 691, W, 4, 92) +
-        box(
-          "sides",
-          line("M543 593L506 1288", 5, gray) +
-            call("PAT1", 337, 1, listen) +
-            call("MED", 709, -1, answer) +
-            ticks(515, 748, 0.61 * pulse(t, 32.69, 0.49), 0),
-          97,
-          596,
-          851,
-          687,
-          89,
-        ),
+    // Même plafond et plinthes de part et d'autre du raccord téléphone.
+    return (
+      cabinet(t, true) +
+      path("M566 0L490 1850", W, 20, W) +
+      line("M566 0L490 1850", 4, gray) +
+      call(t, "PAT1", 357, 1, listen) +
+      call(t, "MED", 695, -1, answer) +
+      ticks(518, 744, 0.51 * pulse(t, 32.69, 0.49), 0)
     );
   }
   const signature =
@@ -515,7 +567,7 @@
       torsoLean: 4 + 6 * ready,
       headTilt: -7 + 21 * wait,
       look2: [0.78, -0.36 + 1.24 * wait],
-      reachR: at(242, 815, 1.56, 383 + 52 * ready, 989 + 33 * ready),
+      reachR: at(242, 815, 1.56, 415 + 29 * ready, 991 + 31 * ready),
       bendR: 1,
     });
     const med = play7("MED", t, 799, 788, 1.65, -1, {
@@ -526,9 +578,9 @@
     });
     const zoom = ease(t, 35.24, 0.39);
     const table =
-      desk(1041) +
-      path("M128 988 H900 L956 1101H82Z", W, 4) +
-      line("M100 1108H951", 4, gray) +
+      desk(1068) +
+      path("M-65 988 H1131 L1177 1101H-108Z", W, 4) +
+      line("M-100 1108H1164", 4, gray) +
       path("M351 1000 L613 992 L710 1079 L317 1086Z", P, 4) +
       line(
         "M395 1015 L562 1010 M391 1028 L590 1025 M398 1041 L538 1039 M376 1056 H483",
@@ -574,13 +626,13 @@
         hx,
         hy,
         1,
-        -17 - 7 * ready,
-        paper7(-6, -82, 12, 105, I, 2) +
+        10 + 13 * ready,
+        path("M-6 23V-78Q0 -90 6 -78V23Z", I, 3, W) +
           rect(-5, -52, 10, 7, Y) +
           path("M-6 24L0 41L6 24Z", Y, 2),
       ) +
       patient.layer("handR");
-    if (t < 35.6) return box("law", cam(519, 1051, 1 + zoom * 1.52, 0, scene));
+    if (t < 35.6) return cam(519, 1051, 0.84 + zoom * 0.3, 0, scene);
 
     // Raccord dans l'axe du contrat. La pointe suit la longueur réelle de la
     // signature, avec un unique aller-retour du poignet pour le paraphe.
@@ -588,25 +640,40 @@
       tip = tipPath.getPointAtLength(p * length);
     const leave = ease(t, 36.46, 0.42);
     const seal = spring(t, 36.79, 0.37);
+    // Gros plan vu du dessus. Le pouce et l'index passent devant le
+    // corps du stylo. La plume reste visible jusqu'au dernier trait.
     const pen = group(
-      tip.x + 163 * leave,
-      tip.y - 172 * leave,
+      tip.x + 396 * leave,
+      tip.y - 49 * leave,
       1,
-      -29 + 5 * sin(27 * t),
-      path("M30 -22L597 448L497 567L15 85Z", light, 5) +
-        path("M30 -22L597 448L497 567L15 85Z", H) +
+      2 * sin(31 * t),
+      path("M104 -57L819 221L773 401L69 53Z", light, 5) +
+        path("M104 -57L819 221L773 401L69 53Z", H) +
         path(
-          "M0 -100 Q104 -135 133 -67L150 12Q161 64 68 75L9 54L-38 -3Z",
+          "M72 -85Q129 -89 176 -15L121 72 Q48 59 37 27 Q20 25 15 13 Q11 -8 34 -35Z",
           W,
-          6,
+          5,
         ) +
-        path("M0 0L-15 -51H15Z", Y, 5) +
-        rect(-13, -250, 26, 202, I, 4, 11) +
-        rect(-14, -95, 28, 12, Y) +
-        line("M-4 -224V-142", 4, gray) +
-        path("M44 -43 Q-6 -23 -25 -51 Q-46 -95 40 -99 Q102 -95 117 -41", W, 6) +
-        line("M-8 -79 Q-23 -61 -9 -58", 3, gray),
-      1 - leave,
+        line("M66 31Q39 34 35 14 M48 5Q60 16 81 12", 3, gray) +
+        group(
+          0,
+          0,
+          1,
+          29 + 3 * sin(24 * t),
+          path("M0 0L-14 -33L-10 -52H10L14 -33Z", Y, 4) +
+            line("M0 -3V-25", 3) +
+            disc(0, -26, 3, I) +
+            rect(-12, -255, 24, 209, I, 4, 9) +
+            rect(-12, -136, 24, 10, Y) +
+            line("M-5 -230V-153", 3.5, gray),
+        ) +
+        path(
+          "M128 -62Q99 -99 61 -97Q32 -97 16 -75L6 -52Q-1 -36 14 -33Q30 -31 39 -48L51 -58Q81 -44 93 -33",
+          W,
+          5,
+        ) +
+        path("M100 -23Q68 -39 46 -42Q23 -42 20 -29Q16 -18 38 -12L77 1", W, 5) +
+        line("M28 -22Q37 -18 41 -25 M12 -41Q18 -50 12 -52", 2, gray),
     );
     const doc =
       paper7(-330, -310, 660, 619, W, 6) +
@@ -629,15 +696,18 @@
           disc(0, 0, 58, "none", 3) +
           type("§", 0, 28, 86, I, 99, "Kalam", 700),
       );
-    return box(
-      "paper",
+    return (
+      rect(-500, -50, 2100, 2150, light) +
+      seq(9, (i) =>
+        line("M-415 " + (-34 + 235 * i) + "l2300 107", 3, "#CECEC7"),
+      ) +
       group(
         531,
         941,
-        1.09 + 0.2 * (1 - out(t, 35.6, 0.48)) + 0.042 * pulse(t, 36.76, 0.22),
+        0.968 + 0.12 * (1 - out(t, 35.6, 0.48)) + 0.042 * pulse(t, 36.76, 0.22),
         -3 + 1.4 * leave,
         doc,
-      ),
+      )
     );
   }
   window.pact7 = (t) =>

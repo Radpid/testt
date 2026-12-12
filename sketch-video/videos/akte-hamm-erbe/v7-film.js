@@ -57,9 +57,9 @@ function subtitles(st, t) {
     k.dir = /^15 janvier/.test(k.innerText) ? "ltr" : k.dir;
     for (const word of k.querySelectorAll(".w"))
       if (/^2,3/.test(word.innerText)) word.dir = "ltr";
-    c.style.fontSize = "62px";
+    c.style.fontSize = "70px";
     const width = k.scrollWidth;
-    c.style.fontSize = Math.min(62, Math.floor((62 * 675) / width)) + "px";
+    c.style.fontSize = Math.min(70, Math.floor((70 * 673) / width)) + "px";
   }
   c.style.visibility =
     (t > 42.23 && t < 44.88) || t > 89.05 ? "hidden" : "visible";
@@ -115,8 +115,8 @@ function banner7(t) {
   if (j < 0) return "";
   const [a, txt] = labels7[j],
     ar = /[ء-ي]/.test(txt),
-    size = ar ? 69 : 68;
-  metrics.font = ar ? "400 69px Lalezar" : "700 68px Kalam";
+    size = ar ? 76 : 74;
+  metrics.font = ar ? "400 76px Lalezar" : "700 74px Kalam";
   const w = Math.min(785, Math.max(238, metrics.measureText(txt).width + 100));
   const k = out(t, a, 0.195);
   return group(
@@ -126,7 +126,7 @@ function banner7(t) {
     0,
     tag7(
       529,
-      397 + 20 * (1 - k),
+      304 + 20 * (1 - k),
       txt,
       size,
       w,
@@ -136,42 +136,56 @@ function banner7(t) {
     0.29 + 0.71 * k,
   );
 }
+// Composition verticale de la V8. La scène continue derrière les légendes.
+// Le centre optique est exprimé dans les coordonnées des décors Persona.
 function framed7(art, t) {
-  const d = "M66 534L988 532L989 1322L66 1324Z";
-  // L’objectif va chercher le regard avant le geste. Il ne cadre jamais hors du décor.
-  if (t >= 5.55 && t < 8.095)
-    art = cam(509, 881, 1 + 0.083 * ease(t, 6.52, 1.52), 0, art);
-  if (t >= 8.095 && t < 13.5)
-    art = cam(
-      392,
-      800,
-      1 + 0.152 * (ease(t, 9.12, 0.96) - ease(t, 11.44, 0.77)),
-      0,
-      art,
-    );
-  if (t >= 13.5 && t < 17.404)
-    art = cam(465, 892, 1 + 0.127 * ease(t, 15.2, 1.95), 0, art);
-  if (t >= 17.404 && t < 21.03)
-    art = cam(520, 831, 1 + 0.087 * ease(t, 18.16, 2.42), 0, art);
-  if (t >= 25.19 && t < 30.34)
-    art = cam(542, 884, 1 + 0.092 * ease(t, 27.23, 1.95), 0, art);
-  if (t >= 51.51 && t < 55.04)
-    art = cam(710, 943, 1 + 0.124 * ease(t, 53.8, 0.88), 0, art);
-  if (t >= 62.44 && t < 66.86)
-    art = cam(
-      499,
-      1100,
-      1 + 0.117 * (ease(t, 63.4, 0.74) - ease(t, 64.7, 0.73)),
-      0,
-      art,
-    );
-  const plate =
-    group(8, 10, 1, 0, path(d, I), 0.17) +
-    path(d, P) +
-    clip7("vignette", d, art) +
-    line(d, 4.2) +
-    group(-2, 3, 1, 0.05, line(d, 1.5));
-  return cam(528, 928, 1.115, 0, plate) + banner7(t);
+  let k = 1.37,
+    x = 525,
+    y = 925;
+  // La silhouette en pied dispose d'un peu d'air avant le geste au portail.
+  if (t < 8.095) {
+    k = 1.28 + 0.132 * ease(t, 6.11, 1.6);
+    x = 478 + 29 * ease(t, 5.55, 1.53);
+  } else if (t < 13.46) {
+    k = 1.38 + 0.104 * (ease(t, 9.34, 0.9) - ease(t, 11.44, 0.68));
+    x = 500;
+  } else if (t < 17.404) {
+    k = 1.335 + 0.054 * ease(t, 15.03, 1.67);
+    x = 537;
+  } else if (t < 21.03) {
+    k = 1.58 + 0.18 * ease(t, 18.3, 1.71);
+    x = 532;
+    y = 933;
+  } else if (t < 25.19) {
+    k = 1.324 + 0.089 * (ease(t, 21.79, 0.93) - ease(t, 23.61, 0.71));
+    y = 901;
+  } else if (t < 32.45) {
+    k = 1.392;
+    y = 856;
+  } else if (t < 33.65) {
+    k = 1.304;
+    y = 920;
+  } else if (t < 35.6) {
+    y = 861;
+    k = 1.382;
+  } else if (t < 37.53) {
+    k = 1.32;
+  } else if (t < 44.88) {
+    k = 1.339;
+  } else if (t >= 72.7 && t < 76.22) {
+    k = 1.277;
+    y = 888;
+  } else if (t >= 76.22 && t < 80.03) {
+    k = 1.317;
+    y = 931;
+  } else if (t >= 80.03 && t < 82.52) k = 1.248;
+  else if (t >= 82.52) {
+    k = 1.184;
+    y = 904;
+  }
+
+  const image = group(535, 945, k, 0, group(-x, -y, 1, 0, art));
+  return image + banner7(t);
 }
 function frame7(t) {
   if (t < 5.55) return hybrid7(t);
@@ -191,21 +205,21 @@ function frame7(t) {
   if (t < 88.97) return shot;
   const z = ease(t, 88.97, 0.41);
   // Raccord à la première image du Reel sous le dernier mot.
-  const k = -194 + 1320 * z;
+  const k = -228 + 1372 * z;
   return (
     shot +
     clip7(
       "loop",
-      "M-10 288H" + k + "l165 1185H-10Z",
-      rect(-15, 288, 1110, 1194, P) + hybrid7(0),
+      "M-20 -20H" + k + "l200 1990H-20Z",
+      rect(-30, -20, 1150, 2010, P) + hybrid7(0),
     ) +
-    line("M" + k + " 288l165 1185", 43, I) +
-    line("M" + k + " 288l165 1185", 31, Y)
+    line("M" + k + " -20l200 1990", 43, I) +
+    line("M" + k + " -20l200 1990", 31, Y)
   );
 }
 window.SV_BUILD = async (sv) => {
   await Promise.all(
-    ['700 62px "Plex Arabic"', "700 72px Kalam", "68px Lalezar"].map((f) =>
+    ['700 70px "Plex Arabic"', "700 72px Kalam", "68px Lalezar"].map((f) =>
       document.fonts.load(f, "123 مريض"),
     ),
   );

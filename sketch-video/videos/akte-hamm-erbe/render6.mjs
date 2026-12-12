@@ -103,18 +103,18 @@ try {
       throw Error("Contrôle des sous-titres ou du rendu en échec");
   } else if (cover) {
     await page.screenshot({
-      path: hybrid ? "out/AKTE10-v7-cover.png" : "out/AKTE10-cover.png",
+      path: hybrid ? "out/AKTE10-v8-cover.png" : "out/AKTE10-cover.png",
     });
     await page.screenshot({
       clip: { x: 0, y: 240, width: 1080, height: 1440 },
-      path: hybrid ? "out/AKTE10-v7-grid.png" : "out/AKTE10-grid.png",
+      path: hybrid ? "out/AKTE10-v8-grid.png" : "out/AKTE10-grid.png",
     });
   } else {
     const [
       from = "0",
       to = String(duration),
       name = hybrid
-        ? "AKTE10-v7"
+        ? "AKTE10-v8"
         : hook
           ? "Choix-" + hook
           : short

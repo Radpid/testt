@@ -1,19 +1,9 @@
-// AKTE 10 • b15 à b18. La même feuille change de fonction à chaque coupe.
-// Dans cette séquence, le temps est celui du master, sans réinterprétation du débit.
+// AKTE 10 · b15 à b18. Le temps est celui du master, sans réinterprétation du débit.
 (() => {
   const pew = "#E9E9E4",
     edge = "#8A8A85",
     faint = "#D9D9D1";
-  const unit = (id, d, svg) =>
-    '<clipPath id="j7-' +
-    id +
-    '">' +
-    path(d) +
-    '</clipPath><g clip-path="url(#j7-' +
-    id +
-    ')">' +
-    svg +
-    "</g>";
+  const unit = (id, d, svg) => clip7("justice-" + id, d, svg);
   const panel = (x, y, w, h) =>
     paper7(x, y, w, h, pew, 3, 3) + rect(x + 1, y + 1, w - 2, h - 2, hatch7);
   const arc = (x, y, w, h, sw, c) =>
@@ -22,6 +12,79 @@
       sw,
       c,
     );
+  // Bras projetés dans le plan de la caméra. Chaque coude suit une trajectoire
+  // continue. Le raccourci de chaque os est indépendant. Le poignet se trouve
+  // dix unités avant la paume dans le repère de Persona. Le costume, la main et
+  // la manche sont dessinés par le même modèle, y compris au-dessus du papier.
+  function player(who, t, x, y, s, face, o) {
+    const base = play7(who, t, x, y, s, face, { ...o, hide: ["armL", "armR"] });
+    const k = t + CAST[who].seed * 0.485,
+      lean = (o.torsoLean || 0) + 0.64 * cos(k * 2.7);
+    function pose(side, ex, ey, hx, hy) {
+      const [sx, sy] = base["shoulder" + side];
+      const a = (Math.atan2(face * (ex - sx), ey - sy) * 180) / PI;
+      const b = (Math.atan2(face * (hx - ex), hy - ey) * 180) / PI;
+      const armLen = [
+        Math.hypot(ex - sx, ey - sy) / s / 58,
+        (Math.hypot(hx - ex, hy - ey) / s - 10) / 54,
+      ];
+      const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      const p = {
+        ...CAST[who],
+        ...o,
+        view: o.view || "three-quarter",
+        facing: face,
+        torsoLean: lean,
+        armLen,
+        ["arm" + side]: [a + lean, b - a],
+      };
+      function layer(part) {
+        Persona.person(g, {
+          ...p,
+          paintHand: window.paintHand8,
+          ["gesture" + side]: "paper",
+          only: part + side,
+        });
+        return group(x, y + 363 * s - 3 * cos(3 * k), s, 0, g.innerHTML);
+      }
+      return { arm: layer("arm"), hand: () => layer("hand") };
+    }
+    // Quand l'avant-bras passe du dessin au corps, conserver le coude
+    // du même côté de l'axe épaule-paume pour éviter un retournement.
+    function bend(side, hx, hy, k) {
+      const [x, y] = base["shoulder" + side];
+      return pose(
+        side,
+        (x + hx) / 2 - k * (hy - y),
+        (y + hy) / 2 + k * (hx - x),
+        hx,
+        hy,
+      );
+    }
+    return { ...base, pose, bend };
+  }
+  function floor(y) {
+    return group(
+      0,
+      0,
+      1,
+      0,
+      rect(-440, y, 2000, 1100, P) +
+        seq(17, (i) =>
+          line(
+            "M" + (-430 + 120 * i) + " " + y + "l" + (i - 8) * 139 + " 800",
+            2.4,
+            faint,
+          ),
+        ) +
+        seq(6, (i) =>
+          line("M-440 " + (y + 24 + 32 * i + 19 * i * i) + "h2000", 2.8, faint),
+        ) +
+        panel(-440, y - 36, 2000, 28) +
+        paper7(-440, y - 10, 2000, 12, W, 2, 2),
+      0.87,
+    );
+  }
   // Même boiserie aux deux audiences, à deux distances différentes.
   function wall(x, y, w, h) {
     const column = (x) =>
@@ -44,7 +107,12 @@
       y,
       1,
       0,
-      seq(10, (i) => paper7(-610 + i * 128, 28, 117, h - 52, W, 2, 4)) +
+      seq(14, (i) => line("M" + (i * 134 - 812) + " -480V19", 3, faint)) +
+        panel(-900, -248, 1800, 26) +
+        panel(-900, -221, 1800, 11) +
+        seq(13, (i) => paper7(-782 + i * 126, h - 12, 115, 268, P, 2, 4)) +
+        floor(h + 272) +
+        seq(10, (i) => paper7(-610 + i * 128, 28, 117, h - 52, W, 2, 4)) +
         panel(-634, h - 34, 1268, 18) +
         panel(-634, h - 14, 1268, 9) +
         path("M-567 10Q-42 -37 567 10V27Q0 -11 -567 27Z", pew, 3) +
@@ -92,53 +160,58 @@
           : ""),
     );
   }
-  // b15. La juge lit, relève les yeux, lâche la page puis oppose ses deux bras.
-  // Les cordons suivent la barre en retard, les portraits réagissent au changement
-  // de niveau. La dernière impulsion appartient au patient, côté droit.
+  // b15. La juge tient le fléau à deux mains. Elle interrompt son regard
+  // vers le patient, appuie à gauche puis regarde les deux plateaux réagir.
+  // Les coudes prennent appui sur le bord arrière de la table.
   function reversal(t) {
     const read = ease(t, 59.22, 0.42),
-      drop = ease(t, 59.42, 0.51),
-      lift = ease(t, 59.72, 0.38);
+      lift = ease(t, 59.52, 0.38);
     const roll = spring(t, 59.99, 1.04),
       turn =
-        12 - 25 * roll + 1.6 * sin((t - 59.94) * 11) * pulse(t, 60.57, 0.79);
+        10 +
+        3 * lift -
+        26 * roll +
+        1.6 * sin((t - 59.94) * 11) * pulse(t, 60.57, 0.79);
     const angle = (turn * PI) / 180,
       right = ease(t, 61.76, 0.39),
       left = ease(t, 60.73, 0.27);
     const lean = -3 + 10 * read - 11 * roll + 6 * right;
     const px = 530,
-      py = 955 + 16 * (1 - lift) - 9 * pulse(t, 59.93, 0.36);
-    function grip(d) {
-      const x = d * (88 + 90 * lift);
-      const y = py + Math.tan(angle) * x * lift + 13 * (1 - lift);
-      return [x / 1.94, (y - 732 - 38 * (1 - drop)) / 1.94 - 363];
-    }
-    const judge = play7("JBGH", t, px, 732, 1.94, 1, {
+      py = 937;
+    const judge = player("JBGH", t, px, 747, 1.94, 1, {
       view: "front",
       expr: read > 0.7 ? "focused" : "neutral",
       blink: pulse(t, 59.39, 0.15) + pulse(t, 61.74, 0.17),
       look2: [read - 0.26 - 1.6 * left + 1.8 * right, 0.91 - 0.32 * read],
       torsoLean: lean * 0.4,
       headTilt: lean,
-      reachL: grip(-1),
-      reachR: grip(1),
-      bendR: 1,
-      bendL: -1,
     });
+    function grip(d) {
+      const x = d * (152 + 12 * lift);
+      return judge.pose(
+        d < 0 ? "L" : "R",
+        px + d * (98 + 7 * lift),
+        990 + 10 * d * sin(angle),
+        px + x * cos(angle),
+        py + x * sin(angle),
+      );
+    }
+    const l = grip(-1),
+      r = grip(1);
     const pivot = group(
       px,
       py,
       1,
       turn,
-      path("M-288 -6 Q0 -21 288 -6 L288 5 Q0 25 -288 5Z", pew, 5) +
-        line("M-262 0 Q0 -7 262 0", 3, edge) +
+      path("M-256 -6 Q0 -21 256 -6 L256 5 Q0 25 -256 5Z", pew, 5) +
+        line("M-242 0 Q0 -7 242 0", 3, edge) +
         disc(0, 0, 23, Y, 5) +
         disc(0, 0, 9, I),
     );
     function saucer(d) {
-      const x = px + d * 280 * cos(angle),
-        y = py + d * 280 * sin(angle);
-      const pendulum = lift * 6 * sin(10 * (t - 60)) * pulse(t, 59.92, 1.27);
+      const x = px + d * 247 * cos(angle),
+        y = py + d * 247 * sin(angle);
+      const pendulum = lift * 4 * sin(10 * (t - 60)) * pulse(t, 59.92, 1.27);
       const pat = d === 1;
       const act = pat ? right : left;
       const who = actor(pat ? "PAT1" : "MED", t, 0, 124, 0.89, -d, {
@@ -171,76 +244,87 @@
           ticks(d * 94, 73, 0.39 * act, 31 * d),
       );
     }
-    const desk = bench(530, 1016, 747, 316);
-    const page = group(
-      531 + 22 * drop,
-      934 + 273 * drop,
-      1 + 0.12 * drop,
-      -4 + 24 * drop,
-      paper7(-160, -73, 320, 182, W, 4, 8) +
-        rect(-62, -60, 125, 55, Y) +
-        type("BGH", 0, -16, 49, I, 103, "Kalam", 700) +
-        seq(3, (i) =>
-          line(
-            "M-116 " + (12 + i * 25) + "l" + (222 - 24 * (i % 2)) + " 2",
-            4,
-            edge,
-          ),
+    const desk =
+      path("M132 1001L924 996L1082 1279H-10Z", P, 4) +
+      seq(7, (i) =>
+        line(
+          "M" + (162 + i * 122) + " 1005l" + (i - 3) * 41 + " 271",
+          2,
+          faint,
         ),
-      1 - ease(t, 59.57, 0.29),
-    );
+      ) +
+      bench(530, 1278, 1120, 258) +
+      path("M350 1257Q406 1232 691 1241Q752 1262 682 1268H397Z", hatch7);
     return (
-      wall(530, 579, 740, 456) +
-      unit("judge", "M50 525H1010V1050H50Z", judge.svg) +
+      wall(530, 571, 681, 451) +
+      judge.svg +
       desk +
-      path("M507 1223 L519 917 L530 880 L542 917 L559 1223 Z", pew, 5) +
+      l.arm +
+      r.arm +
+      path("M507 1223 L519 902 L530 865 L542 902 L559 1223 Z", pew, 5) +
       line("M530 998V1224", 5, edge) +
       paper7(452, 1217, 156, 20, Y, 5, 5) +
       paper7(431, 1236, 198, 31, pew, 5, 6) +
       pivot +
       saucer(-1) +
       saucer(1) +
-      page +
-      judge.layer(["handL", "handR"])
+      l.hand() +
+      r.hand()
     );
   }
 
-  // b16. Raccord sur le regard du paysan. Il choisit le plan, ouvre le pli
-  // avec sa main droite, puis le glisse avec sa main gauche. Il suit le bord
-  // de l'enveloppe des yeux avant de rabattre le papier et de marquer le pli.
+  // b16. La main gauche saisit le bord du plan et accompagne la descente
+  // en remontant le long du papier. L'autre stabilise l'enveloppe, se place
+  // sur la pointe du rabat, le referme, presse et se retire après la prise.
   function choice(t) {
     const choose = ease(t, 62.94, 0.76),
-      open = ease(t, 62.49, 0.62),
       insert = ease(t, 63.85, 0.94);
     const close = ease(t, 64.99, 0.64),
-      press = pulse(t, 65.72, 0.47),
+      press = pulse(t, 65.62, 0.35),
       look = ease(t, 66, 0.66);
-    const x = 359 + 142 * choose + 27 * insert,
-      y = 1051 - 79 * choose + 209 * insert;
-    // La main quitte le plan, presse le cachet, puis revient reposer sur la table.
-    const free = ease(t, 65.75, 0.65);
-    const mx = x - 119 + 121 * close - 162 * free,
-      my = y + 14 - 87 * insert + 73 * close - 49 * free;
-    const rx = 699 - 16 * open - 42 * close + 101 * look,
-      ry = 1084 - 48 * open + 141 * close + 9 * press - 64 * look;
-    function reach(h, v) {
-      return [(h - 532) / 2.12, (v - 763) / 2.12 - 363];
-    }
-    const p = play7("PAT1", t, 532, 763, 2.12, 1, {
+    const free = ease(t, 65.88, 0.55),
+      grab = ease(t, 64.37, 0.57);
+    const x = 388 + 119 * choose + 25 * insert,
+      y = 1051 - 78 * choose + 208 * insert;
+    const angle = -11 * (1 - choose),
+      theta = (angle * PI) / 180;
+    const mx = x - 137 * cos(theta) - 15 * insert - 23 * free,
+      my =
+        y -
+        137 * sin(theta) +
+        39 * choose -
+        122 * insert +
+        37 * close +
+        6 * free;
+    const tip = 967 + 219 * close;
+    const rx = 687 - 116 * grab - 35 * close + 173 * free,
+      ry = 1086 - 92 * grab + 189 * close + 6 * press - 64 * free;
+    const p = player("PAT1", t, 532, 774, 2.24, 1, {
       view: "front",
       expr: look > 0.36 ? "calm" : "focused",
       look2: [
-        -0.87 + 0.8 * choose + 0.51 * close - 0.87 * look,
+        -0.87 + 0.8 * choose + 0.51 * grab - 0.48 * close - 0.65 * look,
         0.82 - 1.15 * look,
       ],
       headTilt: -9 + 12 * choose + 5 * press - 6 * look,
       torsoLean: -4 + 5 * choose + 3 * press,
       blink: pulse(t, 63.04, 0.17) + pulse(t, 65.85, 0.21),
-      reachL: reach(mx, my),
-      reachR: reach(rx, ry),
-      bendL: -1,
-      bendR: 1,
     });
+    const [sx, sy] = p.shoulderL;
+    const proj = 0.2 - 0.54 * choose - 0.03 * insert;
+    const l = p.pose(
+      "L",
+      (sx + mx) / 2 + proj * (my - sy),
+      (sy + my) / 2 - proj * (mx - sx),
+      mx,
+      my,
+    );
+    const r = p.bend(
+      "R",
+      rx,
+      ry,
+      -0.53 - 0.15 * grab + 0.51 * close - 0.25 * free,
+    );
     const leaf = (x, y, s, a) =>
       group(
         x,
@@ -251,6 +335,9 @@
           seq(4, (i) => arc(0, -29 + 23 * i, 168 - (i % 3) * 17, 5, 3, edge)),
       );
     const table =
+      panel(120, 1302, 52, 249) +
+      panel(874, 1302, 52, 249) +
+      panel(42, 1323, 956, 77) +
       path("M-94 1091L1130 1084V1319H-97Z", P, 5) +
       seq(7, (i) =>
         line("M" + (69 + 155 * i) + " 1094l" + (i - 3) * 34 + " 200", 2, faint),
@@ -281,11 +368,7 @@
     );
     const env = paper7(368, 1078, 332, 184, pew, 5, 4);
     const lid = path(
-      "M370 1080 Q398 " +
-        (1080 - 24 * open) +
-        " 534 " +
-        (1081 - 113 * open + 231 * close) +
-        " L698 1080Z",
+      "M369 1080 Q450 " + (1080 + tip) / 2 + " 534 " + tip + " L699 1080Z",
       W,
       4,
     );
@@ -293,7 +376,7 @@
       path("M368 1076L534 1172L700 1076V1262H368Z", W, 4) +
       line("M370 1262 L481 1164 M697 1261 L582 1161", 3);
     const book = group(
-      191,
+      252,
       681,
       1,
       -5,
@@ -307,11 +390,15 @@
       ease(t, 65.15, 0.42),
     );
     const win = group(
-      879,
+      838,
       789,
       1,
       0,
-      panel(-123, -194, 264, 396) +
+      panel(-123, -569, 264, 392) +
+        paper7(-104, -552, 222, 347, W, 3, 3) +
+        paper7(-8, -552, 16, 351, W, 3, 3) +
+        path("M-98 -342L-20 -423V-361L-98 -275Z", pew) +
+        panel(-123, -194, 264, 396) +
         paper7(-104, -177, 222, 357, W, 3, 3) +
         panel(-139, 196, 280, 14) +
         path("M-97 -79L-17 -170H51L-97 0Z M-98 17L66 -170H83L-98 34Z", pew) +
@@ -331,21 +418,28 @@
         group(0, 0, 1, 0, disc(56, -101, 28, Y), 0.72),
     );
     const room =
-      seq(7, (i) => line("M" + (99 + i * 138) + " 510v576", 2.2, faint)) +
+      seq(10, (i) => line("M" + (-58 + i * 138) + " 156v1160", 2.5, faint)) +
+      floor(1320) +
+      panel(-78, 288, 1208, 17) +
+      panel(132, 793, 244, 16) +
+      path("M151 809H193L151 851Z M351 809H309L351 851Z", pew, 3) +
       panel(38, 987, 1040, 25) +
       panel(38, 1012, 1040, 9) +
       win +
       group(0, 0, 1, 0, path("M211 941L329 877L626 1091H243Z", Y), 0.133);
     return (
       room +
-      p.svg +
+      book +
+      unit("seated", "M-310 144H1380V1130H-310Z", p.svg) +
       table +
       deskLamp +
       leaf(223, 1194, 0.68, 11) +
       leaf(823, 1189, 0.75, -9) +
       env +
       (close < 0.5 ? lid : "") +
-      map7(x, y, 0.88, -13 * (1 - choose), 1, 0) +
+      l.arm +
+      r.arm +
+      map7(x, y, 0.88, angle, 1, 0) +
       front +
       (close >= 0.5 ? lid : "") +
       group(
@@ -355,21 +449,19 @@
         4,
         disc(0, 0, 43, Y, 5) + type("§", 0, 20, 60),
       ) +
-      p.layer("arms") +
-      // Le pouce est devant la feuille, la manche derrière. Dès que la
-      // feuille est rentrée, la manche accompagne la main qui rabat le pli.
+      // La main gauche reste en lisière du pli, jamais au centre du plan.
+      unit("cuff", "M204 965H" + mx + "V1244H204Z", l.arm) +
+      l.hand() +
       unit(
-        "plan",
-        "M112 791H796V1076H112Z",
-        map7(x, y, 0.88, -13 * (1 - choose), 1, 0),
-      ) +
-      p.layer(["handL", "handR"]) +
-      book
+        "fold",
+        "M636 1000H888V1250H490V" + (1077 - 156 * grab) + "H636Z",
+        r.arm,
+      )
     );
   }
 
   // b17. Plan d'ensemble de la salle. Lecture en silence, coup d'œil aux deux
-  // pupitres, puis le doigt de la cour indique d'abord la feuille en bas, enfin
+  // pupitres, puis le geste de la cour désigne
   // le mandataire. Le plan ne traverse PAS la table. Le mandataire referme
   // ses notes. La dame se fige, retire les mains, cherche une réponse du regard.
   // b18. La caméra suit la dame en deux temps. On retrouve la même main et le
@@ -385,7 +477,7 @@
     const focus = ease(t, 71.19, 0.45),
       shock = pulse(t, 71.54, 0.51),
       wait = ease(t, 72.05, 0.41);
-    const justice = play7("JOLG", t, 529, 707 + 8 * stop, 1.45, 1, {
+    const justice = player("JOLG", t, 529, 707 + 8 * stop, 1.45, 1, {
       view: "front",
       expr: "focused",
       blink: pulse(t, 68.01, 0.16) + pulse(t, 70.96, 0.15),
@@ -396,20 +488,23 @@
       ],
       headTilt: 3 + 5 * stop - 10 * who + 14 * send,
       torsoLean: 5 - 5 * read - 3 * who + 8 * send,
-      reachL: [-61 - 32 * who + 29 * done, -236 + 7 * read],
-      reachR: [
-        61 + 41 * who + 48 * send - 42 * done,
-        -231 - 22 * who - 55 * send + 65 * done,
-      ],
-      bendL: -1,
-      bendR: 1,
     });
-    const [jx, jy] = justice.handL;
+    // Les deux mains tiennent le jugement par ses bords. La droite
+    // le lâche puis ouvre le geste vers la place du mandataire.
+    const jx = 439 - 19 * who + 13 * done,
+      jy = 886 + 5 * read - 10 * who;
+    const jl = justice.bend("L", jx, jy, 0.42);
+    const jr = justice.bend(
+      "R",
+      jx + 136 + 75 * who + 43 * send - 63 * done,
+      jy + 10 - 59 * send + 71 * done,
+      0.47 - 0.12 * done,
+    );
     const decree = group(
-      jx + 56,
+      jx + 64,
       jy - 4,
       1,
-      -9 + 9 * send,
+      -2 + 5 * send,
       paper7(-68, -69, 146, 153, W, 4, 3) +
         seq(4, (i) =>
           line("M-42 " + (-43 + 18 * i) + "h" + (94 - i * 9), 2.8, edge),
@@ -420,10 +515,10 @@
     const pull = ease(t, 69.14, 0.36),
       pensive = ease(t, 70.6, 0.47),
       nod = pulse(t, 70.29, 0.49);
-    const a = play7(
+    const a = player(
       "BEK",
       t,
-      253 + 6 * read - 16 * pull,
+      290 + 6 * read - 11 * pull,
       942 + 6 * pensive,
       1.49,
       1,
@@ -437,39 +532,53 @@
           0.78 - 0.9 * pensive + 0.85 * answer,
           -0.6 * read + 1.46 * pensive - 1.6 * answer,
         ],
-        armR: [46 - 44 * pull - 11 * answer, 9 + 108 * pull + 36 * answer],
-        reachL: [-16 - 3 * read, -202 + 8 * pull],
-        bendL: 1,
       },
     );
-    const b = play7("INS", t, 826, 922 + 8 * nod, 1.49, -1, {
+    // La dame garde sa main gauche au bord du plan. La droite se retire,
+    // hésite, puis se rapproche du col. Le plan ne traverse jamais la table.
+    const al = a.pose("L", 198 + 8 * read, 1126, 250, 1180 + 10 * pull);
+    const ar = a.bend(
+      "R",
+      443 + 6 * pull - 36 * answer,
+      1179 - 87 * pull - 57 * answer,
+      0.26 + 0.36 * pull,
+    );
+    const b = player("INS", t, 771, 930 + 8 * nod, 1.49, -1, {
       blink: pulse(t, 67.18, 0.18) + pulse(t, 70.04, 0.16),
       expr: "focused",
       headTilt: 6 - 11 * read + 8 * nod,
       torsoLean: 4 + 4 * nod - 4 * read,
       look2: [0.17 + 0.77 * read, 0.71 - 1.34 * read + 0.6 * done],
-      reachR: [
-        -46 - 40 * send,
-        -202 + 16 * read - 47 * send + 65 * send * send,
-      ],
-      reachL: [39 - 36 * send, -186 - 7 * send],
-      bendR: 1,
-      bendL: 1,
     });
+    // L'administrateur accompagne le rabattement du dossier de la main
+    // gauche en immobilisant le coin opposé de l'autre main.
+    const lower = ease(t, 69.77, 0.68);
+    const br = b.pose("R", 656, 1106 + 7 * nod, 679, 1199 + 5 * nod);
+    const bl = b.pose(
+      "L",
+      861 - 18 * lower,
+      1090 + 46 * lower,
+      818 - 13 * lower,
+      1146 + 75 * lower,
+    );
     const backdrop =
       wall(530, 549, 676, 505) +
       paper7(409, 591, 240, 319, pew, 4, 24) +
       group(0, 0, 1, 0, rect(416, 607, 222, 287, H), 0.23) +
-      unit("olg", "M121 536H929V948H121Z", justice.svg) +
-      bench(528, 918, 643, 190, "HAMM") +
+      justice.svg +
+      path("M247 900H827L849 918H207Z", P, 3) +
+      bench(528, 918, 643, 315, "HAMM") +
+      jl.arm +
+      jr.arm +
       decree +
-      justice.layer("handL") +
+      jl.hand() +
+      jr.hand() +
       line("M127 1299Q581 1289 947 1298", 4, edge);
     const notes = group(
-      786 - 39 * send,
+      748,
       1194,
       0.82,
-      8 - 13 * send,
+      -2,
       paper7(-96, -63, 192, 132, Y, 4, 4) +
         paper7(-88, -70, 175, 124, W, 4, 3) +
         seq(4, (i) => arc(-11, -42 + i * 20, 112, 3, 3, edge)) +
@@ -478,41 +587,45 @@
           -62,
           1,
           0,
-          path("M-96 0H96V" + 132 * send + "H-96Z", Y, 3) +
-            group(0, 68, send, 0, line("M-51 -9H51M-35 7H39", 3)),
+          path("M-96 0H96V" + 132 * lower + "H-96Z", Y, 3) +
+            group(0, 68, lower, 0, line("M-51 -9H51M-35 7H39", 3)),
         ),
     );
     const desk =
       path("M187 1163H880L959 1277H110L187 1163Z", W, 5) +
-      panel(135, 1294, 794, 165) +
+      panel(165, 1294, 44, 274) +
+      panel(858, 1294, 44, 274) +
+      panel(135, 1294, 794, 169) +
+      seq(3, (i) => paper7(151 + 257 * i, 1312, 246, 133, P, 3, 4)) +
       paper7(106, 1275, 854, 21, pew, 5, 4) +
       seq(3, (i) =>
         line("M415 " + (1184 + i * 21) + "l" + (81 + 33 * i) + " 4", 2, faint),
       );
     const frame =
       backdrop +
-      b.svg +
-      a.svg +
+      unit("seated", "M-99 280H1242V1244H-99Z", b.svg + a.svg) +
       desk +
       map7(346, 1208, 0.74, -4, 1, 0) +
       notes +
-      a.layer(["armL", "armR"]) +
-      b.layer("arms");
+      al.arm +
+      ar.arm +
+      br.arm +
+      bl.arm;
     const s = 0.92 + 0.07 * read + 0.94 * focus + 0.055 * wait;
-    const camX = 530 + (255 - 530) * focus,
+    const camX = 530 + (306 - 530) * focus,
       camY = 928 + 10 * focus;
     const views = group(
-      530 - 110 * focus,
+      530 - 66 * focus,
       933,
       s,
       0,
       group(-camX, -camY, 1, 0, frame),
     );
     return (
-      unit("view", "M65 532 H993 V1325 H65Z", views) +
+      views +
       group(
-        576,
-        776,
+        546,
+        702,
         spring(t, 71.61, 0.48),
         7 - 5 * wait,
         type("?", 0, 0, 174, I, 138, "Kalam", 700) +

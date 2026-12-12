@@ -5,6 +5,7 @@ function play7(who, t, x, y, s, face = 1, o = {}) {
     k = t + p.seed * 0.485;
   const a = {
     ...p,
+    paintHand: window.paintHand8,
     view: "three-quarter",
     facing: face,
     blink: pulse((k + 1) % 3.27, 1.37, 0.155),
